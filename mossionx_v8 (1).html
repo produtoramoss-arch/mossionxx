@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MOSSIONX — Transformamos atenção em vendas.</title>
+<meta name="description" content="Agência de marketing digital premium. Estratégias de marketing, conteúdo e posicionamento para empresas que desejam crescer de verdade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap&display=swap" rel="stylesheet">
+<style>
+:root{
+  --neon:#00FF88;
+  --neon2:#00e676;
+  --black:#080808;
+  --dark:#111111;
+  --dark2:#181818;
+  --white:#F0F0F0;
+  --grey:#666;
+  --font-d:'Syne',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--black);color:var(--white);font-family:var(--font-b);overflow-x:hidden;cursor:none}
+img,svg{max-width:100%;height:auto}
+button,a{min-height:44px;min-width:44px;touch-action:manipulation}
+input,select,textarea{font-size:16px!important}
+@media(pointer:coarse){body{cursor:auto}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* iOS Safe Area (notch / home bar) */
+nav{padding-top:max(18px, env(safe-area-inset-top, 18px))}
+nav.s{padding-top:max(12px, env(safe-area-inset-top, 12px))}
+#p-home{padding-top:max(70px, calc(env(safe-area-inset-top) + 70px))}
+footer{padding-bottom:max(36px, calc(env(safe-area-inset-bottom) + 36px))}
+.chat-bubble{bottom:max(28px, calc(env(safe-area-inset-bottom) + 16px))}
+.mkt-cart-float{bottom:max(28px, calc(env(safe-area-inset-bottom) + 16px))}
+@media(max-width:480px){
+  .chat-bubble{bottom:max(16px, calc(env(safe-area-inset-bottom) + 8px))}
+  .mkt-cart-float{bottom:max(20px, calc(env(safe-area-inset-bottom) + 8px))}
+}
+#cur{width:10px;height:10px;background:var(--neon);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+#cur-r{width:32px;height:32px;border:1px solid rgba(0,255,136,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .08s linear}
+#cur-r.h{transform:translate(-50%,-50%) scale(2);border-color:var(--neon)}
+@media(pointer:coarse){#cur,#cur-r{display:none}}
+@media(max-width:700px){#cur,#cur-r{display:none}body{cursor:auto}}
+
+/* PROGRESS BAR */
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--neon);z-index:9997;width:0%;transition:width .1s;box-shadow:0 0 10px var(--neon)}
+
+/* NAV */
+nav{position:fixed;top:3px;left:0;right:0;z-index:200;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.s{background:rgba(8,8,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,255,136,.08);padding:12px 5%}
+.logo{font-family:var(--font-d);font-size:20px;font-weight:800;letter-spacing:.12em;color:var(--white);text-decoration:none;cursor:pointer;background:none;border:none;touch-action:manipulation}
+.logo span{color:var(--neon)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(240,240,240,.5);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;cursor:pointer;background:none;border:none}
+.nav-links a:hover,.nav-links button:hover{color:var(--neon)}
+.nav-links button{color:rgba(240,240,240,.5);background:none;border:none;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;cursor:pointer;font-family:var(--font-b);padding:4px 0;touch-action:manipulation}
+.nav-cta{background:var(--neon);color:var(--black);padding:9px 22px;font-size:12px;font-weight:700;font-family:var(--font-d);letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:all .25s;cursor:pointer;border:none;touch-action:manipulation}
+.nav-cta:hover{background:#fff;box-shadow:0 0 30px rgba(0,255,136,.4);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;touch-action:manipulation;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.hbg span{display:block;width:22px;height:2px;background:var(--white)}
+
+/* Safari iOS tap fix */
+*{-webkit-tap-highlight-color:transparent}
+button,a,[onclick]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* MOBILE MENU */
+#mob{display:none;position:fixed;inset:0;background:var(--black);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:36px;-webkit-overflow-scrolling:touch}
+#mob.open{display:flex!important}
+#mob a,#mob button{font-family:var(--font-d);font-size:26px;font-weight:700;color:var(--white);text-decoration:none;transition:color .2s;background:none;border:none;cursor:pointer;touch-action:manipulation;padding:12px 24px;min-height:52px;display:flex;align-items:center}
+#mob a:hover,#mob button:hover{color:var(--neon)}
+#mob-x{position:absolute;top:22px;right:5%;background:none;border:none;color:var(--white);font-size:26px;cursor:pointer;touch-action:manipulation;padding:10px;min-width:44px;min-height:44px}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block;animation:pgFadeIn .28s cubic-bezier(.4,0,.2,1) both}
+@keyframes pgFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* Nav active link */
+.nav-links button.nav-active,.nav-links a.nav-active{color:var(--neon)!important;position:relative}
+.nav-links button.nav-active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--neon);border-radius:2px}
+
+/* ========= GLOBE CONQUEST ANIMATION ========= */
+.globe-conquest{position:absolute;inset:0;pointer-events:none}
+
+/* Hologram figure descends from sky onto planet north pole */
+.holo-figure{opacity:0;animation:holoDescend 8s ease-in-out infinite}
+@keyframes holoDescend{
+  0%{opacity:0;transform:translateY(-80px)}
+  15%{opacity:0;transform:translateY(-80px)}
+  28%{opacity:.9;transform:translateY(0px)}
+  32%{opacity:.9;transform:translateY(-3px)}
+  35%{opacity:.9;transform:translateY(0px)}
+  74%{opacity:.9;transform:translateY(0px)}
+  84%{opacity:0;transform:translateY(-10px)}
+  100%{opacity:0;transform:translateY(-80px)}
+}
+
+/* Flag unfolds */
+.holo-flag{transform-origin:left center;transform:scaleX(0);animation:flagUnfold 8s ease-in-out infinite}
+@keyframes flagUnfold{
+  0%,37%{transform:scaleX(0);opacity:0}
+  40%{transform:scaleX(0);opacity:1}
+  52%{transform:scaleX(1);opacity:1}
+  72%{transform:scaleX(1);opacity:1}
+  80%{transform:scaleX(0);opacity:0}
+  100%{transform:scaleX(0);opacity:0}
+}
+
+/* X stroke draw */
+.conquest-x1,.conquest-x2{stroke-dasharray:80;stroke-dashoffset:80;animation:drawX 8s ease-in-out infinite}
+.conquest-x1{animation-delay:0s}
+.conquest-x2{stroke-dashoffset:80;animation:drawX2 8s ease-in-out infinite}
+@keyframes drawX{
+  0%,52%{stroke-dashoffset:80;opacity:0}
+  53%{opacity:1}
+  60%{stroke-dashoffset:0;opacity:1}
+  72%{stroke-dashoffset:0;opacity:1}
+  80%{stroke-dashoffset:80;opacity:0}
+  100%{stroke-dashoffset:80;opacity:0}
+}
+@keyframes drawX2{
+  0%,56%{stroke-dashoffset:80;opacity:0}
+  57%{opacity:1}
+  64%{stroke-dashoffset:0;opacity:1}
+  72%{stroke-dashoffset:0;opacity:1}
+  80%{stroke-dashoffset:80;opacity:0}
+  100%{stroke-dashoffset:80;opacity:0}
+}
+
+/* Particle burst */
+.burst-dot{opacity:0;animation:burstOut 8s ease-out infinite}
+@keyframes burstOut{
+  0%,63%{opacity:0;transform:translate(0,0) scale(0)}
+  64%{opacity:1;transform:translate(0,0) scale(1)}
+  72%{opacity:.6}
+  76%{opacity:0;transform:var(--bx,translate(30px,-30px)) scale(.3)}
+  100%{opacity:0}
+}
+
+/* Glow pulse on conquest */
+.conquest-glow{opacity:0;animation:conquestGlow 8s ease-in-out infinite}
+@keyframes conquestGlow{
+  0%,60%{opacity:0;r:10}
+  65%{opacity:.4}
+  70%{opacity:.1;r:50}
+  75%{opacity:0}
+  100%{opacity:0}
+}
+#p-home{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;position:relative;overflow:hidden}
+
+.hero-globe-wrap{position:relative;width:min(520px,85vw);height:min(520px,85vw);display:flex;align-items:center;justify-content:center}
+.globe-svg{width:100%;height:100%;animation:globeSpin 18s linear infinite}
+@keyframes globeSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.globe-core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.globe-glow{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(0,255,136,.18) 0%,rgba(0,255,136,.04) 50%,transparent 75%);animation:glowPulse 4s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.globe-lines{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:1px solid rgba(0,255,136,.2);box-shadow:0 0 60px rgba(0,255,136,.12),inset 0 0 60px rgba(0,255,136,.04)}
+.orb{position:absolute;inset:-8%;border-radius:50%;border:1px solid rgba(0,255,136,.12);animation:orbRot 12s linear infinite}
+.orb2{position:absolute;inset:-20%;border-radius:50%;border:1px solid rgba(0,255,136,.07);animation:orbRot2 20s linear infinite}
+.orb::before,.orb2::before{content:'';position:absolute;width:8px;height:8px;background:var(--neon);border-radius:50%;top:-4px;left:calc(50% - 4px);box-shadow:0 0 12px var(--neon)}
+@keyframes orbRot{from{transform:rotate(0) rotateX(65deg)}to{transform:rotate(360deg) rotateX(65deg)}}
+@keyframes orbRot2{from{transform:rotate(60deg) rotateX(55deg)}to{transform:rotate(420deg) rotateX(55deg)}}
+.hero-brand{font-family:var(--font-d);font-size:clamp(36px,6vw,72px);font-weight:800;letter-spacing:.08em;text-align:center;margin-top:32px;opacity:0;animation:fadeUp 1s 1.5s forwards}
+.hero-brand span{color:var(--neon)}
+.hero-sub{font-size:clamp(14px,1.6vw,17px);color:rgba(240,240,240,.45);text-align:center;margin-top:14px;font-weight:300;opacity:0;animation:fadeUp 1s 1.9s forwards;max-width:480px;line-height:1.75;padding:0 16px}
+.hero-btns{display:flex;gap:14px;margin-top:36px;opacity:0;animation:fadeUp 1s 2.2s forwards;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s 2.6s forwards}
+.scroll-dot{width:2px;height:36px;background:linear-gradient(180deg,var(--neon),transparent);animation:scrollAnim 2s ease-in-out infinite}
+.scroll-txt{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,240,240,.3)}
+@keyframes scrollAnim{0%,100%{transform:scaleY(1);opacity:.8}50%{transform:scaleY(.4);opacity:.3}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.particle{position:absolute;border-radius:50%;pointer-events:none;animation:partFly var(--d) var(--dl) ease-in-out infinite}
+@keyframes partFly{0%{opacity:0;transform:translate(var(--x0),var(--y0)) scale(0)}30%{opacity:.8}70%{opacity:.3}100%{opacity:0;transform:translate(var(--x1),var(--y1)) scale(.5)}}
+.btn-p{background:var(--neon);color:var(--black);padding:14px 32px;font-size:13px;font-weight:700;font-family:var(--font-d);letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:all .3s;cursor:pointer;border:none}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,255,136,.3)}
+.btn-o{border:1px solid rgba(240,240,240,.2);color:var(--white);padding:14px 32px;font-size:13px;font-weight:500;font-family:var(--font-d);letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:all .3s;cursor:pointer;background:none}
+.btn-o:hover{border-color:var(--neon);color:var(--neon);transform:translateY(-3px)}
+
+/* ========= PACOTES PAGE ========= */
+#p-pacotes{padding:100px 5% 80px}
+.pkg-header{text-align:center;margin-bottom:20px}
+.pkg-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);border-radius:100px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--neon);margin-bottom:24px}
+.pkg-title{font-family:var(--font-d);font-size:clamp(30px,4.5vw,58px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-bottom:16px}
+.pkg-sub{font-size:16px;color:rgba(240,240,240,.4);font-weight:300;line-height:1.75;max-width:520px;margin:0 auto 60px}
+
+/* OBJEÇÃO BANNER */
+.obj-banner{max-width:900px;margin:0 auto 64px;background:rgba(0,255,136,.04);border:1px solid rgba(0,255,136,.12);border-radius:12px;padding:28px 36px;display:flex;align-items:center;gap:24px}
+.obj-ico{width:48px;height:48px;background:rgba(0,255,136,.12);border:1px solid rgba(0,255,136,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-ico svg{width:22px;height:22px;stroke:var(--neon);fill:none;stroke-width:1.5}
+.obj-text{font-size:14px;color:rgba(240,240,240,.55);line-height:1.75}
+.obj-text strong{color:var(--white);font-weight:600}
+
+/* PLANOS GRID */
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1200px;margin:0 auto;background:rgba(0,255,136,.06);border-radius:4px;overflow:hidden}
+
+/* PLANO CARD */
+.plano{
+  background:var(--dark);
+  padding:0;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+  transition:background .3s;
+  overflow:hidden;
+}
+.plano:hover{background:rgba(0,255,136,.04)}
+
+/* TOP accent bar */
+.plano-accent{height:3px;width:100%;background:rgba(0,255,136,.15);transition:background .4s}
+.plano:hover .plano-accent{background:var(--neon)}
+.plano.destaque .plano-accent{background:var(--neon)}
+
+/* Destaque: MOSSIONX plan */
+.plano.destaque{background:rgba(0,255,136,.05);position:relative}
+.plano.destaque::after{content:'';position:absolute;inset:0;border:1px solid rgba(0,255,136,.25);pointer-events:none;z-index:1}
+.destaque-badge{position:absolute;top:20px;right:20px;background:var(--neon);color:var(--black);font-family:var(--font-d);font-size:9px;font-weight:800;letter-spacing:.12em;padding:5px 12px;border-radius:100px;text-transform:uppercase;z-index:2}
+
+.plano-inner{padding:40px 36px 36px;flex:1;display:flex;flex-direction:column}
+
+.plano-num{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(0,255,136,.4);margin-bottom:20px;text-transform:uppercase}
+.plano-icon{width:52px;height:52px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:all .3s}
+.plano:hover .plano-icon,.plano.destaque .plano-icon{background:rgba(0,255,136,.15);border-color:rgba(0,255,136,.4)}
+.plano-icon svg{width:24px;height:24px;stroke:var(--neon);fill:none;stroke-width:1.5}
+
+.plano-name{font-family:var(--font-d);font-size:clamp(22px,2.5vw,28px);font-weight:800;letter-spacing:-.01em;margin-bottom:12px;transition:color .3s}
+.plano:hover .plano-name{color:var(--neon)}
+.plano.destaque .plano-name{color:var(--neon)}
+
+.plano-desc{font-size:13px;color:rgba(240,240,240,.4);line-height:1.8;margin-bottom:28px;flex:1}
+
+/* Includes list */
+.plano-items{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:10px}
+.plano-items li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:rgba(240,240,240,.55);line-height:1.5}
+.plano-items li::before{content:'';width:16px;height:16px;flex-shrink:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' stroke='rgba(0,255,136,.3)' fill='none' stroke-width='1'/%3E%3Cpath d='M5 8l2 2 4-4' stroke='%2300FF88' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;margin-top:2px}
+.plano-items li.li-destaque{color:rgba(240,240,240,.75)}
+.plano-items li.li-destaque::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='rgba(0,255,136,.15)' stroke='%2300FF88' stroke-width='1'/%3E%3Cpath d='M5 8l2 2 4-4' stroke='%2300FF88' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Investimento */
+.plano-inv-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,240,240,.25);margin-bottom:8px}
+.plano-inv{font-family:var(--font-d);font-size:16px;font-weight:700;color:rgba(0,255,136,.7);margin-bottom:24px}
+.plano.destaque .plano-inv{color:var(--neon)}
+
+.plano-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:all .3s;border:1px solid rgba(0,255,136,.2);background:transparent;color:rgba(0,255,136,.7)}
+.plano-cta:hover{background:rgba(0,255,136,.08);border-color:rgba(0,255,136,.5);color:var(--neon)}
+.plano.destaque .plano-cta{background:var(--neon);color:var(--black);border-color:var(--neon)}
+.plano.destaque .plano-cta:hover{background:#fff;border-color:#fff;box-shadow:0 10px 40px rgba(0,255,136,.3)}
+
+/* ANIMATED PLAN ART */
+.plano-art{height:120px;position:relative;overflow:hidden;margin:0 0 28px;border-radius:8px;background:rgba(0,0,0,.3)}
+
+/* Social Media art */
+.art-social{position:absolute;inset:0;display:flex;align-items:flex-end;gap:4px;padding:12px 16px 8px}
+.s-bar{flex:1;border-radius:2px 2px 0 0;background:rgba(0,255,136,.18);transform-origin:bottom;animation:sBarGrow 2s ease-out forwards}
+.s-bar.hi{background:var(--neon);animation:sBarGrow 2s ease-out forwards,sBarPulse 3s 2s ease-in-out infinite}
+@keyframes sBarGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sBarPulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* Tráfego art: funnel pulso */
+.art-trafico{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px}
+.t-layer{border-radius:3px;background:rgba(0,255,136,.12);border:1px solid rgba(0,255,136,.18);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;letter-spacing:.1em;color:rgba(0,255,136,.6);animation:tLayerPulse 3s ease-in-out infinite}
+.t-layer:nth-child(1){width:100%;height:24px}
+.t-layer:nth-child(2){width:76%;height:24px;animation-delay:.3s;background:rgba(0,255,136,.18)}
+.t-layer:nth-child(3){width:52%;height:24px;animation-delay:.6s;background:rgba(0,255,136,.26)}
+.t-layer:nth-child(4){width:28%;height:24px;animation-delay:.9s;background:var(--neon);color:var(--black)}
+@keyframes tLayerPulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.05)}}
+
+/* MOSSIONX all-in-one art */
+.art-all{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.all-rings{position:relative;width:90px;height:90px}
+.all-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,255,136,.2);animation:allRing 4s ease-in-out infinite}
+.all-ring:nth-child(1){inset:0;animation-delay:0s}
+.all-ring:nth-child(2){inset:14px;border-color:rgba(0,255,136,.35);animation-delay:.4s}
+.all-ring:nth-child(3){inset:28px;border-color:rgba(0,255,136,.55);animation-delay:.8s;background:rgba(0,255,136,.06)}
+.all-core{position:absolute;inset:38px;border-radius:50%;background:var(--neon);animation:allCore 4s ease-in-out infinite}
+@keyframes allRing{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+@keyframes allCore{0%,100%{transform:scale(1);box-shadow:0 0 10px rgba(0,255,136,.5)}50%{transform:scale(1.2);box-shadow:0 0 25px rgba(0,255,136,.9)}}
+
+/* COMPARATIVO SECTION */
+.comp-section{max-width:1200px;margin:80px auto 0;-webkit-overflow-scrolling:touch}
+.comp-title{font-family:var(--font-d);font-size:clamp(20px,2.5vw,28px);font-weight:800;text-align:center;margin-bottom:8px}
+.comp-sub{font-size:13px;color:rgba(240,240,240,.35);text-align:center;margin-bottom:40px}
+.comp-table{width:100%;border-collapse:collapse;font-size:13px}
+.comp-table thead th{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:16px 20px;text-align:center;color:rgba(240,240,240,.4);border-bottom:1px solid rgba(255,255,255,.05)}
+.comp-table thead th:first-child{text-align:left}
+.comp-table thead th.th-d{color:var(--neon)}
+.comp-table tbody tr{border-bottom:1px solid rgba(255,255,255,.03);transition:background .2s}
+.comp-table tbody tr:hover{background:rgba(255,255,255,.02)}
+.comp-table tbody td{padding:14px 20px;color:rgba(240,240,240,.45);text-align:center}
+.comp-table tbody td:first-child{text-align:left;color:rgba(240,240,240,.6)}
+.comp-table .ck{color:var(--neon);font-size:16px}
+.comp-table .xs{color:rgba(240,240,240,.2);font-size:16px}
+.comp-table .td-d{background:rgba(0,255,136,.03)}
+
+/* PROVA SOCIAL */
+.proof-section{max-width:900px;margin:80px auto 0}
+.proof-card{background:var(--dark);border:1px solid rgba(0,255,136,.1);border-radius:12px;padding:36px;position:relative;overflow:hidden}
+.proof-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.08) 0%,transparent 70%)}
+.proof-quote{font-size:15px;line-height:1.85;color:rgba(240,240,240,.6);font-style:italic;margin-bottom:24px}
+.proof-before-after{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+.proof-stat{text-align:center}
+.proof-stat-num{font-family:var(--font-d);font-size:clamp(28px,4vw,40px);font-weight:800}
+.proof-stat-label{font-size:11px;color:rgba(240,240,240,.35);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.proof-before .proof-stat-num{color:rgba(240,240,240,.3)}
+.proof-after .proof-stat-num{color:var(--neon)}
+.proof-arrow{font-size:28px;color:var(--neon)}
+.proof-name{font-size:12px;font-weight:600;color:rgba(240,240,240,.5);margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.05)}
+
+/* CTA section */
+.pkg-cta{text-align:center;margin-top:72px;padding:64px 24px;background:var(--dark);border:1px solid rgba(0,255,136,.1);border-radius:4px;max-width:1200px;margin-left:auto;margin-right:auto;margin-top:80px;position:relative;overflow:hidden}
+.pkg-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(0,255,136,.06) 0%,transparent 70%);pointer-events:none}
+.pkg-cta-title{font-family:var(--font-d);font-size:clamp(24px,3.5vw,42px);font-weight:800;margin-bottom:14px;line-height:1.1}
+.pkg-cta-sub{font-size:15px;color:rgba(240,240,240,.4);margin-bottom:36px;font-weight:300}
+
+/* ========= SERVIÇOS PAGE ========= */
+#p-servicos{padding:110px 5% 80px}
+.svc-header{text-align:center;margin-bottom:80px}
+.s-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--neon);margin-bottom:16px}
+.s-label::before{content:'';width:20px;height:1px;background:var(--neon)}
+.s-title{font-family:var(--font-d);font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.s-sub{font-size:16px;color:rgba(240,240,240,.4);margin-top:14px;font-weight:300;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.75}
+
+/* BALLOONS GRID */
+.balloons{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px;margin:0 auto}
+
+/* BALLOON CLICK ANIMATION */
+@keyframes balloonPop{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.08) translateY(-8px)}
+  60%{transform:scale(.96) translateY(4px)}
+  100%{transform:scale(1) translateY(0)}
+}
+@keyframes balloonRipple{
+  0%{box-shadow:0 0 0 0 rgba(0,255,136,.5),0 30px 80px rgba(0,255,136,.1)}
+  50%{box-shadow:0 0 0 20px rgba(0,255,136,.0),0 30px 80px rgba(0,255,136,.2)}
+  100%{box-shadow:0 0 0 30px rgba(0,255,136,.0),0 0 0 rgba(0,255,136,.0)}
+}
+
+.balloon{
+  background:var(--dark);
+  border:1px solid rgba(0,255,136,.1);
+  border-radius:20px;
+  padding:40px 32px 32px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .4s,box-shadow .4s;
+  cursor:pointer;
+  animation:balloonFloat var(--bf,6s) ease-in-out infinite;
+  animation-delay:var(--bfd,0s);
+  will-change:transform;
+}
+.balloon:hover{
+  border-color:rgba(0,255,136,.4);
+  box-shadow:0 30px 80px rgba(0,255,136,.1);
+  animation-play-state:paused;
+}
+.balloon.clicking{
+  animation:balloonPop .45s ease-out forwards,balloonRipple .6s ease-out forwards;
+}
+@keyframes balloonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--bfy,-10px))}}
+.balloon::after{content:'';position:absolute;bottom:-30px;left:50%;width:1px;height:30px;background:linear-gradient(180deg,rgba(0,255,136,.3),transparent);transform:translateX(-50%)}
+.balloon::before{content:'';position:absolute;top:12px;right:20px;width:60px;height:60px;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+
+/* Balloon expand overlay */
+.balloon-overlay{
+  position:fixed;inset:0;z-index:300;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.balloon-overlay.open{opacity:1;pointer-events:all}
+.balloon-overlay-bg{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px)}
+.balloon-modal{
+  position:relative;z-index:1;
+  background:var(--dark);
+  border:1px solid rgba(0,255,136,.2);
+  border-radius:20px;
+  padding:clamp(28px,5vw,52px);
+  max-width:760px;
+  width:90%;
+  max-height:90vh;
+  overflow-y:auto;
+  transform:scale(.88) translateY(20px);
+  transition:transform .4s cubic-bezier(.23,1,.32,1),opacity .3s;
+  opacity:0;
+}
+.balloon-overlay.open .balloon-modal{transform:scale(1) translateY(0);opacity:1}
+
+/* Scrollbar inside modal */
+.balloon-modal::-webkit-scrollbar{width:3px}
+.balloon-modal::-webkit-scrollbar-thumb{background:rgba(0,255,136,.3)}
+
+.modal-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;color:rgba(240,240,240,.5);cursor:pointer;transition:all .2s;line-height:1}
+.modal-close:hover{background:rgba(0,255,136,.1);border-color:var(--neon);color:var(--neon)}
+.modal-num{font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(0,255,136,.4);text-transform:uppercase;margin-bottom:14px}
+.modal-name{font-family:var(--font-d);font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.modal-desc{font-size:15px;color:rgba(240,240,240,.5);line-height:1.85;margin-bottom:36px;font-weight:300}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(0,255,136,.06);border-radius:4px;overflow:hidden;margin-bottom:36px}
+.modal-block{background:var(--dark);padding:24px}
+.modal-block-t{font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--neon);margin-bottom:8px}
+.modal-block-d{font-size:12px;color:rgba(240,240,240,.4);line-height:1.75}
+.modal-result{background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.12);border-radius:8px;padding:20px 24px}
+.modal-result-l{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(0,255,136,.5);margin-bottom:8px}
+.modal-result-v{font-family:var(--font-d);font-size:16px;font-weight:700;color:var(--white);line-height:1.5}
+.modal-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+.b-art{width:100%;height:140px;margin-bottom:24px;position:relative;border-radius:12px;overflow:hidden;background:rgba(0,255,136,.04)}
+.b-num{position:absolute;top:-8px;right:0;font-family:var(--font-d);font-size:64px;font-weight:800;color:rgba(0,255,136,.07);line-height:1;pointer-events:none}
+.b-icon{position:absolute;top:12px;left:12px;background:rgba(0,255,136,.12);border:1px solid rgba(0,255,136,.2);border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.b-icon svg{width:20px;height:20px;stroke:var(--neon);fill:none;stroke-width:1.5}
+.b-name{font-family:var(--font-d);font-size:20px;font-weight:800;margin-bottom:10px;transition:color .3s}
+.balloon:hover .b-name{color:var(--neon)}
+.b-desc{font-size:13px;color:rgba(240,240,240,.45);line-height:1.8;margin-bottom:18px}
+.b-tags{display:flex;flex-wrap:wrap;gap:6px}
+.b-tag{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--neon);border:1px solid rgba(0,255,136,.2);padding:3px 10px;border-radius:100px;background:rgba(0,255,136,.06)}
+.b-more{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,255,136,.5);margin-top:16px;text-decoration:none;transition:all .2s;cursor:pointer;background:none;border:none;min-height:44px;padding:4px 0}
+.balloon:hover .b-more{color:var(--neon);gap:10px}
+
+/* Balloon arts */
+.art-sm{display:flex;align-items:flex-end;gap:6px;height:80%;padding:12px 16px 8px;position:absolute;bottom:0;left:0;right:0}
+.art-sm-bar{flex:1;border-radius:3px 3px 0 0;background:rgba(0,255,136,.2);position:relative;overflow:hidden;animation:barGrow 2s ease-out forwards}
+.art-sm-bar.hi{background:var(--neon);animation:barGrow 2s ease-out forwards,barPulse 3s 2s ease-in-out infinite}
+@keyframes barGrow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+@keyframes barPulse{0%,100%{opacity:1}50%{opacity:.6}}
+.art-tf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px}
+.tf-layer{border-radius:4px;background:rgba(0,255,136,.15);border:1px solid rgba(0,255,136,.2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;letter-spacing:.1em;color:rgba(0,255,136,.7);transition:all .3s;animation:tfPulse 3s ease-in-out infinite}
+.tf-layer:nth-child(1){width:100%;height:26px;animation-delay:0s}
+.tf-layer:nth-child(2){width:78%;height:26px;animation-delay:.3s;background:rgba(0,255,136,.22)}
+.tf-layer:nth-child(3){width:56%;height:26px;animation-delay:.6s;background:rgba(0,255,136,.3)}
+.tf-layer:nth-child(4){width:34%;height:26px;animation-delay:.9s;background:var(--neon);color:var(--black)}
+@keyframes tfPulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.04)}}
+.art-ct{position:absolute;inset:0;display:flex;align-items:center;gap:4px;padding:8px;overflow:hidden}
+.ct-frame{flex-shrink:0;width:36px;height:calc(100% - 16px);border:1px solid rgba(0,255,136,.2);border-radius:4px;background:rgba(0,255,136,.06);display:flex;align-items:center;justify-content:center;animation:ctSlide 4s linear infinite}
+.ct-frame:nth-child(2){background:rgba(0,255,136,.12)}
+.ct-frame:nth-child(4){background:rgba(0,255,136,.18)}
+.ct-play{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid rgba(0,255,136,.6)}
+@keyframes ctSlide{0%{transform:translateX(0)}100%{transform:translateX(-4px)}}
+.art-br{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.br-word{font-family:var(--font-d);font-size:28px;font-weight:800;letter-spacing:.15em;color:transparent;-webkit-text-stroke:1px rgba(0,255,136,.3);animation:brReveal 3s ease-in-out infinite}
+@keyframes brReveal{0%,100%{-webkit-text-stroke:1px rgba(0,255,136,.3);color:transparent}50%{-webkit-text-stroke:1px rgba(0,255,136,.6);color:rgba(0,255,136,.15)}}
+.art-co{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.co-radar{width:90px;height:90px;position:relative}
+.co-radar svg{width:100%;height:100%}
+.radar-sweep{animation:radarSpin 3s linear infinite;transform-origin:50% 50%}
+@keyframes radarSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ========= PROCESSO PAGE ========= */
+#p-processo{padding:110px 5% 80px}
+.proc-steps{max-width:900px;margin:60px auto 0;position:relative}
+.proc-steps::before{content:'';position:absolute;left:40px;top:20px;bottom:20px;width:1px;background:linear-gradient(180deg,var(--neon),rgba(0,255,136,.1) 90%,transparent)}
+.proc-step{display:flex;gap:32px;align-items:flex-start;padding:32px 0;position:relative;opacity:0;transform:translateX(-20px);transition:all .6s ease}
+.proc-step.vis{opacity:1;transform:translateX(0)}
+.ps-num{width:80px;height:80px;border-radius:50%;border:1px solid rgba(0,255,136,.2);background:var(--dark);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:15px;font-weight:800;color:var(--neon);flex-shrink:0;position:relative;z-index:1;transition:all .4s}
+.proc-step:hover .ps-num{background:rgba(0,255,136,.12);border-color:var(--neon);box-shadow:0 0 30px rgba(0,255,136,.2)}
+.ps-content{padding-top:18px;flex:1}
+.ps-title{font-family:var(--font-d);font-size:22px;font-weight:700;margin-bottom:10px;transition:color .3s}
+.proc-step:hover .ps-title{color:var(--neon)}
+.ps-desc{font-size:14px;color:rgba(240,240,240,.45);line-height:1.8}
+.ps-visual{width:180px;flex-shrink:0;padding-top:14px}
+.ps-bar-wrap{height:6px;background:rgba(255,255,255,.06);border-radius:3px;margin-top:12px;overflow:hidden}
+.ps-bar{height:100%;border-radius:3px;background:var(--neon);transform:scaleX(0);transform-origin:left;transition:transform 1s .3s ease}
+.proc-step.vis .ps-bar{transform:scaleX(1)}
+.ps-pct{font-family:var(--font-d);font-size:12px;font-weight:700;color:var(--neon);margin-top:6px}
+
+/* ========= CONTACT PAGE ========= */
+#p-contato{padding:110px 5% 80px}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;max-width:1100px;margin:60px auto 0}
+.ci-title{font-family:var(--font-d);font-size:20px;font-weight:700;margin-bottom:12px}
+.ci-p{font-size:14px;color:rgba(240,240,240,.45);line-height:1.8;margin-bottom:36px}
+.ci-item{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.ci-ico{width:40px;height:40px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-ico svg{width:17px;height:17px;stroke:var(--neon);fill:none;stroke-width:1.5}
+.ci-lbl{font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:.1em}
+.ci-val{font-size:14px;font-weight:500}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,240,240,.4);margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:var(--white);padding:13px 16px;font-family:var(--font-b);font-size:13px;border-radius:2px;outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(0,255,136,.4)}
+.fg select option{background:var(--dark)}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn-wa{width:100%;background:var(--neon);color:var(--black);padding:16px;font-size:13px;font-weight:700;font-family:var(--font-d);letter-spacing:.06em;border:none;border-radius:2px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;text-transform:uppercase;margin-top:6px}
+.btn-wa:hover{background:#fff;transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,255,136,.2)}
+
+/* SERVICE DETAIL PAGE */
+#p-svc{padding:110px 5% 80px;display:none}
+.svc-detail-hero{max-width:800px;margin-bottom:70px}
+.svc-detail-num{font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.2em;color:rgba(0,255,136,.5);margin-bottom:20px}
+.svc-detail-name{font-family:var(--font-d);font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-.02em;line-height:1;margin-bottom:20px}
+.svc-detail-desc{font-size:17px;color:rgba(240,240,240,.5);line-height:1.85;font-weight:300}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,255,136,.06);margin:60px 0}
+.svc-block{background:var(--dark);padding:36px 32px}
+.svc-block-t{font-family:var(--font-d);font-size:16px;font-weight:700;margin-bottom:10px;color:var(--neon)}
+.svc-block-d{font-size:13px;color:rgba(240,240,240,.45);line-height:1.8}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,255,136,.6);text-decoration:none;margin-bottom:40px;cursor:pointer;background:none;border:none;transition:all .2s}
+.back-btn:hover{color:var(--neon);gap:14px}
+.svc-cta-box{background:var(--dark);border:1px solid rgba(0,255,136,.15);border-radius:4px;padding:48px;text-align:center;margin-top:60px}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:60px 5% 36px}
+.ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.04)}
+.ft-copy{font-size:12px;color:rgba(240,240,240,.2)}
+.ft-links{display:flex;gap:28px;list-style:none}
+.ft-links a,.ft-links button{font-size:12px;color:rgba(240,240,240,.3);text-decoration:none;transition:color .2s;cursor:pointer;background:none;border:none;font-family:var(--font-b);min-height:44px;display:inline-flex;align-items:center}
+.ft-links a:hover,.ft-links button:hover{color:var(--neon)}
+.ft-soc{display:flex;gap:10px}
+.ft-soc a{width:44px;height:44px;border:1px solid rgba(255,255,255,.07);border-radius:6px;display:flex;align-items:center;justify-content:center;color:rgba(240,240,240,.35);text-decoration:none;transition:all .2s;cursor:pointer}
+.ft-soc a:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,255,136,.08)}
+
+/* TICKER */
+.ticker{background:var(--dark);border-top:1px solid rgba(0,255,136,.08);border-bottom:1px solid rgba(0,255,136,.08);padding:13px 0;overflow:hidden}
+.tk-track{display:flex;width:max-content;animation:tick 22s linear infinite}
+.tk-item{white-space:nowrap;font-family:var(--font-d);font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(240,240,240,.25);padding:0 36px}
+.tk-item .dot{color:var(--neon);margin-right:36px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rev.v{opacity:1;transform:none}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--neon)}
+
+/* consolidated above */
+
+/* ========= SUPERMERCADO ========= */
+#p-mercado{padding:0;overflow:hidden;background:var(--black)}
+
+/* Scene sky/floor */
+.mkt-scene{position:relative;min-height:100vh;background:linear-gradient(180deg,#0a0a1a 0%,#0d1a12 60%,#060e08 100%);overflow:hidden;padding-top:70px}
+
+/* Floating shelves bg illustration */
+.mkt-bg-shelves{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.35}
+.mkt-bg-shelves svg{width:100%;height:100%}
+
+/* Header */
+.mkt-header{text-align:center;padding:40px 5% 20px;position:relative;z-index:2}
+.mkt-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);border-radius:100px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--neon);margin-bottom:18px}
+.mkt-title{font-family:var(--font-d);font-size:clamp(28px,5vw,60px);font-weight:800;line-height:1.05;margin-bottom:12px;letter-spacing:-.02em}
+.mkt-title em{font-style:normal;color:var(--neon)}
+.mkt-sub{font-size:15px;color:rgba(240,240,240,.4);font-weight:300;max-width:500px;margin:0 auto;line-height:1.75}
+
+/* CART FLOATING */
+.mkt-cart-float{position:fixed;bottom:28px;right:28px;z-index:500;cursor:pointer}
+.mkt-cart-btn{width:60px;height:60px;background:var(--neon);border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(0,255,136,.4);transition:all .3s;cursor:pointer;position:relative}
+.mkt-cart-btn:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(0,255,136,.6)}
+.mkt-cart-btn svg{width:24px;height:24px;stroke:var(--black);fill:none;stroke-width:2}
+.mkt-cart-count{position:absolute;top:-6px;right:-6px;background:#ff4444;color:#fff;border-radius:50%;width:22px;height:22px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--black);opacity:0;transform:scale(0);transition:all .3s}
+.mkt-cart-count.show{opacity:1;transform:scale(1)}
+
+/* SHELVES LAYOUT */
+.mkt-shelves{max-width:1200px;margin:0 auto;padding:20px 5% 40px;position:relative;z-index:2}
+.mkt-shelf{margin-bottom:48px}
+.mkt-shelf-label{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,255,136,.4);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.mkt-shelf-label::after{content:'';flex:1;height:1px;background:rgba(0,255,136,.1)}
+.mkt-shelf-plank{background:rgba(255,255,255,.02);border:1px solid rgba(0,255,136,.07);border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;position:relative}
+.mkt-shelf-plank::before{content:'';position:absolute;bottom:-10px;left:0;right:0;height:10px;background:linear-gradient(180deg,rgba(0,255,136,.04),transparent);border-radius:0 0 8px 8px;pointer-events:none}
+
+/* Product cards */
+.mkt-product{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:all .25s;position:relative;user-select:none;text-align:center}
+.mkt-product:hover{border-color:rgba(0,255,136,.35);background:rgba(0,255,136,.05);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,255,136,.12)}
+.mkt-product.in-cart{border-color:rgba(0,255,136,.5);background:rgba(0,255,136,.08)}
+.mkt-product.in-cart::after{content:'✓';position:absolute;top:8px;right:8px;width:18px;height:18px;background:var(--neon);color:var(--black);border-radius:50%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mkt-product-icon{font-size:36px;line-height:1;filter:drop-shadow(0 2px 8px rgba(0,255,136,.3))}
+.mkt-product-name{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--white);line-height:1.3}
+.mkt-product-desc{font-size:10px;color:rgba(240,240,240,.35);line-height:1.5}
+.mkt-product-add{margin-top:4px;background:transparent;border:1px solid rgba(0,255,136,.2);color:rgba(0,255,136,.7);font-size:10px;font-weight:700;font-family:var(--font-d);letter-spacing:.08em;padding:5px 12px;border-radius:100px;cursor:pointer;transition:all .2s}
+.mkt-product:hover .mkt-product-add{background:rgba(0,255,136,.1);border-color:rgba(0,255,136,.5);color:var(--neon)}
+.mkt-product.in-cart .mkt-product-add{background:rgba(0,255,136,.15);border-color:var(--neon);color:var(--neon)}
+
+/* Flying animation */
+@keyframes flyToCart{
+  0%{opacity:1;transform:scale(1)}
+  40%{opacity:1;transform:scale(1.3)}
+  100%{opacity:0;transform:scale(.2) translate(var(--fx),var(--fy))}
+}
+.mkt-fly{position:fixed;font-size:32px;pointer-events:none;z-index:9999;animation:flyToCart .7s ease-in forwards}
+
+/* CART DRAWER */
+.mkt-drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:600;opacity:0;pointer-events:none;transition:opacity .3s}
+.mkt-drawer-overlay.open{opacity:1;pointer-events:all}
+.mkt-drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--dark);border-left:1px solid rgba(0,255,136,.15);z-index:601;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}.mkt-drawer.open{transform:translateX(0)}
+.mkt-drawer-head{padding:24px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.mkt-drawer-title{font-family:var(--font-d);font-size:18px;font-weight:800}
+.mkt-drawer-close{background:none;border:none;color:rgba(240,240,240,.4);font-size:20px;cursor:pointer;padding:4px;transition:color .2s}
+.mkt-drawer-close:hover{color:var(--neon)}
+.mkt-drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.mkt-cart-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px 14px;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.mkt-cart-item-icon{font-size:24px;flex-shrink:0}
+.mkt-cart-item-name{font-family:var(--font-d);font-size:13px;font-weight:700;flex:1}
+.mkt-cart-item-remove{background:none;border:none;color:rgba(240,240,240,.25);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px;transition:all .2s}
+.mkt-cart-item-remove:hover{color:#ff4444;background:rgba(255,68,68,.1)}
+.mkt-cart-empty{text-align:center;padding:60px 20px;color:rgba(240,240,240,.25)}
+.mkt-cart-empty div{font-size:48px;margin-bottom:12px}
+.mkt-cart-empty p{font-size:13px}
+.mkt-drawer-footer{padding:20px 24px;border-top:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.mkt-checkout-btn{width:100%;padding:16px;background:var(--neon);color:var(--black);border:none;border-radius:4px;font-family:var(--font-d);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px}
+.mkt-checkout-btn:hover{background:#fff;box-shadow:0 10px 40px rgba(0,255,136,.3);transform:translateY(-2px)}
+.mkt-checkout-btn:disabled{background:rgba(0,255,136,.2);color:rgba(0,0,0,.3);cursor:not-allowed;transform:none;box-shadow:none}
+
+/* CELEBRATION / RESULT MODAL */
+.mkt-result-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:700;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:20px}
+.mkt-result-overlay.open{opacity:1;pointer-events:all}
+.mkt-result-modal{background:var(--dark);border:1px solid rgba(0,255,136,.25);border-radius:16px;max-width:560px;width:100%;padding:48px 40px;text-align:center;position:relative;overflow:hidden;transform:scale(.9);transition:transform .4s}
+.mkt-result-overlay.open .mkt-result-modal{transform:scale(1)}
+.mkt-result-modal::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(0,255,136,.07) 0%,transparent 70%);pointer-events:none}
+.mkt-result-emoji{font-size:64px;margin-bottom:16px;animation:bounceIn .6s .2s both}
+@keyframes bounceIn{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.mkt-result-title{font-family:var(--font-d);font-size:clamp(22px,4vw,32px);font-weight:800;margin-bottom:8px;color:var(--neon)}
+.mkt-result-msg{font-size:16px;color:rgba(240,240,240,.6);line-height:1.75;margin-bottom:24px;font-style:italic}
+.mkt-result-items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.mkt-result-tag{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.2);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:700;font-family:var(--font-d);color:rgba(0,255,136,.8);letter-spacing:.06em}
+.mkt-result-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mkt-result-close{position:absolute;top:16px;right:16px;background:none;border:none;color:rgba(240,240,240,.3);font-size:20px;cursor:pointer;transition:color .2s}
+.mkt-result-close:hover{color:var(--neon)}
+
+/* Confetti */
+.mkt-confetti{position:fixed;inset:0;pointer-events:none;z-index:800;overflow:hidden}
+.conf-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confFall var(--cd) var(--cdl) ease-in forwards}
+@keyframes confFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* Mascot helper character */
+.mkt-mascot{position:fixed;bottom:100px;right:28px;z-index:450;pointer-events:none;animation:mascotBob 3s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mkt-mascot svg{width:60px;height:60px;filter:drop-shadow(0 4px 12px rgba(0,255,136,.4))}
+
+/* Responsive mercado — handled in main responsive block above */
+/* ===== COMPREHENSIVE RESPONSIVE ===== */
+
+/* Tablets largos e desktops médios */
+@media(max-width:1100px){
+  .planos{grid-template-columns:1fr}
+  .plano.destaque{order:-1}
+  .balloons{grid-template-columns:repeat(2,1fr)}
+  .contact-wrap{grid-template-columns:1fr;gap:40px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .comp-table{font-size:12px}
+  .ft{flex-direction:column;align-items:flex-start;gap:24px}
+  .ft-links{flex-wrap:wrap;gap:16px}
+}
+
+/* Tablets */
+@media(max-width:900px){
+  .plano-inner{padding:32px 28px 28px}
+  .pkg-sub{font-size:14px}
+  .proc-step{gap:20px}
+}
+
+@media(max-width:800px){
+  .obj-banner{flex-direction:column;text-align:center;padding:20px}
+  .proof-before-after{grid-template-columns:1fr;gap:12px}
+  .proof-arrow{transform:rotate(90deg)}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-cta{flex-direction:column}
+  .modal-cta .btn-p,.modal-cta .btn-o{width:100%;text-align:center;justify-content:center}
+  .comp-section{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .hero-globe-wrap{width:min(380px,88vw);height:min(380px,88vw)}
+  .svc-cta-box{padding:32px 24px}
+  .mkt-shelf-plank{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Mobile landscape & phones grandes */
+@media(max-width:700px){
+  .nav-links,.nav-cta{display:none}
+  .hbg{display:flex}
+
+  /* Pages padding */
+  #p-pacotes{padding:80px 4% 60px}
+  #p-servicos,#p-processo,#p-contato{padding:80px 4% 60px}
+  #p-svc{padding:80px 4% 60px}
+
+  /* Grids → coluna única */
+  .balloons{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .fg-row{grid-template-columns:1fr}
+
+  /* Processo */
+  .proc-steps::before{left:28px}
+  .ps-num{width:56px;height:56px;font-size:12px}
+  .ps-visual{display:none}
+  .proc-step{gap:16px;padding:24px 0}
+
+  /* Planos */
+  .plano-inner{padding:28px 20px 24px}
+  .plano-art{height:100px}
+  .plano-cta{padding:13px;font-size:11px}
+
+  /* Hero */
+  .hero-btns{gap:10px;flex-direction:column;align-items:center}
+  .hero-btns .btn-p,.hero-btns .btn-o{padding:14px 28px;font-size:13px;width:100%;max-width:280px;text-align:center;display:flex;align-items:center;justify-content:center}
+
+  /* Pacotes CTA */
+  .pkg-cta{padding:40px 20px;margin-top:48px}
+  .pkg-cta-title{font-size:clamp(20px,5vw,32px)}
+
+  /* Cards e provas */
+  .proof-card{padding:24px 20px}
+  .balloon{padding:28px 20px 24px}
+
+  /* Headers */
+  .svc-header{text-align:center;padding:0 4% 40px}
+  .contact-wrap{padding:0}
+
+  /* Banner objeção */
+  .obj-banner{gap:14px}
+
+  /* Footer */
+  .ft{gap:20px}
+  .ft-links{gap:12px}
+
+  /* Mobile menu items */
+  #mob a,#mob button{font-size:22px;padding:10px 0;min-height:52px}
+
+  /* Mercado */
+  .mkt-shelf-plank{grid-template-columns:repeat(2,1fr)}
+  .mkt-result-modal{padding:32px 20px}
+  .mkt-result-cta{flex-direction:column;gap:10px}
+  .mkt-result-cta .btn-p,.mkt-result-cta .btn-o{width:100%;text-align:center;display:flex;align-items:center;justify-content:center}
+  .mkt-cart-float{bottom:20px;right:16px}
+  .mkt-mascot{bottom:88px;right:16px}
+}
+
+/* Phones médios */
+@media(max-width:480px){
+  /* Globals */
+  .planos{gap:1px}
+
+  /* Globe */
+  .hero-globe-wrap{width:min(300px,90vw);height:min(300px,90vw)}
+
+  /* Tipografia hero */
+  .hero-brand{font-size:clamp(30px,8vw,48px);margin-top:20px}
+  .hero-sub{font-size:13px;padding:0 12px}
+
+  /* Títulos de seção */
+  .pkg-title{font-size:clamp(24px,7vw,38px)}
+  .s-title{font-size:clamp(24px,7vw,38px)}
+  .mkt-title{font-size:clamp(22px,7vw,36px)}
+  .comp-title{font-size:clamp(18px,5vw,24px)}
+
+  /* Plano inner */
+  .plano-inner{padding:22px 16px 20px}
+  .plano-name{font-size:20px}
+  .plano-desc{font-size:12px}
+  .plano-items li{font-size:12px}
+  .plano-art{height:90px}
+
+  /* Balloon */
+  .balloon{padding:24px 16px 20px}
+  .b-name{font-size:18px}
+  .b-desc{font-size:12px}
+
+  /* Processo */
+  .ps-title{font-size:18px}
+  .ps-desc{font-size:13px}
+
+  /* Contato form */
+  .fg input,.fg select,.fg textarea{padding:12px 14px}
+  .btn-wa{padding:14px;font-size:12px}
+
+  /* Comparativo */
+  .comp-table th,.comp-table td{padding:10px 10px;font-size:11px}
+
+  /* Mercado produtos */
+  .mkt-shelf-plank{grid-template-columns:repeat(2,1fr);gap:8px}
+  .mkt-product{padding:12px 10px}
+  .mkt-product-icon{font-size:28px}
+  .mkt-product-name{font-size:11px}
+  .mkt-product-desc{font-size:9px;display:none}
+
+  /* Drawer */
+  .mkt-drawer{width:100vw}
+
+  /* Chat */
+  .chat-bubble{bottom:16px;left:12px}
+  .chat-window{bottom:86px;left:8px;width:calc(100vw - 16px)}
+  .qr-btn{font-size:10px;padding:6px 10px}
+
+  /* Footer */
+  .ft-copy{font-size:11px}
+  .ft-links{gap:10px}
+  .ft-links a,.ft-links button{font-size:11px}
+
+  /* Scroll hint */
+  .scroll-hint{bottom:20px}
+
+  /* Modal */
+  .balloon-modal{padding:24px 16px;width:95%}
+  .modal-name{font-size:clamp(22px,6vw,32px)}
+  .modal-cta .btn-p,.modal-cta .btn-o{font-size:12px;padding:12px 20px}
+}
+
+/* Phones pequenos */
+@media(max-width:375px){
+  nav{padding:14px 4%}
+  .logo{font-size:17px}
+  .hero-globe-wrap{width:260px;height:260px}
+  .hero-brand{font-size:clamp(26px,9vw,42px)}
+  .hero-btns .btn-p,.hero-btns .btn-o{max-width:240px}
+  .pkg-title,.s-title{font-size:clamp(22px,8vw,34px)}
+  .plano-inner{padding:18px 14px 16px}
+  .balloon{padding:20px 14px 18px}
+  .mkt-shelf-plank{grid-template-columns:1fr 1fr}
+  .mkt-product-name{font-size:10px}
+  #mob a,#mob button{font-size:20px}
+}
+
+/* Telas muito largas */
+@media(min-width:1400px){
+  .balloons{max-width:1400px;margin-left:auto;margin-right:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div id="prog"></div>
+
+<nav id="nav">
+  <button class="logo" onclick="showPage('home')">MOSSION<span>X</span></button>
+  <ul class="nav-links">
+    <li><button onclick="showPage('home')">Home</button></li>
+    <li><button onclick="showPage('pacotes')">Pacotes</button></li>
+    <li><button onclick="showPage('servicos')">Serviços</button></li>
+    <li><button onclick="showPage('processo')">Processo</button></li>
+    <li><button onclick="showPage('contato')">Contato</button></li>
+    <li><button onclick="showPage('mercado')" style="color:var(--neon)">🛒 Mercado</button></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contato')">Diagnóstico Gratuito</button>
+  <button class="hbg" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<div id="mob">
+  <button id="mob-x" onclick="toggleMob()">✕</button>
+  <button onclick="showPage('home');toggleMob()">Home</button>
+  <button onclick="showPage('pacotes');toggleMob()">Pacotes</button>
+  <button onclick="showPage('servicos');toggleMob()">Serviços</button>
+  <button onclick="showPage('processo');toggleMob()">Processo</button>
+  <button onclick="showPage('contato');toggleMob()">Contato</button>
+  <button onclick="showPage('mercado');toggleMob()" style="color:var(--neon)">🛒 Mercado</button>
+</div>
+
+<!-- ============ HOME ============ -->
+<div id="p-home" class="page active">
+  <div id="particles-wrap" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+
+  <div class="hero-globe-wrap" aria-label="Animação: conquistando o planeta digital" role="img">
+    <div class="globe-lines"></div>
+    <div class="globe-glow"></div>
+    <div class="orb"></div>
+    <div class="orb2"></div>
+    <div class="globe-core">
+      <!-- BASE GLOBE — keeps spinning always -->
+      <svg viewBox="0 0 340 340" class="globe-svg" style="position:absolute;inset:0;width:100%;height:100%">
+        <defs>
+          <radialGradient id="gg" cx="38%" cy="35%">
+            <stop offset="0%" stop-color="#00FF88" stop-opacity=".25"/>
+            <stop offset="40%" stop-color="#00FF88" stop-opacity=".06"/>
+            <stop offset="100%" stop-color="#00FF88" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="gc"><circle cx="170" cy="170" r="150"/></clipPath>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="170" cy="170" r="150" fill="url(#gg)" stroke="rgba(0,255,136,.22)" stroke-width="1"/>
+        <g clip-path="url(#gc)" fill="none" stroke="rgba(0,255,136,.1)" stroke-width=".8">
+          <ellipse cx="170" cy="170" rx="150" ry="40"/>
+          <ellipse cx="170" cy="170" rx="150" ry="80"/>
+          <ellipse cx="170" cy="170" rx="150" ry="120"/>
+          <ellipse cx="170" cy="170" rx="150" ry="145"/>
+          <ellipse cx="170" cy="170" rx="40" ry="150"/>
+          <ellipse cx="170" cy="170" rx="80" ry="150"/>
+          <ellipse cx="170" cy="170" rx="120" ry="150"/>
+        </g>
+        <g clip-path="url(#gc)">
+          <circle cx="130" cy="130" r="3" fill="#00FF88" opacity=".8"/>
+          <circle cx="130" cy="130" r="8" fill="none" stroke="#00FF88" stroke-width=".5" opacity=".4"/>
+          <circle cx="200" cy="155" r="2.5" fill="#00FF88" opacity=".6"/>
+          <circle cx="175" cy="200" r="2" fill="#00FF88" opacity=".5"/>
+          <circle cx="145" cy="185" r="2" fill="#00FF88" opacity=".4"/>
+          <line x1="130" y1="130" x2="200" y2="155" stroke="rgba(0,255,136,.25)" stroke-width=".8"/>
+          <line x1="200" y1="155" x2="175" y2="200" stroke="rgba(0,255,136,.2)" stroke-width=".8"/>
+          <line x1="175" y1="200" x2="145" y2="185" stroke="rgba(0,255,136,.15)" stroke-width=".8"/>
+        </g>
+      </svg>
+
+      <!-- CONQUEST OVERLAY — not spinning -->
+      <svg viewBox="0 0 340 340" class="globe-conquest" style="position:absolute;inset:0;width:100%;height:100%">
+        <defs>
+          <clipPath id="gc2"><circle cx="170" cy="170" r="148"/></clipPath>
+          <filter id="neonGlow">
+            <feGaussianBlur stdDeviation="2.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Burst glow at planet top -->
+        <circle class="conquest-glow" cx="170" cy="30" r="10" fill="#00FF88" filter="url(#neonGlow)"/>
+
+        <!-- Hologram: descends from y=-20 to land at planet top (y=20) -->
+        <!-- figure origin: feet at y=20 (planet surface), head at y=20-36=-16 -->
+        <g class="holo-figure" filter="url(#neonGlow)" transform="translate(170,20)">
+          <!-- Legs (feet touch planet surface at y=0 in local) -->
+          <line x1="-6" y1="-8" x2="-10" y2="4" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="6" y1="-8" x2="10" y2="4" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Body -->
+          <line x1="0" y1="-8" x2="0" y2="-22" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Arms - right arm raised holding pole -->
+          <line x1="0" y1="-18" x2="-9" y2="-12" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="0" y1="-18" x2="10" y2="-28" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle r="6" cy="-29" fill="none" stroke="#00FF88" stroke-width="1.5"/>
+          <!-- Flag pole — planted at feet level going UP -->
+          <line x1="11" y1="-2" x2="11" y2="-46" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Flag fabric — unfolds from pole top -->
+          <rect class="holo-flag" x="11" y="-46" width="24" height="13" fill="#00FF88" opacity=".9" rx="1"/>
+          <!-- X on flag -->
+          <g class="holo-flag">
+            <line x1="14" y1="-43" x2="32" y2="-36" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="32" y1="-43" x2="14" y2="-36" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <!-- Ground impact circle at feet -->
+          <ellipse class="holo-flag" cx="0" cy="2" rx="14" ry="4" fill="none" stroke="#00FF88" stroke-width=".8" opacity=".5"/>
+        </g>
+
+        <!-- Big X mark drawn over the globe center -->
+        <g clip-path="url(#gc2)">
+          <line class="conquest-x1" x1="100" y1="100" x2="240" y2="240" stroke="#00FF88" stroke-width="3.5" stroke-linecap="round" filter="url(#neonGlow)"/>
+          <line class="conquest-x2" x1="240" y1="100" x2="100" y2="240" stroke="#00FF88" stroke-width="3.5" stroke-linecap="round" filter="url(#neonGlow)"/>
+        </g>
+
+        <!-- Particle burst from planet top -->
+        <circle class="burst-dot" cx="170" cy="30" r="4" fill="#00FF88" style="--bx:translate(0,-45px)"/>
+        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(32px,-32px);animation-delay:.04s"/>
+        <circle class="burst-dot" cx="170" cy="30" r="4" fill="#00FF88" style="--bx:translate(45px,0px);animation-delay:.08s"/>
+        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(32px,32px);animation-delay:.06s"/>
+        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(0,45px);animation-delay:.03s"/>
+        <circle class="burst-dot" cx="170" cy="30" r="4" fill="#00FF88" style="--bx:translate(-32px,32px);animation-delay:.07s"/>
+        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(-45px,0px);animation-delay:.05s"/>
+        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(-32px,-32px);animation-delay:.02s"/>
+      </svg>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-brand">MOSSION<span>X</span></div>
+  <p class="hero-sub">Transformamos atenção em vendas. Estratégias de marketing, conteúdo e posicionamento para empresas que desejam crescer de verdade.</p>
+  <div class="hero-btns">
+    <button class="btn-p" onclick="showPage('pacotes')">Ver Pacotes</button>
+    <button class="btn-o" onclick="showPage('contato')">Diagnóstico Gratuito</button>
+  </div>
+
+  <div class="scroll-hint">
+    <span class="scroll-txt">role para baixo</span>
+    <div class="scroll-dot"></div>
+  </div>
+</div>
+
+<!-- ============ PACOTES ============ -->
+<div id="p-pacotes" class="page">
+
+  <div class="pkg-header">
+    <div class="pkg-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Investimento Personalizado
+    </div>
+    <div class="pkg-title">Escolha o plano<br>certo para crescer.</div>
+    <p class="pkg-sub">Cada plano foi desenhado para um momento específico do seu negócio. Sem taxa de setup. Sem contrato de 12 meses. Só resultado.</p>
+  </div>
+
+  <!-- Objeção -->
+  <div class="obj-banner rev">
+    <div class="obj-ico">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="obj-text">
+      <strong>"Não sei se meu negócio precisa disso agora"</strong> — Essa é a objeção mais comum que ouvimos. Por isso, oferecemos um <strong>diagnóstico gratuito de 30 minutos</strong> antes de qualquer investimento. Você descobre exatamente o que faz sentido para o seu momento.
+    </div>
+  </div>
+
+  <!-- PLANOS -->
+  <div class="planos rev">
+
+    <!-- PLANO 1: Presença -->
+    <div class="plano" onclick="handlePlanoClick(this,'presenca')">
+      <div class="plano-accent"></div>
+      <div class="plano-inner">
+        <div class="plano-num">Plano 01</div>
+        <div class="plano-art">
+          <div class="art-social">
+            <div class="s-bar" style="height:28%;animation-delay:.0s"></div>
+            <div class="s-bar" style="height:45%;animation-delay:.1s"></div>
+            <div class="s-bar" style="height:38%;animation-delay:.2s"></div>
+            <div class="s-bar" style="height:65%;animation-delay:.3s"></div>
+            <div class="s-bar" style="height:52%;animation-delay:.4s"></div>
+            <div class="s-bar hi" style="height:92%;animation-delay:.5s"></div>
+          </div>
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+        </div>
+        <div class="plano-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <div class="plano-name">Plano Presença</div>
+        <div class="plano-desc">Para clínicas, salões e consultórios que querem dominar as redes sociais com conteúdo estratégico e consistente. Sua marca presente todos os dias, posicionada como referência.</div>
+        <ul class="plano-items">
+          <li>Planejamento editorial mensal completo</li>
+          <li>Criação de artes, copies e legendas</li>
+          <li>Gestão ativa de comunidade (comentários, DMs)</li>
+          <li>Crescimento orgânico com estratégia de hashtags</li>
+          <li>Relatório mensal de desempenho</li>
+          <li>Reunião de alinhamento quinzenal</li>
+        </ul>
+        <div class="plano-inv-label">Investimento</div>
+        <div class="plano-inv">Personalizado para o seu negócio →</div>
+        <button class="plano-cta">Quero minha proposta <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- PLANO 2: Performance -->
+    <div class="plano" onclick="handlePlanoClick(this,'performance')">
+      <div class="plano-accent"></div>
+      <div class="plano-inner">
+        <div class="plano-num">Plano 02</div>
+        <div class="plano-art">
+          <div class="art-trafico">
+            <div class="t-layer">VISITANTES</div>
+            <div class="t-layer">LEADS</div>
+            <div class="t-layer">OPORTUNIDADES</div>
+            <div class="t-layer">CONVERSÕES</div>
+          </div>
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+        </div>
+        <div class="plano-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="plano-name">Plano Performance</div>
+        <div class="plano-desc">Para negócios que querem gerar leads e vendas com anúncios. Campanhas no Meta Ads e Google Ads otimizadas para o máximo retorno, com criativos persuasivos e gestão diária.</div>
+        <ul class="plano-items">
+          <li>Estratégia de funil completa (topo ao fundo)</li>
+          <li>Campanhas Meta Ads + Google Ads</li>
+          <li>Criação de criativos em vídeo, carrossel e estático</li>
+          <li>Testes A/B contínuos de anúncios</li>
+          <li>Otimização diária de ROAS e CPA</li>
+          <li>Dashboard de métricas em tempo real</li>
+        </ul>
+        <div class="plano-inv-label">Investimento</div>
+        <div class="plano-inv">Personalizado para o seu negócio →</div>
+        <button class="plano-cta">Quero minha proposta <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- PLANO 3: MOSSIONX (destaque) -->
+    <div class="plano destaque" onclick="handlePlanoClick(this,'mossionx')">
+      <div class="plano-accent"></div>
+      <div class="destaque-badge">★ Mais Completo</div>
+      <div class="plano-inner">
+        <div class="plano-num">Plano 03</div>
+        <div class="plano-art" style="background:rgba(0,255,136,.06)">
+          <div class="art-all">
+            <div class="all-rings">
+              <div class="all-ring"></div>
+              <div class="all-ring"></div>
+              <div class="all-ring"></div>
+              <div class="all-core"></div>
+            </div>
+          </div>
+          <div class="b-icon" style="background:rgba(0,255,136,.2);border-color:rgba(0,255,136,.4)">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+        <div class="plano-icon" style="background:rgba(0,255,136,.15);border-color:rgba(0,255,136,.4)">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="plano-name">Plano MOSSIONX</div>
+        <div class="plano-desc">Domínio total do digital. Social Media + Tráfego Pago + Branding integrados em uma única estratégia de crescimento acelerado. Para quem quer ser referência no mercado.</div>
+        <ul class="plano-items">
+          <li class="li-destaque">Tudo do Plano Presença + Performance</li>
+          <li class="li-destaque">Identidade visual e posicionamento estratégico</li>
+          <li class="li-destaque">Produção audiovisual: Reels e vídeos institucionais</li>
+          <li class="li-destaque">Consultoria estratégica mensal com especialista</li>
+          <li class="li-destaque">Dashboard exclusivo com todos os KPIs integrados</li>
+          <li class="li-destaque">Suporte prioritário via WhatsApp (resposta em 2h)</li>
+          <li class="li-destaque">Reunião semanal de performance e direcionamento</li>
+        </ul>
+        <div class="plano-inv-label">Investimento</div>
+        <div class="plano-inv">Personalizado para o seu negócio →</div>
+        <button class="plano-cta">Quero crescer com o MOSSIONX <span>→</span></button>
+      </div>
+    </div>
+
+  </div><!-- /planos -->
+
+  <!-- COMPARATIVO -->
+  <div class="comp-section rev">
+    <div class="comp-title">Compare os planos</div>
+    <p class="comp-sub">Tudo o que está incluso em cada nível de investimento</p>
+    <div style="overflow-x:auto">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Recurso</th>
+          <th>Presença</th>
+          <th>Performance</th>
+          <th class="th-d">MOSSIONX</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Gestão de Social Media</td><td><span class="ck">✓</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Criação de Conteúdo (artes e copy)</td><td><span class="ck">✓</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Campanhas Meta Ads</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Campanhas Google Ads</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Criativos de anúncio (vídeo + estático)</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Produção audiovisual (Reels e vídeos)</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Branding e identidade visual</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Consultoria estratégica mensal</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Relatório de desempenho</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Suporte prioritário WhatsApp</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr><td>Dashboard de KPIs integrado</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- PROVA SOCIAL -->
+  <div class="proof-section rev">
+    <div class="s-label" style="margin-bottom:24px">Caso de Sucesso</div>
+    <div class="proof-card">
+      <div class="proof-quote">"A MOSSIONX transformou a presença digital do nosso consultório. Passamos a ser reconhecidos na região e os agendamentos cresceram de forma consistente desde o início da parceria."</div>
+      <div class="proof-before-after">
+        <div class="proof-stat proof-before">
+          <div class="proof-stat-num">Antes</div>
+          <div class="proof-stat-label">Zero investimento em marketing digital</div>
+        </div>
+        <div class="proof-arrow">→</div>
+        <div class="proof-stat proof-after">
+          <div class="proof-stat-num">Crescimento</div>
+          <div class="proof-stat-label">Reconhecimento local e agendamentos em alta</div>
+        </div>
+      </div>
+      <div class="proof-name">Clínica médica — São Paulo, SP · Caso ilustrativo — resultado disponível mediante consulta</div>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="pkg-cta rev">
+    <div class="pkg-cta-title">Não sabe qual plano escolher?</div>
+    <p class="pkg-cta-sub">Converse com a gente. Em 30 minutos você sabe exatamente o que faz sentido para o seu momento — sem compromisso.</p>
+    <button class="btn-p" onclick="showPage('contato')">Diagnóstico Gratuito de 30 min</button>
+  </div>
+
+</div><!-- /p-pacotes -->
+
+<!-- ============ SERVIÇOS ============ -->
+<div id="p-servicos" class="page">
+  <div class="svc-header">
+    <div class="s-label">Serviços</div>
+    <div class="s-title">Soluções completas<br>para crescer.</div>
+    <div class="s-sub">Do planejamento à execução, cobertura total para dominar o digital.</div>
+  </div>
+
+  <div class="balloons rev">
+    <!-- Balloon 1 — Social Media -->
+    <div class="balloon" style="--bf:7s;--bfd:0s;--bfy:-10px" onclick="openBalloon(1,this)">
+      <div class="b-num">01</div>
+      <div class="b-art">
+        <div class="art-sm">
+          <div class="art-sm-bar" style="height:30%;animation-delay:.0s"></div>
+          <div class="art-sm-bar" style="height:50%;animation-delay:.1s"></div>
+          <div class="art-sm-bar" style="height:40%;animation-delay:.2s"></div>
+          <div class="art-sm-bar" style="height:70%;animation-delay:.3s"></div>
+          <div class="art-sm-bar" style="height:55%;animation-delay:.4s"></div>
+          <div class="art-sm-bar hi" style="height:95%;animation-delay:.5s"></div>
+        </div>
+        <div class="b-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+      </div>
+      <div class="b-name">Social Media</div>
+      <div class="b-desc">Gerenciamento completo das suas redes sociais com estratégia, criação de conteúdo, gestão de comunidade e crescimento orgânico acelerado.</div>
+      <div class="b-tags"><span class="b-tag">Planejamento</span><span class="b-tag">Criação</span><span class="b-tag">Gestão</span><span class="b-tag">Crescimento</span></div>
+      <button class="b-more">Ver detalhes →</button>
+    </div>
+
+    <!-- Balloon 2 — Tráfego Pago -->
+    <div class="balloon" style="--bf:8s;--bfd:.5s;--bfy:-14px" onclick="openBalloon(2,this)">
+      <div class="b-num">02</div>
+      <div class="b-art">
+        <div class="art-tf">
+          <div class="tf-layer">VISITANTES</div>
+          <div class="tf-layer">LEADS</div>
+          <div class="tf-layer">OPORTUNIDADES</div>
+          <div class="tf-layer">CONVERSÕES</div>
+        </div>
+        <div class="b-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      </div>
+      <div class="b-name">Tráfego Pago</div>
+      <div class="b-desc">Campanhas de performance no Meta Ads e Google Ads com foco em conversão. Cada real investido trabalhando ao máximo para trazer resultados.</div>
+      <div class="b-tags"><span class="b-tag">Meta Ads</span><span class="b-tag">Google Ads</span><span class="b-tag">Conversão</span></div>
+      <button class="b-more">Ver detalhes →</button>
+    </div>
+
+    <!-- Balloon 3 — Conteúdo -->
+    <div class="balloon" style="--bf:6s;--bfd:1s;--bfy:-8px" onclick="openBalloon(3,this)">
+      <div class="b-num">03</div>
+      <div class="b-art">
+        <div class="art-ct">
+          <div class="ct-frame"><div class="ct-play"></div></div>
+          <div class="ct-frame"></div>
+          <div class="ct-frame"><div class="ct-play"></div></div>
+          <div class="ct-frame"></div>
+          <div class="ct-frame"><div class="ct-play"></div></div>
+        </div>
+        <div class="b-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+      </div>
+      <div class="b-name">Criação de Conteúdo</div>
+      <div class="b-desc">Produção audiovisual completa: reels, vídeos institucionais, captação profissional e edição cinematográfica que representa sua marca de elite.</div>
+      <div class="b-tags"><span class="b-tag">Reels</span><span class="b-tag">Vídeos</span><span class="b-tag">Captação</span><span class="b-tag">Edição</span></div>
+      <button class="b-more">Ver detalhes →</button>
+    </div>
+
+    <!-- Balloon 4 — Branding -->
+    <div class="balloon" style="--bf:9s;--bfd:.3s;--bfy:-12px" onclick="openBalloon(4,this)">
+      <div class="b-num">04</div>
+      <div class="b-art">
+        <div class="art-br"><span class="br-word">BRAND</span></div>
+        <div class="b-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      </div>
+      <div class="b-name">Branding</div>
+      <div class="b-desc">Posicionamento estratégico e construção de identidade visual poderosa. Marcas que ficam na memória e se tornam referência no mercado.</div>
+      <div class="b-tags"><span class="b-tag">Posicionamento</span><span class="b-tag">Identidade Visual</span><span class="b-tag">Estratégia</span></div>
+      <button class="b-more">Ver detalhes →</button>
+    </div>
+
+    <!-- Balloon 5 — Consultoria -->
+    <div class="balloon" style="--bf:7.5s;--bfd:.8s;--bfy:-9px" onclick="openBalloon(5,this)">
+      <div class="b-num">05</div>
+      <div class="b-art">
+        <div class="art-co">
+          <div class="co-radar">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(0,255,136,.12)" stroke-width="1"/>
+              <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(0,255,136,.16)" stroke-width="1"/>
+              <circle cx="50" cy="50" r="15" fill="none" stroke="rgba(0,255,136,.2)" stroke-width="1"/>
+              <g class="radar-sweep">
+                <path d="M50,50 L50,5" stroke="rgba(0,255,136,.0)" stroke-width="1"/>
+                <path d="M50,50 L95,50" fill="rgba(0,255,136,.08)" stroke="none">
+                  <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="3s" repeatCount="indefinite"/>
+                </path>
+                <path d="M50 50 L95 50 A45 45 0 0 0 50 5 Z" fill="rgba(0,255,136,.06)">
+                  <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="3s" repeatCount="indefinite"/>
+                </path>
+              </g>
+              <circle cx="65" cy="35" r="3" fill="#00FF88" opacity=".7"/>
+              <circle cx="40" cy="65" r="2" fill="#00FF88" opacity=".5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="b-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      </div>
+      <div class="b-name">Consultoria Estratégica</div>
+      <div class="b-desc">Diagnóstico completo do seu negócio digital com um plano de ação personalizado para escalar vendas, posicionamento e crescimento.</div>
+      <div class="b-tags"><span class="b-tag">Crescimento</span><span class="b-tag">Vendas</span><span class="b-tag">Marketing</span></div>
+      <button class="b-more">Ver detalhes →</button>
+    </div>
+
+    <!-- Balloon 6 — MOSSIONX Full -->
+    <div class="balloon" style="--bf:8.5s;--bfd:1.2s;--bfy:-13px;border-color:rgba(0,255,136,.25);background:rgba(0,255,136,.04)" onclick="showPage('pacotes')">
+      <div class="b-num" style="color:rgba(0,255,136,.15)">★</div>
+      <div class="b-art" style="background:rgba(0,255,136,.06)">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px">
+          <div style="font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--neon);text-transform:uppercase">Mais Completo</div>
+          <div style="font-family:var(--font-d);font-size:26px;font-weight:800;letter-spacing:-.01em">MOSSIONX</div>
+        </div>
+      </div>
+      <div class="b-name" style="color:var(--neon)">Plano MOSSIONX</div>
+      <div class="b-desc">Todos os serviços integrados em uma única estratégia de crescimento acelerado. O pacote completo para dominar o digital.</div>
+      <div class="b-tags"><span class="b-tag">All-in-One</span><span class="b-tag">Premium</span><span class="b-tag">Escala</span></div>
+      <button class="b-more">Ver pacotes →</button>
+    </div>
+
+  </div><!-- /balloons -->
+</div>
+
+<!-- BALLOON MODAL OVERLAY -->
+<div class="balloon-overlay" id="balloon-overlay" onclick="closeBalloonOverlay(event)">
+  <div class="balloon-overlay-bg"></div>
+  <div class="balloon-modal" id="balloon-modal">
+    <button class="modal-close" onclick="closeBalloon()">✕</button>
+    <div class="modal-num" id="m-num"></div>
+    <div class="modal-name" id="m-name"></div>
+    <div class="modal-desc" id="m-desc"></div>
+    <div class="modal-grid" id="m-grid"></div>
+    <div class="modal-result">
+      <div class="modal-result-l">Resultados esperados</div>
+      <div class="modal-result-v" id="m-res"></div>
+    </div>
+    <div class="modal-cta">
+      <button class="btn-p" onclick="showPage('contato');closeBalloon()">Quero este serviço</button>
+      <button class="btn-o" onclick="showPage('pacotes');closeBalloon()">Ver Pacotes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SERVICE DETAIL ============ -->
+<div id="p-svc">
+  <button class="back-btn" onclick="showPage('servicos')">← Voltar aos Serviços</button>
+  <div class="svc-detail-hero">
+    <div class="svc-detail-num" id="sd-num"></div>
+    <div class="svc-detail-name" id="sd-name"></div>
+    <div class="svc-detail-desc" id="sd-desc"></div>
+  </div>
+  <div class="svc-grid" id="sd-grid"></div>
+  <div style="margin-top:60px">
+    <div class="s-label">Resultados esperados</div>
+    <div class="s-title" id="sd-res" style="margin-top:10px"></div>
+  </div>
+  <div class="svc-cta-box">
+    <div class="s-label" style="justify-content:center;margin-bottom:16px">Pronto para começar?</div>
+    <div class="s-title" style="text-align:center;margin-bottom:20px">Solicite um orçamento <br>sem compromisso.</div>
+    <button class="btn-p" onclick="showPage('contato')" style="margin:0 auto;display:block">Quero um orçamento</button>
+  </div>
+</div>
+
+<!-- ============ PROCESSO ============ -->
+<div id="p-processo" class="page">
+  <div class="svc-header">
+    <div class="s-label">Como trabalhamos</div>
+    <div class="s-title">Seu crescimento<br>em 5 etapas.</div>
+  </div>
+  <div class="proc-steps">
+    <div class="proc-step">
+      <div class="ps-num">01</div>
+      <div class="ps-content">
+        <div class="ps-title">Diagnóstico</div>
+        <div class="ps-desc">Análise completa do seu negócio, concorrentes e oportunidades de crescimento. Identificamos exatamente onde estão os gargalos e oportunidades.</div>
+      </div>
+      <div class="ps-visual">
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Profundidade</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:92%"></div></div>
+        <div class="ps-pct">92%</div>
+      </div>
+    </div>
+    <div class="proc-step">
+      <div class="ps-num">02</div>
+      <div class="ps-content">
+        <div class="ps-title">Planejamento</div>
+        <div class="ps-desc">Estratégia personalizada com metas claras, canais definidos e cronograma detalhado. Cada ação com propósito e objetivo mensurável.</div>
+      </div>
+      <div class="ps-visual">
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Precisão</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:88%"></div></div>
+        <div class="ps-pct">88%</div>
+      </div>
+    </div>
+    <div class="proc-step">
+      <div class="ps-num">03</div>
+      <div class="ps-content">
+        <div class="ps-title">Execução</div>
+        <div class="ps-desc">Implementação precisa e rápida de cada ação planejada com equipe especializada. Do criativo à configuração técnica, tudo com excelência.</div>
+      </div>
+      <div class="ps-visual">
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Velocidade</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:95%"></div></div>
+        <div class="ps-pct">95%</div>
+      </div>
+    </div>
+    <div class="proc-step">
+      <div class="ps-num">04</div>
+      <div class="ps-content">
+        <div class="ps-title">Otimização</div>
+        <div class="ps-desc">Análise contínua dos resultados e ajustes inteligentes para maximizar o ROI. Testamos, aprendemos e melhoramos constantemente.</div>
+      </div>
+      <div class="ps-visual">
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">ROI</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:85%"></div></div>
+        <div class="ps-pct">+740%</div>
+      </div>
+    </div>
+    <div class="proc-step">
+      <div class="ps-num">05</div>
+      <div class="ps-content">
+        <div class="ps-title">Escala</div>
+        <div class="ps-desc">Com a base sólida construída, escalamos o que está funcionando. Mais investimento nas campanhas vencedoras, mais conteúdo que engaja.</div>
+      </div>
+      <div class="ps-visual">
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Crescimento</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
+        <div class="ps-pct">∞</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONTATO ============ -->
+<div id="p-contato" class="page">
+  <div class="svc-header">
+    <div class="s-label">Contato</div>
+    <div class="s-title">Vamos crescer<br>juntos?</div>
+    <div class="s-sub">Diagnóstico gratuito de 30 minutos. Sem compromisso. Só clareza.</div>
+  </div>
+  <div class="contact-wrap">
+    <div>
+      <div class="ci-title">Fale com a gente</div>
+      <p class="ci-p">Atendemos clínicas, salões, consultórios e prestadores de serviço que querem crescer de verdade no digital.</p>
+      <div class="ci-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.61 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="ci-lbl">WhatsApp</div><div class="ci-val">(11) 97708-1678</div></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="ci-lbl">E-mail</div><div class="ci-val">contato@mossionx.com.br</div></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="ci-lbl">Localização</div><div class="ci-val">São Paulo, SP — Brasil</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="fg-row">
+        <div class="fg"><label>Nome completo</label><input type="text" placeholder="Seu nome" id="f-nome"></div>
+        <div class="fg"><label>Empresa</label><input type="text" placeholder="Nome da empresa" id="f-emp"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Telefone / WhatsApp</label><input type="tel" placeholder="(11) 99999-9999" id="f-tel"></div>
+        <div class="fg"><label>E-mail</label><input type="email" placeholder="seu@email.com" id="f-email"></div>
+      </div>
+      <div class="fg">
+        <label>Objetivo principal</label>
+        <select id="f-obj">
+          <option value="">Selecione seu objetivo</option>
+          <option>Aumentar vendas com tráfego pago</option>
+          <option>Crescer nas redes sociais</option>
+          <option>Criar conteúdo profissional</option>
+          <option>Reposicionar minha marca</option>
+          <option>Estratégia digital completa — Plano MOSSIONX</option>
+        </select>
+      </div>
+      <button class="btn-wa" onclick="sendWA()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero crescer minha empresa
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" id="ticker-bar" style="display:none">
+  <div class="tk-track">
+    <span class="tk-item"><span class="dot">—</span>Plano Presença</span>
+    <span class="tk-item"><span class="dot">—</span>Plano Performance</span>
+    <span class="tk-item"><span class="dot">—</span>Plano MOSSIONX</span>
+    <span class="tk-item"><span class="dot">—</span>Social Media</span>
+    <span class="tk-item"><span class="dot">—</span>Tráfego Pago</span>
+    <span class="tk-item"><span class="dot">—</span>Branding</span>
+    <span class="tk-item"><span class="dot">—</span>Meta Ads</span>
+    <span class="tk-item"><span class="dot">—</span>Google Ads</span>
+    <span class="tk-item"><span class="dot">—</span>Plano Presença</span>
+    <span class="tk-item"><span class="dot">—</span>Plano Performance</span>
+    <span class="tk-item"><span class="dot">—</span>Plano MOSSIONX</span>
+    <span class="tk-item"><span class="dot">—</span>Social Media</span>
+    <span class="tk-item"><span class="dot">—</span>Tráfego Pago</span>
+    <span class="tk-item"><span class="dot">—</span>Branding</span>
+    <span class="tk-item"><span class="dot">—</span>Meta Ads</span>
+    <span class="tk-item"><span class="dot">—</span>Google Ads</span>
+  </div>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="ft-copy">© 2025 MOSSIONX. Todos os direitos reservados.</div>
+    <ul class="ft-links">
+      <li><button onclick="showPage('pacotes')">Pacotes</button></li>
+      <li><button onclick="showPage('servicos')">Serviços</button></li>
+      <li><button onclick="showPage('processo')">Processo</button></li>
+      <li><button onclick="showPage('contato')">Contato</button></li>
+      <li><button onclick="showPage('mercado')" style="color:var(--neon)">🛒 Mercado</button></li>
+    </ul>
+    <div class="ft-soc">
+      <a href="#" title="Instagram">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://wa.me/5511977081678" title="WhatsApp">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- CURSOR ----
+const cur=document.getElementById('cur');
+const curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animC(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animC)})();
+document.querySelectorAll('a,button,.balloon,.plano').forEach(el=>{
+  el.addEventListener('mouseenter',()=>curR.classList.add('h'));
+  el.addEventListener('mouseleave',()=>curR.classList.remove('h'));
+});
+
+// ---- PROGRESS BAR + NAV ----
+window.addEventListener('scroll',()=>{
+  const doc=document.documentElement;
+  const pct=(doc.scrollTop/(doc.scrollHeight-doc.clientHeight))*100;
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('nav').classList.toggle('s',window.scrollY>40);
+});
+
+// ---- PARTICLES ----
+const pw=document.getElementById('particles-wrap');
+const particleCount=window.innerWidth<768?12:24;
+for(let i=0;i<particleCount;i++){
+  const p=document.createElement('div');p.className='particle';
+  const size=Math.random()*3+1;
+  p.style.cssText=`width:${size}px;height:${size}px;background:rgba(0,255,136,${.3+Math.random()*.5});left:${Math.random()*100}%;top:${Math.random()*100}%;--x0:${(Math.random()-.5)*200}px;--y0:${(Math.random()-.5)*200}px;--x1:${(Math.random()-.5)*300}px;--y1:${(Math.random()-.5)*300}px;--d:${4+Math.random()*5}s;--dl:${Math.random()*4}s`;
+  pw.appendChild(p);
+}
+
+// ---- PAGE ROUTING ----
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-svc').style.display='none';
+  const pg=document.getElementById('p-'+id);
+  if(pg){
+    pg.classList.add('active');
+    window.scrollTo({top:0,behavior:'instant'});
+    document.getElementById('ticker-bar').style.display=id==='home'?'none':'block';
+    // Update nav active state
+    document.querySelectorAll('.nav-links button,.nav-links a').forEach(b=>{
+      b.classList.remove('nav-active');
+      const onclick=b.getAttribute('onclick')||'';
+      if(onclick.includes("'"+id+"'")||onclick.includes('"'+id+'"')) b.classList.add('nav-active');
+    });
+    // Hash update
+    history.replaceState(null,'','#'+id);
+    if(id==='processo'){
+      setTimeout(()=>{
+        document.querySelectorAll('.proc-step').forEach((s,i)=>{setTimeout(()=>s.classList.add('vis'),i*150)});
+      },200);
+    }
+    setTimeout(()=>{
+      const activePage=document.getElementById('p-'+id);
+      if(!activePage) return;
+      activePage.querySelectorAll('.rev').forEach(el=>{
+        if(el.classList.contains('v')) return;
+        const o=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('v');o.disconnect();}})},{threshold:.08});
+        o.observe(el);
+      });
+    },100);
+    // Mercado cart float visibility
+    const cf=document.getElementById('mkt-cart-float');
+    const mc=document.getElementById('mkt-mascot');
+    if(cf){cf.style.display=id==='mercado'?'block':'none';}
+    if(mc){mc.style.display=id==='mercado'?'block':'none';}
+    if(id!=='mercado'){const d=document.getElementById('mkt-drawer');if(d)d.classList.remove('open');const o2=document.getElementById('mkt-drawer-overlay');if(o2)o2.classList.remove('open');document.body.style.overflow='';}
+  }
+}
+
+// Hash routing on load + popstate
+(function(){
+  const hash=(window.location.hash||'').replace('#','');
+  const valid=['home','pacotes','servicos','processo','contato','mercado'];
+  if(hash && valid.includes(hash)) showPage(hash);
+  else showPage('home');
+})();
+window.addEventListener('popstate',()=>{
+  const hash=(window.location.hash||'').replace('#','');
+  if(hash) showPage(hash);
+});
+
+// ---- PLANO CLICK (com animação, vai pro contato) ----
+function handlePlanoClick(el, planoId){
+  el.style.transform='scale(1.04)';
+  el.style.boxShadow='0 0 60px rgba(0,255,136,.25)';
+  setTimeout(()=>{
+    el.style.transform='';
+    el.style.boxShadow='';
+    const objSelect = document.getElementById('f-obj');
+    if(objSelect){
+      if(planoId==='presenca') objSelect.value='Crescer nas redes sociais';
+      else if(planoId==='performance') objSelect.value='Aumentar vendas com tráfego pago';
+      else if(planoId==='mossionx') objSelect.value='Estratégia digital completa — Plano MOSSIONX';
+    }
+    showPage('contato');
+  },350);
+}
+
+// ---- SERVICE DATA ----
+const svcData={
+  1:{num:'Serviço 01',name:'Social Media',desc:'Gerenciamento completo das suas redes sociais com estratégia orientada a dados, criação de conteúdo relevante, gestão ativa de comunidade e crescimento orgânico consistente. Construímos presença digital que conecta com o público certo.',
+    blocks:[
+      {t:'Planejamento Editorial',d:'Calendário estratégico com temas, formatos e frequência ideais para o seu público.'},
+      {t:'Criação de Conteúdo',d:'Artes, copies e vídeos produzidos por especialistas com identidade visual consistente.'},
+      {t:'Gestão de Comunidade',d:'Respostas, engajamento e construção de relacionamento com seus seguidores.'},
+      {t:'Crescimento Orgânico',d:'Estratégias de hashtags, colaborações e otimização de perfil para atrair novos seguidores.'},
+      {t:'Relatórios Mensais',d:'Dashboard completo com alcance, engajamento, crescimento e principais resultados.'},
+      {t:'Otimização Contínua',d:'Análise de dados para identificar os conteúdos que mais performam e escalar.'}
+    ],
+    res:'Crescimento orgânico consistente de seguidores. Engajamento acima da média do setor. Reconhecimento de marca crescente no seu mercado.'
+  },
+  2:{num:'Serviço 02',name:'Tráfego Pago',desc:'Campanhas de performance no Meta Ads e Google Ads com foco total em conversão. Trabalhamos para que cada real investido gere o melhor retorno possível, com otimização contínua e criativos que comunicam com clareza.',
+    blocks:[
+      {t:'Meta Ads',d:'Campanhas no Instagram e Facebook com segmentação precisa de audiência e criativos de alta conversão.'},
+      {t:'Google Ads',d:'Search, Display e YouTube Ads para capturar demanda ativa e gerar leads qualificados.'},
+      {t:'Estratégia de Funil',d:'Do awareness à conversão: estrutura completa com campanhas para cada etapa do cliente.'},
+      {t:'Criativos Persuasivos',d:'Produção de anúncios em vídeo, carrossel e estático com copy otimizada para conversão.'},
+      {t:'Gestão e Otimização',d:'Monitoramento diário, testes A/B e otimização contínua para maximizar o ROAS.'},
+      {t:'Relatório de Performance',d:'Transparência total: métricas de custo por lead, ROAS, CPA e oportunidades de melhoria.'}
+    ],
+    res:'Retorno sobre investimento positivo e crescente. Custo por lead otimizado continuamente. Resultados consistentes com acompanhamento transparente.'
+  },
+  3:{num:'Serviço 03',name:'Criação de Conteúdo',desc:'Produção audiovisual completa com atenção técnica e criativa. Reels, vídeos institucionais e conteúdo que posiciona sua marca com autenticidade. Da captação à edição final, comprometidos com qualidade e consistência.',
+    blocks:[
+      {t:'Reels e Stories',d:'Vídeos curtos otimizados para o algoritmo do Instagram com hooks poderosos e edição dinâmica.'},
+      {t:'Vídeos Institucionais',d:'Produção profissional que transmite os valores e diferenciais da sua marca com impacto.'},
+      {t:'Captação Profissional',d:'Equipe com câmeras, iluminação e áudio profissionais para resultados de alta qualidade.'},
+      {t:'Edição Cinematográfica',d:'Color grading, motion graphics, trilha e efeitos que elevam o padrão do seu conteúdo.'},
+      {t:'Roteiro Estratégico',d:'Cada vídeo com script orientado a objetivo: engajamento, conversão ou posicionamento.'},
+      {t:'Distribuição Otimizada',d:'Formatos adaptados para cada plataforma: Instagram, TikTok, YouTube e LinkedIn.'}
+    ],
+    res:'Alcance orgânico ampliado com Reels estratégicos. Taxa de visualização consistentemente acima da média. Conteúdo que gera compartilhamentos e conversas.'
+  },
+  4:{num:'Serviço 04',name:'Branding',desc:'Posicionamento estratégico e construção de identidade visual coerente. Desenvolvemos marcas que comunicam com clareza, criam reconhecimento e se destacam no mercado. Do logo ao tom de voz, uma identidade que representa quem você é.',
+    blocks:[
+      {t:'Estratégia de Posicionamento',d:'Definição do território da marca, arquétipo, diferenciais e promessa de valor única.'},
+      {t:'Identidade Visual',d:'Logo, paleta de cores, tipografia e sistema visual completo e consistente.'},
+      {t:'Tom de Voz',d:'Linguagem, personalidade e estilo de comunicação que conecta com o público ideal.'},
+      {t:'Manual de Marca',d:'Guia completo de aplicações para manter consistência em todos os pontos de contato.'},
+      {t:'Naming',d:'Criação ou refinamento do nome da marca para maximizar memorização e relevância.'},
+      {t:'Rebranding',d:'Evolução da marca existente mantendo a essência e elevando o posicionamento.'}
+    ],
+    res:'Posicionamento mais claro e percepção de valor elevada. Marca reconhecida e buscada pelo nome. Base sólida para comunicação consistente em todos os canais.'
+  },
+  5:{num:'Serviço 05',name:'Consultoria Estratégica',desc:'Diagnóstico completo do seu negócio digital com plano de ação personalizado e priorizado. Trabalhamos junto com você para identificar oportunidades, eliminar gargalos e estruturar um crescimento sustentável.',
+    blocks:[
+      {t:'Diagnóstico Digital',d:'Auditoria completa da presença digital, canais, concorrentes e oportunidades não exploradas.'},
+      {t:'Plano de Ação',d:'Roadmap estratégico com prioridades, responsáveis, prazos e métricas de sucesso.'},
+      {t:'Estratégia de Vendas',d:'Funil de vendas digital, automações e integrações para aumentar a taxa de conversão.'},
+      {t:'Mentorias Mensais',d:'Sessões de acompanhamento com especialistas para revisão de resultados e direcionamento.'},
+      {t:'Treinamento de Time',d:'Capacitação da equipe interna para executar estratégias digitais com autonomia.'},
+      {t:'Acompanhamento de KPIs',d:'Dashboard de métricas chave para decisões mais rápidas e inteligentes.'}
+    ],
+    res:'Clareza de direção. Redução de desperdício em marketing. Crescimento estruturado e escalável.'
+  }
+};
+
+// ---- BALLOON MODAL (abre inline, não muda de página) ----
+function openBalloon(id, el){
+  // Animação no balão clicado
+  if(el){
+    el.classList.add('clicking');
+    setTimeout(()=>el.classList.remove('clicking'),500);
+  }
+
+  const d=svcData[id];
+  if(!d) return;
+
+  document.getElementById('m-num').textContent=d.num;
+  document.getElementById('m-name').textContent=d.name;
+  document.getElementById('m-desc').textContent=d.desc;
+  document.getElementById('m-res').textContent=d.res;
+  document.getElementById('m-grid').innerHTML=d.blocks.map(b=>`
+    <div class="modal-block">
+      <div class="modal-block-t">${b.t}</div>
+      <div class="modal-block-d">${b.d}</div>
+    </div>`).join('');
+
+  const overlay=document.getElementById('balloon-overlay');
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeBalloon(){
+  const overlay=document.getElementById('balloon-overlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function closeBalloonOverlay(e){
+  if(e.target===document.getElementById('balloon-overlay')||e.target.classList.contains('balloon-overlay-bg')){
+    closeBalloon();
+  }
+}
+
+// Fechar com ESC
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBalloon()});
+
+function toggleMob(){
+  const m=document.getElementById('mob');
+  const isOpen=m.classList.contains('open');
+  if(isOpen){m.classList.remove('open');m.style.display='none';document.body.style.overflow='';}
+  else{m.classList.add('open');m.style.display='flex';document.body.style.overflow='hidden';}
+}
+
+function sendWA(){
+  const n=document.getElementById('f-nome').value;
+  const e=document.getElementById('f-emp').value;
+  const t=document.getElementById('f-tel').value;
+  const o=document.getElementById('f-obj').value;
+  const msg=`Ola! Vim pelo site da MOSSIONX.\n\nNome: ${n||'-'}\nEmpresa: ${e||'-'}\nTelefone: ${t||'-'}\nObjetivo: ${o||'-'}\n\nGostaria de um diagnostico gratuito.`;
+  window.open('https://wa.me/5511977081678?text='+encodeURIComponent(msg),'_blank');
+}
+
+
+</script>
+<!-- ============ SUPERMERCADO ONLINE ============ -->
+<div id="p-mercado" class="page">
+  <div class="mkt-scene">
+
+    <!-- Header -->
+    <div class="mkt-header">
+      <div class="mkt-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Supermercado Online
+      </div>
+      <div class="mkt-title">Monte o seu negócio<br>ideal no <em>digital</em> 🛒</div>
+      <p class="mkt-sub">Escolha as características que representam a essência do seu negócio. Adicione ao carrinho e veja o que o digital pode fazer por você.</p>
+    </div>
+
+    <!-- Shelves -->
+    <div class="mkt-shelves">
+
+      <!-- Prateleira 1: Identidade -->
+      <div class="mkt-shelf rev">
+        <div class="mkt-shelf-label">🏪 Prateleira da Identidade</div>
+        <div class="mkt-shelf-plank">
+          <div class="mkt-product" data-id="atendimento" data-icon="🤝" data-name="Atendimento Personalizado" onclick="addToCart(this)">
+            <div class="mkt-product-icon">🤝</div>
+            <div class="mkt-product-name">Atendimento Personalizado</div>
+            <div class="mkt-product-desc">Conexão real com cada cliente, do jeito único do seu negócio</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="historia" data-icon="📖" data-name="História da Marca" onclick="addToCart(this)">
+            <div class="mkt-product-icon">📖</div>
+            <div class="mkt-product-name">História da Marca</div>
+            <div class="mkt-product-desc">Propósito e valores que constroem laços duradouros</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="exclusivo" data-icon="✨" data-name="Produtos Exclusivos" onclick="addToCart(this)">
+            <div class="mkt-product-icon">✨</div>
+            <div class="mkt-product-name">Produtos Exclusivos</div>
+            <div class="mkt-product-desc">Itens únicos que só você oferece ao mercado</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="sensorial" data-icon="☕" data-name="Experiência Sensorial" onclick="addToCart(this)">
+            <div class="mkt-product-icon">☕</div>
+            <div class="mkt-product-name">Experiência Sensorial</div>
+            <div class="mkt-product-desc">Aroma, toque e sabor que marcam a memória do cliente</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prateleira 2: Presença -->
+      <div class="mkt-shelf rev">
+        <div class="mkt-shelf-label">🗺️ Prateleira da Presença</div>
+        <div class="mkt-shelf-plank">
+          <div class="mkt-product" data-id="loja" data-icon="🏠" data-name="Loja Física / Local" onclick="addToCart(this)">
+            <div class="mkt-product-icon">🏠</div>
+            <div class="mkt-product-name">Loja Física / Local</div>
+            <div class="mkt-product-desc">Presença no bairro que gera confiança e fidelidade</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="comunidade" data-icon="❤️" data-name="Comunidade de Clientes" onclick="addToCart(this)">
+            <div class="mkt-product-icon">❤️</div>
+            <div class="mkt-product-name">Comunidade de Clientes</div>
+            <div class="mkt-product-desc">Grupo fiel que defende e indica sua marca</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="sustentabilidade" data-icon="🌿" data-name="Sustentabilidade" onclick="addToCart(this)">
+            <div class="mkt-product-icon">🌿</div>
+            <div class="mkt-product-name">Sustentabilidade</div>
+            <div class="mkt-product-desc">Impacto positivo no planeta e na sociedade</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="artesanal" data-icon="🍞" data-name="Produção Artesanal" onclick="addToCart(this)">
+            <div class="mkt-product-icon">🍞</div>
+            <div class="mkt-product-name">Produção Artesanal</div>
+            <div class="mkt-product-desc">Feito à mão com cuidado, técnica e carinho</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prateleira 3: Operação -->
+      <div class="mkt-shelf rev">
+        <div class="mkt-shelf-label">⚡ Prateleira da Operação</div>
+        <div class="mkt-shelf-plank">
+          <div class="mkt-product" data-id="pagamento" data-icon="💳" data-name="Flexibilidade de Pagamento" onclick="addToCart(this)">
+            <div class="mkt-product-icon">💳</div>
+            <div class="mkt-product-name">Flexibilidade de Pagamento</div>
+            <div class="mkt-product-desc">Pix, cartão, parcelamento — do jeito que o cliente prefere</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="entrega" data-icon="🚚" data-name="Entrega Rápida" onclick="addToCart(this)">
+            <div class="mkt-product-icon">🚚</div>
+            <div class="mkt-product-name">Entrega Rápida</div>
+            <div class="mkt-product-desc">Chegou rápido, chegou com cuidado — experiência completa</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="agilidade" data-icon="⚡" data-name="Agilidade no Atendimento" onclick="addToCart(this)">
+            <div class="mkt-product-icon">⚡</div>
+            <div class="mkt-product-name">Agilidade no Atendimento</div>
+            <div class="mkt-product-desc">Resposta rápida que conquista clientes em segundos</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+          <div class="mkt-product" data-id="confianca" data-icon="🏆" data-name="Reputação & Confiança" onclick="addToCart(this)">
+            <div class="mkt-product-icon">🏆</div>
+            <div class="mkt-product-name">Reputação & Confiança</div>
+            <div class="mkt-product-desc">Anos de experiência que falam mais do que qualquer anúncio</div>
+            <button class="mkt-product-add">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /mkt-shelves -->
+  </div><!-- /mkt-scene -->
+</div><!-- /p-mercado -->
+
+<!-- CART FLOAT BUTTON (only visible on mercado page) -->
+<div class="mkt-cart-float" id="mkt-cart-float" style="display:none" onclick="openDrawer()">
+  <button class="mkt-cart-btn">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  </button>
+  <div class="mkt-cart-count" id="mkt-cart-count">0</div>
+</div>
+
+<!-- CART MASCOT (bouncing helper) -->
+<div class="mkt-mascot" id="mkt-mascot" style="display:none">
+  <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <!-- Body -->
+    <circle cx="40" cy="44" r="22" fill="#00FF88" opacity=".9"/>
+    <!-- Eyes -->
+    <circle cx="33" cy="40" r="4" fill="#080808"/>
+    <circle cx="47" cy="40" r="4" fill="#080808"/>
+    <circle cx="34.5" cy="38.5" r="1.5" fill="white"/>
+    <circle cx="48.5" cy="38.5" r="1.5" fill="white"/>
+    <!-- Smile -->
+    <path d="M33 48 Q40 54 47 48" stroke="#080808" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Antenna -->
+    <line x1="40" y1="22" x2="40" y2="14" stroke="#00FF88" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="40" cy="11" r="4" fill="#00FF88" stroke="#080808" stroke-width="1.5"/>
+    <!-- Little arms -->
+    <path d="M18 44 Q12 40 14 34" stroke="#00FF88" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M62 44 Q68 40 66 34" stroke="#00FF88" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- CART DRAWER -->
+<div class="mkt-drawer-overlay" id="mkt-drawer-overlay" onclick="closeDrawer()"></div>
+<div class="mkt-drawer" id="mkt-drawer">
+  <div class="mkt-drawer-head">
+    <div class="mkt-drawer-title">🛒 Seu Negócio Digital</div>
+    <button class="mkt-drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="mkt-drawer-body" id="mkt-drawer-body">
+    <div class="mkt-cart-empty">
+      <div>🛒</div>
+      <p>Adicione características do seu negócio às prateleiras acima!</p>
+    </div>
+  </div>
+  <div class="mkt-drawer-footer">
+    <button class="mkt-checkout-btn" id="mkt-checkout-btn" onclick="checkout()" disabled>
+      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Digitalizar meu negócio!
+    </button>
+  </div>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="mkt-result-overlay" id="mkt-result-overlay">
+  <div class="mkt-result-modal">
+    <button class="mkt-result-close" onclick="closeResult()">✕</button>
+    <div class="mkt-result-emoji">🚀</div>
+    <div class="mkt-result-title">Seu negócio está pronto para o digital!</div>
+    <div class="mkt-result-msg" id="mkt-result-msg"></div>
+    <div class="mkt-result-items" id="mkt-result-items"></div>
+    <div class="mkt-result-cta">
+      <button class="btn-p" onclick="closeResult();showPage('contato')">Quero digitalizar de verdade →</button>
+      <button class="btn-o" onclick="closeResult()">Explorar mais</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFETTI container -->
+<div class="mkt-confetti" id="mkt-confetti"></div>
+
+<script>
+// ============ SUPERMERCADO LOGIC ============
+let mktCart = [];
+const mktMessages = [
+  "Você precisa trazer o offline para a internet — humanizar seu negócio é o próximo passo.",
+  "Sua marca merece brilhar no digital com a mesma paixão do mundo real. 🌟",
+  "Conecte-se com seus clientes de um jeito novo, sem perder a essência do seu negócio.",
+  "O futuro do seu negócio está na palma da mão do seu cliente. Vamos digitalizar essa experiência?",
+  "Transforme cliques em laços, e sua loja em uma experiência inesquecível. ✨",
+  "O digital não precisa ser frio. Traga o calor do seu negócio para o mundo online!"
+];
+
+function addToCart(el) {
+  const id = el.dataset.id;
+  const icon = el.dataset.icon;
+  const name = el.dataset.name;
+  if (mktCart.find(i => i.id === id)) {
+    removeFromCart(id);
+    return;
+  }
+  mktCart.push({ id, icon, name });
+  el.classList.add('in-cart');
+  // fly animation
+  const iconEl = el.querySelector('.mkt-product-icon');
+  const rect = iconEl.getBoundingClientRect();
+  const cartBtn = document.querySelector('.mkt-cart-btn');
+  const cartRect = cartBtn.getBoundingClientRect();
+  const fly = document.createElement('div');
+  fly.className = 'mkt-fly';
+  fly.textContent = icon;
+  const fx = cartRect.left + cartRect.width/2 - rect.left - rect.width/2;
+  const fy = cartRect.top + cartRect.height/2 - rect.top - rect.height/2;
+  fly.style.cssText = `left:${rect.left + rect.width/2}px;top:${rect.top + rect.height/2}px;--fx:${fx}px;--fy:${fy}px;transform:translate(-50%,-50%)`;
+  document.body.appendChild(fly);
+  setTimeout(() => fly.remove(), 800);
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  mktCart = mktCart.filter(i => i.id !== id);
+  document.querySelectorAll('.mkt-product').forEach(el => {
+    if (el.dataset.id === id) el.classList.remove('in-cart');
+  });
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = mktCart.length;
+  const countEl = document.getElementById('mkt-cart-count');
+  countEl.textContent = count;
+  countEl.classList.toggle('show', count > 0);
+  // Bounce cart button
+  const cartBtn = document.querySelector('.mkt-cart-btn');
+  cartBtn.style.transform = 'scale(1.3)';
+  setTimeout(() => cartBtn.style.transform = '', 300);
+  // Update drawer
+  renderDrawer();
+  document.getElementById('mkt-checkout-btn').disabled = count === 0;
+}
+
+function renderDrawer() {
+  const body = document.getElementById('mkt-drawer-body');
+  if (mktCart.length === 0) {
+    body.innerHTML = '<div class="mkt-cart-empty"><div>🛒</div><p>Adicione características do seu negócio às prateleiras acima!</p></div>';
+    return;
+  }
+  body.innerHTML = mktCart.map(item => `
+    <div class="mkt-cart-item">
+      <div class="mkt-cart-item-icon">${item.icon}</div>
+      <div class="mkt-cart-item-name">${item.name}</div>
+      <button class="mkt-cart-item-remove" onclick="removeFromCart('${item.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+function openDrawer() {
+  document.getElementById('mkt-drawer').classList.add('open');
+  document.getElementById('mkt-drawer-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.getElementById('mkt-drawer').classList.remove('open');
+  document.getElementById('mkt-drawer-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function checkout() {
+  if (mktCart.length === 0) return;
+  closeDrawer();
+  // Pick random inspiring message
+  const msg = mktMessages[Math.floor(Math.random() * mktMessages.length)];
+  document.getElementById('mkt-result-msg').textContent = `"${msg}"`;
+  // Show items
+  document.getElementById('mkt-result-items').innerHTML = mktCart.map(i =>
+    `<div class="mkt-result-tag">${i.icon} ${i.name}</div>`
+  ).join('');
+  // Launch confetti
+  launchConfetti();
+  // Show modal
+  const overlay = document.getElementById('mkt-result-overlay');
+  overlay.classList.add('open');
+}
+
+function closeResult() {
+  document.getElementById('mkt-result-overlay').classList.remove('open');
+  // Clear confetti
+  document.getElementById('mkt-confetti').innerHTML = '';
+}
+
+function launchConfetti() {
+  const colors = ['#00FF88','#00e676','#ffffff','#a8ffcc','#39ff9a','#ffeb3b'];
+  const container = document.getElementById('mkt-confetti');
+  container.innerHTML = '';
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'conf-piece';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${color};
+      --cd:${1.5 + Math.random() * 2}s;
+      --cdl:${Math.random() * 0.8}s;
+      width:${6 + Math.random()*6}px;
+      height:${6 + Math.random()*6}px;
+      border-radius:${Math.random() > .5 ? '50%' : '2px'};
+    `;
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.innerHTML = '', 4000);
+}
+
+// Show/hide cart float is handled inside showPage above
+
+</script>
+<!-- ========== MINI CHAT MOSSIONX ========== -->
+<style>
+/* Chat bubble toggle */
+.chat-bubble{position:fixed;bottom:28px;left:28px;z-index:800;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.chat-avatar{width:58px;height:58px;border-radius:50%;background:var(--black);border:2px solid var(--neon);box-shadow:0 0 24px rgba(0,255,136,.35);position:relative;overflow:visible;animation:avatarBob 3s ease-in-out infinite;transition:transform .2s;flex-shrink:0}
+.chat-avatar:hover{transform:scale(1.08)}
+@keyframes avatarBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chat-avatar svg{width:58px;height:58px;border-radius:50%}
+.chat-tooltip{background:var(--dark);border:1px solid rgba(0,255,136,.2);border-radius:100px;padding:7px 14px;font-size:12px;font-family:var(--font-b);color:rgba(240,240,240,.8);white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.4);animation:tooltipPop 4s ease-in-out infinite;transform-origin:left bottom}
+@keyframes tooltipPop{0%,100%{opacity:0;transform:scale(.9) translateY(4px)}15%,85%{opacity:1;transform:scale(1) translateY(0)}}
+.chat-notif{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:#ff4444;border-radius:50%;border:2px solid var(--black);font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;animation:notifPulse 2s ease-in-out infinite}
+@keyframes notifPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,68,68,.5)}50%{box-shadow:0 0 0 6px rgba(255,68,68,0)}}
+
+/* Chat window */
+.chat-window{position:fixed;bottom:100px;left:28px;width:min(360px,calc(100vw - 40px));background:var(--dark);border:1px solid rgba(0,255,136,.18);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:801;display:flex;flex-direction:column;overflow:hidden;transform:scale(.9) translateY(20px);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.4,0,.2,1);max-height:min(520px,70vh)}
+.chat-window.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.chat-head{padding:14px 16px;background:rgba(0,255,136,.06);border-bottom:1px solid rgba(0,255,136,.1);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.chat-head-avatar{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--neon);overflow:hidden;flex-shrink:0}
+.chat-head-avatar svg{width:36px;height:36px}
+.chat-head-info{flex:1}
+.chat-head-name{font-family:var(--font-d);font-size:13px;font-weight:700;color:var(--white)}
+.chat-head-status{font-size:11px;color:rgba(0,255,136,.7);display:flex;align-items:center;gap:4px}
+.chat-head-status::before{content:'';width:6px;height:6px;background:var(--neon);border-radius:50%;display:inline-block;animation:notifPulse 2s ease-in-out infinite}
+.chat-close{background:none;border:none;color:rgba(240,240,240,.4);font-size:18px;cursor:pointer;padding:4px;transition:color .2s;min-width:32px;min-height:32px;touch-action:manipulation}
+.chat-close:hover{color:var(--neon)}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.chat-msgs::-webkit-scrollbar{width:4px}
+.chat-msgs::-webkit-scrollbar-track{background:transparent}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(0,255,136,.2);border-radius:2px}
+.msg{max-width:85%;display:flex;flex-direction:column;gap:3px;animation:msgSlide .25s ease both}
+@keyframes msgSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end}
+.msg-bubble{padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.55;font-family:var(--font-b)}
+.msg.bot .msg-bubble{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:var(--white);border-radius:4px 12px 12px 12px}
+.msg.user .msg-bubble{background:var(--neon);color:var(--black);font-weight:500;border-radius:12px 4px 12px 12px}
+.msg-time{font-size:10px;color:rgba(240,240,240,.25);padding:0 4px}
+.msg.user .msg-time{text-align:right}
+/* Typing indicator */
+.typing-indicator{display:flex;align-items:center;gap:4px;padding:10px 13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:4px 12px 12px 12px;align-self:flex-start}
+.typing-indicator span{width:6px;height:6px;background:rgba(0,255,136,.6);border-radius:50%;animation:typingDot 1.2s ease-in-out infinite}
+.typing-indicator span:nth-child(2){animation-delay:.2s}
+.typing-indicator span:nth-child(3){animation-delay:.4s}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+/* Quick replies */
+.chat-quickreplies{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px;flex-shrink:0}
+.qr-btn{background:transparent;border:1px solid rgba(0,255,136,.25);color:rgba(0,255,136,.8);border-radius:100px;padding:6px 12px;font-size:11px;font-weight:600;font-family:var(--font-d);cursor:pointer;transition:all .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.qr-btn:hover,.qr-btn:active{background:rgba(0,255,136,.12);border-color:var(--neon);color:var(--neon)}
+/* Input area */
+.chat-input-row{display:flex;gap:8px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);flex-shrink:0;align-items:flex-end}
+#chat-input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:10px 12px;color:var(--white);font-size:14px;font-family:var(--font-b);resize:none;outline:none;line-height:1.4;max-height:80px;transition:border-color .2s;-webkit-appearance:none}
+#chat-input:focus{border-color:rgba(0,255,136,.35)}
+#chat-input::placeholder{color:rgba(240,240,240,.25)}
+.chat-send{width:40px;height:40px;background:var(--neon);border:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chat-send:hover{background:#fff;box-shadow:0 4px 16px rgba(0,255,136,.3)}
+.chat-send svg{width:16px;height:16px;stroke:var(--black);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:480px){
+  .chat-bubble{bottom:16px;left:12px}
+  .chat-window{bottom:86px;left:8px;width:calc(100vw - 16px);max-height:60vh}
+  .qr-btn{font-size:10px;padding:5px 10px}
+  .chat-tooltip{font-size:11px;padding:5px 12px}
+}
+</style>
+
+<!-- Chat toggle button -->
+<div class="chat-bubble" id="chat-bubble" onclick="toggleChat()">
+  <div class="chat-tooltip">Olá! Como posso ajudar? 👋</div>
+  <div class="chat-avatar">
+    <div class="chat-notif" id="chat-notif">1</div>
+    <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+      <!-- BG -->
+      <circle cx="29" cy="29" r="29" fill="#111111"/>
+      <!-- Glow ring -->
+      <circle cx="29" cy="29" r="27" fill="none" stroke="#00FF88" stroke-width="1.5" opacity=".4"/>
+      <!-- Body -->
+      <ellipse cx="29" cy="38" rx="14" ry="10" fill="#1a1a1a" stroke="#00FF88" stroke-width="1"/>
+      <!-- Head -->
+      <circle cx="29" cy="23" r="11" fill="#1a1a1a" stroke="#00FF88" stroke-width="1.2"/>
+      <!-- Eyes -->
+      <circle cx="24.5" cy="22" r="3" fill="#080808"/>
+      <circle cx="33.5" cy="22" r="3" fill="#080808"/>
+      <circle cx="25.5" cy="21" r="1.2" fill="white"/>
+      <circle cx="34.5" cy="21" r="1.2" fill="white"/>
+      <!-- Smile -->
+      <path d="M24 26 Q29 30 34 26" stroke="#00FF88" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <!-- Neon hair tuft -->
+      <path d="M24 13 Q29 8 34 13" stroke="#00FF88" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="29" cy="9" r="2.5" fill="#00FF88" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Chat window -->
+<div class="chat-window" id="chat-window">
+  <div class="chat-head">
+    <div class="chat-head-avatar">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="18" fill="#111"/>
+        <circle cx="18" cy="18" r="16" fill="none" stroke="#00FF88" stroke-width="1" opacity=".4"/>
+        <circle cx="18" cy="13" r="7" fill="#1a1a1a" stroke="#00FF88" stroke-width="1"/>
+        <circle cx="15" cy="12" r="2" fill="#080808"/><circle cx="21" cy="12" r="2" fill="#080808"/>
+        <circle cx="15.8" cy="11.2" r=".8" fill="white"/><circle cx="21.8" cy="11.2" r=".8" fill="white"/>
+        <path d="M14.5 15.5 Q18 18 21.5 15.5" stroke="#00FF88" stroke-width=".9" fill="none" stroke-linecap="round"/>
+        <ellipse cx="18" cy="24" rx="9" ry="6" fill="#1a1a1a" stroke="#00FF88" stroke-width=".8"/>
+        <path d="M14 9 Q18 5 22 9" stroke="#00FF88" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="chat-head-info">
+      <div class="chat-head-name">MOSSE — MOSSIONX</div>
+      <div class="chat-head-status">Online agora</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-quickreplies" id="chat-qr"></div>
+  <div class="chat-input-row">
+    <textarea id="chat-input" rows="1" placeholder="Escreva sua mensagem..." oninput="autoResize(this)" onkeydown="chatKeyDown(event)"></textarea>
+    <button class="chat-send" onclick="sendChatMsg()">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ========== MINI CHAT LOGIC ==========
+const MOSSE_KNOWLEDGE = {
+  servicos: ['Social Media','Tráfego Pago (Meta Ads & Google Ads)','Criação de Conteúdo / Videomaker','Branding & Identidade Visual','Consultoria Estratégica'],
+  diferenciais: 'Combinamos estratégia, criatividade e dados para criar presença digital real — não apenas curtidas. Cada cliente recebe uma estratégia personalizada.',
+  processo: ['Diagnóstico gratuito','Proposta personalizada','Onboarding & estratégia','Execução com relatórios mensais','Reunião de alinhamento mensal'],
+  contato: 'WhatsApp: (11) 97708-1678',
+  horarios: 'Segunda a Sábado das 09h às 20h (horário de São Paulo)',
+  sobre: 'MOSSIONX é uma agência nacional de marketing digital especializada em transformar atenção em vendas. Trabalhamos com tráfego pago, social media, branding, videomaker e automações.',
+};
+
+const CHAT_FLOWS = {
+  inicio: {
+    msg: 'Oi! 👋 Sou o **Mosse**, assistente da MOSSIONX. Como posso te ajudar hoje?',
+    qr: ['Quero saber dos serviços','Como funciona?','Quero falar com alguém','Quanto custa?']
+  },
+  servicos: {
+    msg: `Trabalhamos com:\n\n${MOSSE_KNOWLEDGE.servicos.map(s=>'• '+s).join('\n')}\n\nSobre qual você quer saber mais?`,
+    qr: ['Social Media','Tráfego Pago','Branding','Diagnóstico grátis']
+  },
+  processo: {
+    msg: `Nosso processo é simples:\n\n${MOSSE_KNOWLEDGE.processo.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nTudo começa com um diagnóstico 100% gratuito. Quer agendar?`,
+    qr: ['Quero o diagnóstico grátis!','Quanto custa?','Quero saber mais']
+  },
+  preco: {
+    msg: 'Nossos planos são personalizados para cada negócio — sem pacote engessado. 😉\n\nO valor depende dos serviços, do seu momento e dos seus objetivos.\n\nA melhor forma de saber é em uma conversa rápida de 30 minutos. **Completamente gratuita.**',
+    qr: ['Agendar diagnóstico grátis','Ver os pacotes','Falar no WhatsApp']
+  },
+  social: {
+    msg: '📱 **Social Media**\n\nGerenciamos suas redes sociais com estratégia, criação de conteúdo, gestão de comunidade e crescimento orgânico consistente.\n\nO foco é construir uma presença que conecta com o público certo — não só seguidor.',
+    qr: ['Ver outros serviços','Quero agendar','Quanto custa?']
+  },
+  trafego: {
+    msg: '🎯 **Tráfego Pago**\n\nCampanhas no Meta Ads e Google Ads com foco total em conversão. Cada real investido trabalhando para trazer resultado real.\n\nMonitoramento diário + testes A/B + otimização contínua.',
+    qr: ['Ver outros serviços','Quero agendar','Quanto custa?']
+  },
+  branding: {
+    msg: '✨ **Branding**\n\nPosicionamento estratégico e identidade visual que comunica com clareza. Logo, paleta, tom de voz e manual de marca — tudo para criar reconhecimento no seu mercado.',
+    qr: ['Ver outros serviços','Quero agendar','Quanto custa?']
+  },
+  agendar: {
+    msg: '🚀 Ótima decisão! Nosso diagnóstico é **100% gratuito** e sem compromisso.\n\nVocê pode entrar em contato agora mesmo pelo WhatsApp ou preencher o formulário de contato.',
+    qr: ['Falar no WhatsApp agora','Ver formulário de contato','Obrigado!']
+  },
+  whatsapp: {
+    msg: 'Perfeito! Clica no botão abaixo para falar diretamente com a equipe MOSSIONX 👇',
+    qr: ['Abrir WhatsApp','Voltar ao início']
+  },
+  contato_form: {
+    msg: 'Você pode preencher o formulário na aba **Contato** do site. É rápido e a gente retorna dentro do horário comercial! 😊',
+    qr: ['Ir para Contato','Voltar ao início']
+  },
+  fallback: {
+    msg: 'Entendi! Para uma resposta completa e personalizada, o melhor caminho é falar diretamente com nossa equipe. 😊',
+    qr: ['Falar no WhatsApp','Ver serviços','Voltar ao início']
+  }
+};
+
+let chatOpen = false;
+let chatHistory = [];
+let chatGreeted = false;
+
+function toggleChat(){
+  chatOpen = !chatOpen;
+  document.getElementById('chat-window').classList.toggle('open', chatOpen);
+  document.getElementById('chat-bubble').style.animationPlayState = chatOpen ? 'paused' : 'running';
+  // Hide notif
+  document.getElementById('chat-notif').style.display = 'none';
+  // Greet on first open
+  if(chatOpen && !chatGreeted){
+    chatGreeted = true;
+    setTimeout(()=>showBotFlow('inicio'), 400);
+  }
+}
+
+function showBotFlow(key){
+  const flow = CHAT_FLOWS[key] || CHAT_FLOWS.fallback;
+  showTyping();
+  setTimeout(()=>{
+    removeTyping();
+    addMsg('bot', flow.msg.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>'));
+    setQuickReplies(flow.qr || []);
+  }, 700 + Math.random()*300);
+}
+
+function showTyping(){
+  const msgs = document.getElementById('chat-msgs');
+  const t = document.createElement('div');
+  t.className = 'typing-indicator';t.id='chat-typing';
+  t.innerHTML='<span></span><span></span><span></span>';
+  msgs.appendChild(t);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('chat-typing');if(t)t.remove();}
+
+function addMsg(role, text){
+  const msgs = document.getElementById('chat-msgs');
+  const now = new Date();
+  const time = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+  const div = document.createElement('div');
+  div.className = 'msg '+role;
+  div.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">${time}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  chatHistory.push({role, text, time});
+}
+
+function setQuickReplies(replies){
+  const qr = document.getElementById('chat-qr');
+  qr.innerHTML = replies.map(r=>`<button class="qr-btn" onclick="handleQR('${r}')">${r}</button>`).join('');
+}
+
+function handleQR(text){
+  document.getElementById('chat-qr').innerHTML='';
+  addMsg('user', text);
+  const t = text.toLowerCase();
+  if(t.includes('serviç') || t.includes('ver serviç')) showBotFlow('servicos');
+  else if(t.includes('como funciona') || t.includes('processo')) showBotFlow('processo');
+  else if(t.includes('custa') || t.includes('preço') || t.includes('valor') || t.includes('pacote')) showBotFlow('preco');
+  else if(t.includes('social media') || t.includes('redes sociais')) showBotFlow('social');
+  else if(t.includes('tráfego') || t.includes('trafego') || t.includes('ads')) showBotFlow('trafego');
+  else if(t.includes('branding') || t.includes('identidade')) showBotFlow('branding');
+  else if(t.includes('diagnóstico') || t.includes('agendar') || t.includes('diagnos')) showBotFlow('agendar');
+  else if(t.includes('whatsapp') || t.includes('abrir whats')){ window.open('https://wa.me/5511977081678','_blank'); showBotFlow('inicio');}
+  else if(t.includes('formulário') || t.includes('contato') || t.includes('ir para contato')){ showPage('contato'); toggleChat(); }
+  else if(t.includes('início') || t.includes('inicio') || t.includes('voltar')) showBotFlow('inicio');
+  else if(t.includes('falar') || t.includes('alguém') || t.includes('equipe')) showBotFlow('whatsapp');
+  else if(t.includes('obrigado') || t.includes('valeu')){
+    addMsg('bot','De nada! 😊 Qualquer dúvida, estou por aqui. Boa sorte com seu negócio! 🚀');
+    setQuickReplies(['Voltar ao início']);
+  }
+  else showBotFlow('fallback');
+}
+
+function sendChatMsg(){
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value='';input.style.height='';
+  document.getElementById('chat-qr').innerHTML='';
+  addMsg('user', text);
+  // Simple keyword matching
+  const t = text.toLowerCase();
+  if(t.includes('serviç')) showBotFlow('servicos');
+  else if(t.includes('preço')||t.includes('custa')||t.includes('valor')||t.includes('pacote')) showBotFlow('preco');
+  else if(t.includes('tráfego')||t.includes('trafego')||t.includes('ads')||t.includes('anuncio')) showBotFlow('trafego');
+  else if(t.includes('social')||t.includes('instagram')||t.includes('rede')) showBotFlow('social');
+  else if(t.includes('brand')||t.includes('logo')||t.includes('identidade')) showBotFlow('branding');
+  else if(t.includes('como')||t.includes('process')||t.includes('funciona')) showBotFlow('processo');
+  else if(t.includes('agendar')||t.includes('diagnós')||t.includes('reunião')||t.includes('gratis')||t.includes('grátis')) showBotFlow('agendar');
+  else if(t.includes('whatsapp')||t.includes('falar')||t.includes('contato')||t.includes('atenden')) showBotFlow('whatsapp');
+  else if(t.includes('oi')||t.includes('olá')||t.includes('ola')||t.includes('bom dia')||t.includes('boa tarde')||t.includes('boa noite')) showBotFlow('inicio');
+  else showBotFlow('fallback');
+}
+
+function chatKeyDown(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMsg();}
+}
+
+function autoResize(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,80)+'px';
+}
+</script>
+</body>
+</html>
