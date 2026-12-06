@@ -3,10 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MOSSIONX — Transformamos atenção em vendas.</title>
-<meta name="description" content="Agência de marketing digital premium. Estratégias de marketing, conteúdo e posicionamento para empresas que desejam crescer de verdade.">
+<title>MOSSIONX — Conteúdo e posicionamento para marcas de alto padrão | São Paulo</title>
+<meta name="description" content="Estúdio de conteúdo, social media, tráfego pago e branding para marcas de alto padrão. Transformamos atenção em vendas. Conversa estratégica de 30 min, sem compromisso.">
+<link rel="canonical" href="https://mossionx.com/">
+<meta name="theme-color" content="#080808">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOSSIONX">
+<meta property="og:title" content="MOSSIONX — Transformamos atenção em vendas">
+<meta property="og:description" content="Conteúdo, imagem e estratégia para marcas de alto padrão que querem ser referência.">
+<meta property="og:url" content="https://mossionx.com/">
+<meta property="og:image" content="https://mossionx.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MOSSIONX","url":"https://mossionx.com/","telephone":"+55-11-97708-1678","email":"contato@mossionx.com.br","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"description":"Estúdio de conteúdo e posicionamento para marcas de alto padrão."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
 :root{
   --neon:#00FF88;
@@ -21,7 +31,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden}
-body{background:var(--black);color:var(--white);font-family:var(--font-b);overflow-x:hidden;cursor:none}
+body{background:var(--black);color:var(--white);font-family:var(--font-b);overflow-x:hidden}
 img,svg{max-width:100%;height:auto}
 button,a{min-height:44px;min-width:44px;touch-action:manipulation}
 input,select,textarea{font-size:16px!important}
@@ -526,108 +536,6 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
 
 /* consolidated above */
 
-/* ========= SUPERMERCADO ========= */
-#p-mercado{padding:0;overflow:hidden;background:var(--black)}
-
-/* Scene sky/floor */
-.mkt-scene{position:relative;min-height:100vh;background:linear-gradient(180deg,#0a0a1a 0%,#0d1a12 60%,#060e08 100%);overflow:hidden;padding-top:70px}
-
-/* Floating shelves bg illustration */
-.mkt-bg-shelves{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.35}
-.mkt-bg-shelves svg{width:100%;height:100%}
-
-/* Header */
-.mkt-header{text-align:center;padding:40px 5% 20px;position:relative;z-index:2}
-.mkt-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);border-radius:100px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--neon);margin-bottom:18px}
-.mkt-title{font-family:var(--font-d);font-size:clamp(28px,5vw,60px);font-weight:800;line-height:1.05;margin-bottom:12px;letter-spacing:-.02em}
-.mkt-title em{font-style:normal;color:var(--neon)}
-.mkt-sub{font-size:15px;color:rgba(240,240,240,.4);font-weight:300;max-width:500px;margin:0 auto;line-height:1.75}
-
-/* CART FLOATING */
-.mkt-cart-float{position:fixed;bottom:28px;right:28px;z-index:500;cursor:pointer}
-.mkt-cart-btn{width:60px;height:60px;background:var(--neon);border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(0,255,136,.4);transition:all .3s;cursor:pointer;position:relative}
-.mkt-cart-btn:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(0,255,136,.6)}
-.mkt-cart-btn svg{width:24px;height:24px;stroke:var(--black);fill:none;stroke-width:2}
-.mkt-cart-count{position:absolute;top:-6px;right:-6px;background:#ff4444;color:#fff;border-radius:50%;width:22px;height:22px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--black);opacity:0;transform:scale(0);transition:all .3s}
-.mkt-cart-count.show{opacity:1;transform:scale(1)}
-
-/* SHELVES LAYOUT */
-.mkt-shelves{max-width:1200px;margin:0 auto;padding:20px 5% 40px;position:relative;z-index:2}
-.mkt-shelf{margin-bottom:48px}
-.mkt-shelf-label{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,255,136,.4);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.mkt-shelf-label::after{content:'';flex:1;height:1px;background:rgba(0,255,136,.1)}
-.mkt-shelf-plank{background:rgba(255,255,255,.02);border:1px solid rgba(0,255,136,.07);border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;position:relative}
-.mkt-shelf-plank::before{content:'';position:absolute;bottom:-10px;left:0;right:0;height:10px;background:linear-gradient(180deg,rgba(0,255,136,.04),transparent);border-radius:0 0 8px 8px;pointer-events:none}
-
-/* Product cards */
-.mkt-product{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:all .25s;position:relative;user-select:none;text-align:center}
-.mkt-product:hover{border-color:rgba(0,255,136,.35);background:rgba(0,255,136,.05);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,255,136,.12)}
-.mkt-product.in-cart{border-color:rgba(0,255,136,.5);background:rgba(0,255,136,.08)}
-.mkt-product.in-cart::after{content:'✓';position:absolute;top:8px;right:8px;width:18px;height:18px;background:var(--neon);color:var(--black);border-radius:50%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.mkt-product-icon{font-size:36px;line-height:1;filter:drop-shadow(0 2px 8px rgba(0,255,136,.3))}
-.mkt-product-name{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--white);line-height:1.3}
-.mkt-product-desc{font-size:10px;color:rgba(240,240,240,.35);line-height:1.5}
-.mkt-product-add{margin-top:4px;background:transparent;border:1px solid rgba(0,255,136,.2);color:rgba(0,255,136,.7);font-size:10px;font-weight:700;font-family:var(--font-d);letter-spacing:.08em;padding:5px 12px;border-radius:100px;cursor:pointer;transition:all .2s}
-.mkt-product:hover .mkt-product-add{background:rgba(0,255,136,.1);border-color:rgba(0,255,136,.5);color:var(--neon)}
-.mkt-product.in-cart .mkt-product-add{background:rgba(0,255,136,.15);border-color:var(--neon);color:var(--neon)}
-
-/* Flying animation */
-@keyframes flyToCart{
-  0%{opacity:1;transform:scale(1)}
-  40%{opacity:1;transform:scale(1.3)}
-  100%{opacity:0;transform:scale(.2) translate(var(--fx),var(--fy))}
-}
-.mkt-fly{position:fixed;font-size:32px;pointer-events:none;z-index:9999;animation:flyToCart .7s ease-in forwards}
-
-/* CART DRAWER */
-.mkt-drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:600;opacity:0;pointer-events:none;transition:opacity .3s}
-.mkt-drawer-overlay.open{opacity:1;pointer-events:all}
-.mkt-drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--dark);border-left:1px solid rgba(0,255,136,.15);z-index:601;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}.mkt-drawer.open{transform:translateX(0)}
-.mkt-drawer-head{padding:24px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.mkt-drawer-title{font-family:var(--font-d);font-size:18px;font-weight:800}
-.mkt-drawer-close{background:none;border:none;color:rgba(240,240,240,.4);font-size:20px;cursor:pointer;padding:4px;transition:color .2s}
-.mkt-drawer-close:hover{color:var(--neon)}
-.mkt-drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
-.mkt-cart-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px 14px;animation:slideIn .3s ease}
-@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
-.mkt-cart-item-icon{font-size:24px;flex-shrink:0}
-.mkt-cart-item-name{font-family:var(--font-d);font-size:13px;font-weight:700;flex:1}
-.mkt-cart-item-remove{background:none;border:none;color:rgba(240,240,240,.25);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px;transition:all .2s}
-.mkt-cart-item-remove:hover{color:#ff4444;background:rgba(255,68,68,.1)}
-.mkt-cart-empty{text-align:center;padding:60px 20px;color:rgba(240,240,240,.25)}
-.mkt-cart-empty div{font-size:48px;margin-bottom:12px}
-.mkt-cart-empty p{font-size:13px}
-.mkt-drawer-footer{padding:20px 24px;border-top:1px solid rgba(255,255,255,.06);flex-shrink:0}
-.mkt-checkout-btn{width:100%;padding:16px;background:var(--neon);color:var(--black);border:none;border-radius:4px;font-family:var(--font-d);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px}
-.mkt-checkout-btn:hover{background:#fff;box-shadow:0 10px 40px rgba(0,255,136,.3);transform:translateY(-2px)}
-.mkt-checkout-btn:disabled{background:rgba(0,255,136,.2);color:rgba(0,0,0,.3);cursor:not-allowed;transform:none;box-shadow:none}
-
-/* CELEBRATION / RESULT MODAL */
-.mkt-result-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:700;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:20px}
-.mkt-result-overlay.open{opacity:1;pointer-events:all}
-.mkt-result-modal{background:var(--dark);border:1px solid rgba(0,255,136,.25);border-radius:16px;max-width:560px;width:100%;padding:48px 40px;text-align:center;position:relative;overflow:hidden;transform:scale(.9);transition:transform .4s}
-.mkt-result-overlay.open .mkt-result-modal{transform:scale(1)}
-.mkt-result-modal::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(0,255,136,.07) 0%,transparent 70%);pointer-events:none}
-.mkt-result-emoji{font-size:64px;margin-bottom:16px;animation:bounceIn .6s .2s both}
-@keyframes bounceIn{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
-.mkt-result-title{font-family:var(--font-d);font-size:clamp(22px,4vw,32px);font-weight:800;margin-bottom:8px;color:var(--neon)}
-.mkt-result-msg{font-size:16px;color:rgba(240,240,240,.6);line-height:1.75;margin-bottom:24px;font-style:italic}
-.mkt-result-items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
-.mkt-result-tag{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.2);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:700;font-family:var(--font-d);color:rgba(0,255,136,.8);letter-spacing:.06em}
-.mkt-result-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.mkt-result-close{position:absolute;top:16px;right:16px;background:none;border:none;color:rgba(240,240,240,.3);font-size:20px;cursor:pointer;transition:color .2s}
-.mkt-result-close:hover{color:var(--neon)}
-
-/* Confetti */
-.mkt-confetti{position:fixed;inset:0;pointer-events:none;z-index:800;overflow:hidden}
-.conf-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confFall var(--cd) var(--cdl) ease-in forwards}
-@keyframes confFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
-
-/* Mascot helper character */
-.mkt-mascot{position:fixed;bottom:100px;right:28px;z-index:450;pointer-events:none;animation:mascotBob 3s ease-in-out infinite}
-@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.mkt-mascot svg{width:60px;height:60px;filter:drop-shadow(0 4px 12px rgba(0,255,136,.4))}
-
 /* Responsive mercado — handled in main responsive block above */
 /* ===== COMPREHENSIVE RESPONSIVE ===== */
 
@@ -813,6 +721,25 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
 @media(min-width:1400px){
   .balloons{max-width:1400px;margin-left:auto;margin-right:auto}
 }
+
+/* ===== MELHORIAS 2026 ===== */
+#cur,#cur-r{display:none!important}
+h1,h2,h3{font:inherit;margin:0}
+@media(max-width:1180px){.nav-links{display:none}.hbg{display:flex}}
+.hero-h1{font-family:var(--font-d);font-weight:800;font-size:clamp(30px,4vw,54px);line-height:1.08;text-align:center;max-width:900px;margin:22px auto 0;padding:0 5%;opacity:0;animation:fadeUp 1s 1.7s forwards}
+.hero-h1 span{color:var(--neon);text-shadow:0 0 30px rgba(0,255,136,.35)}
+.hero-brand{font-size:clamp(14px,1.6vw,18px)!important;letter-spacing:.45em!important;margin-top:28px!important}
+.hero-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;font-size:13px;color:rgba(240,240,240,.55);opacity:0;animation:fadeUp 1s 2.3s forwards;padding:0 5%}
+.hero-trust span{display:inline-flex;align-items:center;gap:8px}
+.hero-trust span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.ps-deliv{font-size:13px;color:var(--white);line-height:1.5;margin-top:6px}
+.ci-val a{color:inherit;text-decoration:none}.ci-val a:hover{color:var(--neon)}
+@media(prefers-reduced-motion:reduce){.hero-h1,.hero-trust{opacity:1;animation:none}}
+#p-home .hero-globe-wrap{width:min(420px,46vh,80vw);height:min(420px,46vh,80vw)}
+#p-home{padding-bottom:60px}
+#p-home:not(.active){display:none}
+#p-home .scroll-hint{display:none}
+#p-home .hero-btns{margin-top:28px}
 </style>
 </head>
 <body>
@@ -829,9 +756,8 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
     <li><button onclick="showPage('servicos')">Serviços</button></li>
     <li><button onclick="showPage('processo')">Processo</button></li>
     <li><button onclick="showPage('contato')">Contato</button></li>
-    <li><button onclick="showPage('mercado')" style="color:var(--neon)">🛒 Mercado</button></li>
   </ul>
-  <button class="nav-cta" onclick="showPage('contato')">Diagnóstico Gratuito</button>
+  <button class="nav-cta" onclick="showPage('contato')">Conversa Estratégica</button>
   <button class="hbg" onclick="toggleMob()"><span></span><span></span><span></span></button>
 </nav>
 
@@ -842,7 +768,6 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
   <button onclick="showPage('servicos');toggleMob()">Serviços</button>
   <button onclick="showPage('processo');toggleMob()">Processo</button>
   <button onclick="showPage('contato');toggleMob()">Contato</button>
-  <button onclick="showPage('mercado');toggleMob()" style="color:var(--neon)">🛒 Mercado</button>
 </div>
 
 <!-- ============ HOME ============ -->
@@ -948,11 +873,13 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
   </div>
 
   <div class="hero-brand">MOSSION<span>X</span></div>
-  <p class="hero-sub">Transformamos atenção em vendas. Estratégias de marketing, conteúdo e posicionamento para empresas que desejam crescer de verdade.</p>
+  <h1 class="hero-h1">Sua marca merece ser percebida pelo <span>valor</span> que tem.</h1>
+  <p class="hero-sub">Transformamos atenção em vendas. Conteúdo, imagem e estratégia para marcas de alto padrão que querem ser referência — não apenas presença.</p>
   <div class="hero-btns">
-    <button class="btn-p" onclick="showPage('pacotes')">Ver Pacotes</button>
-    <button class="btn-o" onclick="showPage('contato')">Diagnóstico Gratuito</button>
+    <button class="btn-p" onclick="showPage('pacotes')">Ver Soluções</button>
+    <button class="btn-o" onclick="showPage('contato')">Conversa Estratégica</button>
   </div>
+  <div class="hero-trust"><span>Sem taxa de setup</span><span>Sem fidelidade de 12 meses</span><span>Conversa de 30 min, sem compromisso</span></div>
 
   <div class="scroll-hint">
     <span class="scroll-txt">role para baixo</span>
@@ -968,7 +895,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       Investimento Personalizado
     </div>
-    <div class="pkg-title">Escolha o plano<br>certo para crescer.</div>
+    <h2 class="pkg-title">Escolha o plano<br>certo para crescer.</h2>
     <p class="pkg-sub">Cada plano foi desenhado para um momento específico do seu negócio. Sem taxa de setup. Sem contrato de 12 meses. Só resultado.</p>
   </div>
 
@@ -978,7 +905,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
       <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
     </div>
     <div class="obj-text">
-      <strong>"Não sei se meu negócio precisa disso agora"</strong> — Essa é a objeção mais comum que ouvimos. Por isso, oferecemos um <strong>diagnóstico gratuito de 30 minutos</strong> antes de qualquer investimento. Você descobre exatamente o que faz sentido para o seu momento.
+      <strong>"Não sei se meu negócio precisa disso agora"</strong> — Essa é a objeção mais comum que ouvimos. Por isso, oferecemos uma <strong>conversa estratégica gratuita de 30 minutos</strong> antes de qualquer investimento. Você descobre exatamente o que faz sentido para o seu momento.
     </div>
   </div>
 
@@ -1007,7 +934,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
           <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </div>
         <div class="plano-name">Plano Presença</div>
-        <div class="plano-desc">Para clínicas, salões e consultórios que querem dominar as redes sociais com conteúdo estratégico e consistente. Sua marca presente todos os dias, posicionada como referência.</div>
+        <div class="plano-desc">Para marcas de alto padrão que querem ser lembradas como referência, com linha editorial, direção de arte e presença consistente. Sua marca presente todos os dias, posicionada como referência.</div>
         <ul class="plano-items">
           <li>Planejamento editorial mensal completo</li>
           <li>Criação de artes, copies e legendas</li>
@@ -1042,7 +969,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
           <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
         </div>
         <div class="plano-name">Plano Performance</div>
-        <div class="plano-desc">Para negócios que querem gerar leads e vendas com anúncios. Campanhas no Meta Ads e Google Ads otimizadas para o máximo retorno, com criativos persuasivos e gestão diária.</div>
+        <div class="plano-desc">Para marcas que querem atrair o cliente certo com anúncios. Campanhas no Meta Ads e Google Ads otimizadas para o máximo retorno, com criativos persuasivos e gestão diária.</div>
         <ul class="plano-items">
           <li>Estratégia de funil completa (topo ao fundo)</li>
           <li>Campanhas Meta Ads + Google Ads</li>
@@ -1100,7 +1027,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
 
   <!-- COMPARATIVO -->
   <div class="comp-section rev">
-    <div class="comp-title">Compare os planos</div>
+    <h2 class="comp-title">Compare os planos</h2>
     <p class="comp-sub">Tudo o que está incluso em cada nível de investimento</p>
     <div style="overflow-x:auto">
     <table class="comp-table">
@@ -1129,31 +1056,11 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
     </div>
   </div>
 
-  <!-- PROVA SOCIAL -->
-  <div class="proof-section rev">
-    <div class="s-label" style="margin-bottom:24px">Caso de Sucesso</div>
-    <div class="proof-card">
-      <div class="proof-quote">"A MOSSIONX transformou a presença digital do nosso consultório. Passamos a ser reconhecidos na região e os agendamentos cresceram de forma consistente desde o início da parceria."</div>
-      <div class="proof-before-after">
-        <div class="proof-stat proof-before">
-          <div class="proof-stat-num">Antes</div>
-          <div class="proof-stat-label">Zero investimento em marketing digital</div>
-        </div>
-        <div class="proof-arrow">→</div>
-        <div class="proof-stat proof-after">
-          <div class="proof-stat-num">Crescimento</div>
-          <div class="proof-stat-label">Reconhecimento local e agendamentos em alta</div>
-        </div>
-      </div>
-      <div class="proof-name">Clínica médica — São Paulo, SP · Caso ilustrativo — resultado disponível mediante consulta</div>
-    </div>
-  </div>
-
   <!-- CTA FINAL -->
   <div class="pkg-cta rev">
-    <div class="pkg-cta-title">Não sabe qual plano escolher?</div>
+    <h2 class="pkg-cta-title">Não sabe qual plano escolher?</h2>
     <p class="pkg-cta-sub">Converse com a gente. Em 30 minutos você sabe exatamente o que faz sentido para o seu momento — sem compromisso.</p>
-    <button class="btn-p" onclick="showPage('contato')">Diagnóstico Gratuito de 30 min</button>
+    <button class="btn-p" onclick="showPage('contato')">Agendar conversa de 30 min</button>
   </div>
 
 </div><!-- /p-pacotes -->
@@ -1162,7 +1069,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
 <div id="p-servicos" class="page">
   <div class="svc-header">
     <div class="s-label">Serviços</div>
-    <div class="s-title">Soluções completas<br>para crescer.</div>
+    <h2 class="s-title">Soluções completas<br>para crescer.</h2>
     <div class="s-sub">Do planejamento à execução, cobertura total para dominar o digital.</div>
   </div>
 
@@ -1318,11 +1225,11 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
   <div class="svc-grid" id="sd-grid"></div>
   <div style="margin-top:60px">
     <div class="s-label">Resultados esperados</div>
-    <div class="s-title" id="sd-res" style="margin-top:10px"></div>
+    <h2 class="s-title" id="sd-res" style="margin-top:10px"></h2>
   </div>
   <div class="svc-cta-box">
     <div class="s-label" style="justify-content:center;margin-bottom:16px">Pronto para começar?</div>
-    <div class="s-title" style="text-align:center;margin-bottom:20px">Solicite um orçamento <br>sem compromisso.</div>
+    <h2 class="s-title" style="text-align:center;margin-bottom:20px">Solicite um orçamento <br>sem compromisso.</h2>
     <button class="btn-p" onclick="showPage('contato')" style="margin:0 auto;display:block">Quero um orçamento</button>
   </div>
 </div>
@@ -1331,7 +1238,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
 <div id="p-processo" class="page">
   <div class="svc-header">
     <div class="s-label">Como trabalhamos</div>
-    <div class="s-title">Seu crescimento<br>em 5 etapas.</div>
+    <h2 class="s-title">Seu crescimento<br>em 5 etapas.</h2>
   </div>
   <div class="proc-steps">
     <div class="proc-step">
@@ -1341,9 +1248,9 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
         <div class="ps-desc">Análise completa do seu negócio, concorrentes e oportunidades de crescimento. Identificamos exatamente onde estão os gargalos e oportunidades.</div>
       </div>
       <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Profundidade</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:92%"></div></div>
-        <div class="ps-pct">92%</div>
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
+        <div class="ps-deliv">Relatório de diagnóstico</div>
       </div>
     </div>
     <div class="proc-step">
@@ -1353,9 +1260,9 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
         <div class="ps-desc">Estratégia personalizada com metas claras, canais definidos e cronograma detalhado. Cada ação com propósito e objetivo mensurável.</div>
       </div>
       <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Precisão</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:88%"></div></div>
-        <div class="ps-pct">88%</div>
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
+        <div class="ps-deliv">Plano estratégico e cronograma</div>
       </div>
     </div>
     <div class="proc-step">
@@ -1365,9 +1272,9 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
         <div class="ps-desc">Implementação precisa e rápida de cada ação planejada com equipe especializada. Do criativo à configuração técnica, tudo com excelência.</div>
       </div>
       <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Velocidade</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:95%"></div></div>
-        <div class="ps-pct">95%</div>
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
+        <div class="ps-deliv">Conteúdo e campanhas no ar</div>
       </div>
     </div>
     <div class="proc-step">
@@ -1377,9 +1284,9 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
         <div class="ps-desc">Análise contínua dos resultados e ajustes inteligentes para maximizar o ROI. Testamos, aprendemos e melhoramos constantemente.</div>
       </div>
       <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">ROI</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:85%"></div></div>
-        <div class="ps-pct">+740%</div>
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
+        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
+        <div class="ps-deliv">Relatórios e ajustes contínuos</div>
       </div>
     </div>
     <div class="proc-step">
@@ -1389,9 +1296,9 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
         <div class="ps-desc">Com a base sólida construída, escalamos o que está funcionando. Mais investimento nas campanhas vencedoras, mais conteúdo que engaja.</div>
       </div>
       <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em">Crescimento</div>
+        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
         <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
-        <div class="ps-pct">∞</div>
+        <div class="ps-deliv">Crescimento sustentável</div>
       </div>
     </div>
   </div>
@@ -1401,20 +1308,20 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
 <div id="p-contato" class="page">
   <div class="svc-header">
     <div class="s-label">Contato</div>
-    <div class="s-title">Vamos crescer<br>juntos?</div>
-    <div class="s-sub">Diagnóstico gratuito de 30 minutos. Sem compromisso. Só clareza.</div>
+    <h2 class="s-title">Vamos conversar<br>sobre a sua marca?</h2>
+    <div class="s-sub">Conversa estratégica de 30 minutos. Sem compromisso. Só clareza.</div>
   </div>
   <div class="contact-wrap">
     <div>
       <div class="ci-title">Fale com a gente</div>
-      <p class="ci-p">Atendemos clínicas, salões, consultórios e prestadores de serviço que querem crescer de verdade no digital.</p>
+      <p class="ci-p">Trabalhamos com poucas marcas por vez — saúde e estética premium, imobiliário de alto padrão, arquitetura e interiores, gastronomia autoral, moda e lifestyle.</p>
       <div class="ci-item">
         <div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.61 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-        <div><div class="ci-lbl">WhatsApp</div><div class="ci-val">(11) 97708-1678</div></div>
+        <div><div class="ci-lbl">WhatsApp</div><div class="ci-val"><a href="https://wa.me/5511977081678" target="_blank" rel="noopener">(11) 97708-1678</a></div></div>
       </div>
       <div class="ci-item">
         <div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-        <div><div class="ci-lbl">E-mail</div><div class="ci-val">contato@mossionx.com.br</div></div>
+        <div><div class="ci-lbl">E-mail</div><div class="ci-val"><a href="mailto:contato@mossionx.com.br">contato@mossionx.com.br</a></div></div>
       </div>
       <div class="ci-item">
         <div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
@@ -1423,15 +1330,24 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
     </div>
     <div>
       <div class="fg-row">
-        <div class="fg"><label>Nome completo</label><input type="text" placeholder="Seu nome" id="f-nome"></div>
-        <div class="fg"><label>Empresa</label><input type="text" placeholder="Nome da empresa" id="f-emp"></div>
+        <div class="fg"><label for="f-nome">Nome completo</label><input type="text" placeholder="Seu nome" id="f-nome" autocomplete="name"></div>
+        <div class="fg"><label for="f-emp">Marca / empresa</label><input type="text" placeholder="Nome da marca" id="f-emp" autocomplete="organization"></div>
       </div>
       <div class="fg-row">
-        <div class="fg"><label>Telefone / WhatsApp</label><input type="tel" placeholder="(11) 99999-9999" id="f-tel"></div>
-        <div class="fg"><label>E-mail</label><input type="email" placeholder="seu@email.com" id="f-email"></div>
+        <div class="fg"><label for="f-tel">Telefone / WhatsApp</label><input type="tel" placeholder="(11) 99999-9999" id="f-tel" autocomplete="tel"></div>
+        <div class="fg"><label for="f-email">E-mail</label><input type="email" placeholder="seu@email.com" id="f-email" autocomplete="email"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label for="f-ig">Instagram da marca</label><input type="text" placeholder="@suamarca" id="f-ig"></div>
+        <div class="fg"><label for="f-seg">Segmento</label>
+          <select id="f-seg"><option value="">Selecione</option><option>Saúde e estética</option><option>Imobiliário</option><option>Arquitetura e interiores</option><option>Gastronomia</option><option>Moda e lifestyle</option><option>Outro</option></select></div>
       </div>
       <div class="fg">
-        <label>Objetivo principal</label>
+        <label for="f-inv">Investimento mensal previsto em marketing</label>
+        <select id="f-inv"><option value="">Selecione</option><option>Até R$ 5 mil</option><option>R$ 5 a 10 mil</option><option>R$ 10 a 20 mil</option><option>Acima de R$ 20 mil</option></select>
+      </div>
+      <div class="fg">
+        <label for="f-obj">Objetivo principal</label>
         <select id="f-obj">
           <option value="">Selecione seu objetivo</option>
           <option>Aumentar vendas com tráfego pago</option>
@@ -1443,7 +1359,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
       </div>
       <button class="btn-wa" onclick="sendWA()">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Quero crescer minha empresa
+        Solicitar conversa estratégica
       </button>
     </div>
   </div>
@@ -1473,19 +1389,18 @@ footer{background:var(--black);border-top:1px solid rgba(0,255,136,.07);padding:
 
 <footer>
   <div class="ft">
-    <div class="ft-copy">© 2025 MOSSIONX. Todos os direitos reservados.</div>
+    <div class="ft-copy">© <span id="ft-year">2026</span> MOSSIONX. Todos os direitos reservados.</div>
     <ul class="ft-links">
       <li><button onclick="showPage('pacotes')">Pacotes</button></li>
       <li><button onclick="showPage('servicos')">Serviços</button></li>
       <li><button onclick="showPage('processo')">Processo</button></li>
       <li><button onclick="showPage('contato')">Contato</button></li>
-      <li><button onclick="showPage('mercado')" style="color:var(--neon)">🛒 Mercado</button></li>
     </ul>
     <div class="ft-soc">
-      <a href="#" title="Instagram">
+      <a href="https://www.instagram.com/" title="Instagram" target="_blank" rel="noopener" aria-label="Instagram"><!-- TROCAR pelo @ da MOSSIONX -->
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       </a>
-      <a href="https://wa.me/5511977081678" title="WhatsApp">
+      <a href="https://wa.me/5511977081678" title="WhatsApp" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       </a>
     </div>
@@ -1565,7 +1480,7 @@ function showPage(id){
 // Hash routing on load + popstate
 (function(){
   const hash=(window.location.hash||'').replace('#','');
-  const valid=['home','pacotes','servicos','processo','contato','mercado'];
+  const valid=['home','pacotes','servicos','processo','contato'];
   if(hash && valid.includes(hash)) showPage(hash);
   else showPage('home');
 })();
@@ -1698,334 +1613,20 @@ function toggleMob(){
   else{m.classList.add('open');m.style.display='flex';document.body.style.overflow='hidden';}
 }
 
+document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementById('ft-year');if(y)y.textContent=new Date().getFullYear()});
 function sendWA(){
   const n=document.getElementById('f-nome').value;
   const e=document.getElementById('f-emp').value;
   const t=document.getElementById('f-tel').value;
   const o=document.getElementById('f-obj').value;
-  const msg=`Ola! Vim pelo site da MOSSIONX.\n\nNome: ${n||'-'}\nEmpresa: ${e||'-'}\nTelefone: ${t||'-'}\nObjetivo: ${o||'-'}\n\nGostaria de um diagnostico gratuito.`;
+  const v=id=>{const el=document.getElementById(id);return el?el.value:''};
+  const msg=`Olá! Vim pelo site da MOSSIONX.\n\nNome: ${n||'-'}\nMarca: ${e||'-'}\nTelefone: ${t||'-'}\nE-mail: ${v('f-email')||'-'}\nInstagram: ${v('f-ig')||'-'}\nSegmento: ${v('f-seg')||'-'}\nInvestimento previsto: ${v('f-inv')||'-'}\nObjetivo: ${o||'-'}\n\nGostaria de agendar a conversa estratégica.`;
   window.open('https://wa.me/5511977081678?text='+encodeURIComponent(msg),'_blank');
 }
 
 
 </script>
-<!-- ============ SUPERMERCADO ONLINE ============ -->
-<div id="p-mercado" class="page">
-  <div class="mkt-scene">
 
-    <!-- Header -->
-    <div class="mkt-header">
-      <div class="mkt-badge">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        Supermercado Online
-      </div>
-      <div class="mkt-title">Monte o seu negócio<br>ideal no <em>digital</em> 🛒</div>
-      <p class="mkt-sub">Escolha as características que representam a essência do seu negócio. Adicione ao carrinho e veja o que o digital pode fazer por você.</p>
-    </div>
-
-    <!-- Shelves -->
-    <div class="mkt-shelves">
-
-      <!-- Prateleira 1: Identidade -->
-      <div class="mkt-shelf rev">
-        <div class="mkt-shelf-label">🏪 Prateleira da Identidade</div>
-        <div class="mkt-shelf-plank">
-          <div class="mkt-product" data-id="atendimento" data-icon="🤝" data-name="Atendimento Personalizado" onclick="addToCart(this)">
-            <div class="mkt-product-icon">🤝</div>
-            <div class="mkt-product-name">Atendimento Personalizado</div>
-            <div class="mkt-product-desc">Conexão real com cada cliente, do jeito único do seu negócio</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="historia" data-icon="📖" data-name="História da Marca" onclick="addToCart(this)">
-            <div class="mkt-product-icon">📖</div>
-            <div class="mkt-product-name">História da Marca</div>
-            <div class="mkt-product-desc">Propósito e valores que constroem laços duradouros</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="exclusivo" data-icon="✨" data-name="Produtos Exclusivos" onclick="addToCart(this)">
-            <div class="mkt-product-icon">✨</div>
-            <div class="mkt-product-name">Produtos Exclusivos</div>
-            <div class="mkt-product-desc">Itens únicos que só você oferece ao mercado</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="sensorial" data-icon="☕" data-name="Experiência Sensorial" onclick="addToCart(this)">
-            <div class="mkt-product-icon">☕</div>
-            <div class="mkt-product-name">Experiência Sensorial</div>
-            <div class="mkt-product-desc">Aroma, toque e sabor que marcam a memória do cliente</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Prateleira 2: Presença -->
-      <div class="mkt-shelf rev">
-        <div class="mkt-shelf-label">🗺️ Prateleira da Presença</div>
-        <div class="mkt-shelf-plank">
-          <div class="mkt-product" data-id="loja" data-icon="🏠" data-name="Loja Física / Local" onclick="addToCart(this)">
-            <div class="mkt-product-icon">🏠</div>
-            <div class="mkt-product-name">Loja Física / Local</div>
-            <div class="mkt-product-desc">Presença no bairro que gera confiança e fidelidade</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="comunidade" data-icon="❤️" data-name="Comunidade de Clientes" onclick="addToCart(this)">
-            <div class="mkt-product-icon">❤️</div>
-            <div class="mkt-product-name">Comunidade de Clientes</div>
-            <div class="mkt-product-desc">Grupo fiel que defende e indica sua marca</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="sustentabilidade" data-icon="🌿" data-name="Sustentabilidade" onclick="addToCart(this)">
-            <div class="mkt-product-icon">🌿</div>
-            <div class="mkt-product-name">Sustentabilidade</div>
-            <div class="mkt-product-desc">Impacto positivo no planeta e na sociedade</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="artesanal" data-icon="🍞" data-name="Produção Artesanal" onclick="addToCart(this)">
-            <div class="mkt-product-icon">🍞</div>
-            <div class="mkt-product-name">Produção Artesanal</div>
-            <div class="mkt-product-desc">Feito à mão com cuidado, técnica e carinho</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Prateleira 3: Operação -->
-      <div class="mkt-shelf rev">
-        <div class="mkt-shelf-label">⚡ Prateleira da Operação</div>
-        <div class="mkt-shelf-plank">
-          <div class="mkt-product" data-id="pagamento" data-icon="💳" data-name="Flexibilidade de Pagamento" onclick="addToCart(this)">
-            <div class="mkt-product-icon">💳</div>
-            <div class="mkt-product-name">Flexibilidade de Pagamento</div>
-            <div class="mkt-product-desc">Pix, cartão, parcelamento — do jeito que o cliente prefere</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="entrega" data-icon="🚚" data-name="Entrega Rápida" onclick="addToCart(this)">
-            <div class="mkt-product-icon">🚚</div>
-            <div class="mkt-product-name">Entrega Rápida</div>
-            <div class="mkt-product-desc">Chegou rápido, chegou com cuidado — experiência completa</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="agilidade" data-icon="⚡" data-name="Agilidade no Atendimento" onclick="addToCart(this)">
-            <div class="mkt-product-icon">⚡</div>
-            <div class="mkt-product-name">Agilidade no Atendimento</div>
-            <div class="mkt-product-desc">Resposta rápida que conquista clientes em segundos</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-          <div class="mkt-product" data-id="confianca" data-icon="🏆" data-name="Reputação & Confiança" onclick="addToCart(this)">
-            <div class="mkt-product-icon">🏆</div>
-            <div class="mkt-product-name">Reputação & Confiança</div>
-            <div class="mkt-product-desc">Anos de experiência que falam mais do que qualquer anúncio</div>
-            <button class="mkt-product-add">+ Adicionar</button>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /mkt-shelves -->
-  </div><!-- /mkt-scene -->
-</div><!-- /p-mercado -->
-
-<!-- CART FLOAT BUTTON (only visible on mercado page) -->
-<div class="mkt-cart-float" id="mkt-cart-float" style="display:none" onclick="openDrawer()">
-  <button class="mkt-cart-btn">
-    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-  </button>
-  <div class="mkt-cart-count" id="mkt-cart-count">0</div>
-</div>
-
-<!-- CART MASCOT (bouncing helper) -->
-<div class="mkt-mascot" id="mkt-mascot" style="display:none">
-  <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-    <!-- Body -->
-    <circle cx="40" cy="44" r="22" fill="#00FF88" opacity=".9"/>
-    <!-- Eyes -->
-    <circle cx="33" cy="40" r="4" fill="#080808"/>
-    <circle cx="47" cy="40" r="4" fill="#080808"/>
-    <circle cx="34.5" cy="38.5" r="1.5" fill="white"/>
-    <circle cx="48.5" cy="38.5" r="1.5" fill="white"/>
-    <!-- Smile -->
-    <path d="M33 48 Q40 54 47 48" stroke="#080808" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <!-- Antenna -->
-    <line x1="40" y1="22" x2="40" y2="14" stroke="#00FF88" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="40" cy="11" r="4" fill="#00FF88" stroke="#080808" stroke-width="1.5"/>
-    <!-- Little arms -->
-    <path d="M18 44 Q12 40 14 34" stroke="#00FF88" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M62 44 Q68 40 66 34" stroke="#00FF88" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </svg>
-</div>
-
-<!-- CART DRAWER -->
-<div class="mkt-drawer-overlay" id="mkt-drawer-overlay" onclick="closeDrawer()"></div>
-<div class="mkt-drawer" id="mkt-drawer">
-  <div class="mkt-drawer-head">
-    <div class="mkt-drawer-title">🛒 Seu Negócio Digital</div>
-    <button class="mkt-drawer-close" onclick="closeDrawer()">✕</button>
-  </div>
-  <div class="mkt-drawer-body" id="mkt-drawer-body">
-    <div class="mkt-cart-empty">
-      <div>🛒</div>
-      <p>Adicione características do seu negócio às prateleiras acima!</p>
-    </div>
-  </div>
-  <div class="mkt-drawer-footer">
-    <button class="mkt-checkout-btn" id="mkt-checkout-btn" onclick="checkout()" disabled>
-      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-      Digitalizar meu negócio!
-    </button>
-  </div>
-</div>
-
-<!-- RESULT MODAL -->
-<div class="mkt-result-overlay" id="mkt-result-overlay">
-  <div class="mkt-result-modal">
-    <button class="mkt-result-close" onclick="closeResult()">✕</button>
-    <div class="mkt-result-emoji">🚀</div>
-    <div class="mkt-result-title">Seu negócio está pronto para o digital!</div>
-    <div class="mkt-result-msg" id="mkt-result-msg"></div>
-    <div class="mkt-result-items" id="mkt-result-items"></div>
-    <div class="mkt-result-cta">
-      <button class="btn-p" onclick="closeResult();showPage('contato')">Quero digitalizar de verdade →</button>
-      <button class="btn-o" onclick="closeResult()">Explorar mais</button>
-    </div>
-  </div>
-</div>
-
-<!-- CONFETTI container -->
-<div class="mkt-confetti" id="mkt-confetti"></div>
-
-<script>
-// ============ SUPERMERCADO LOGIC ============
-let mktCart = [];
-const mktMessages = [
-  "Você precisa trazer o offline para a internet — humanizar seu negócio é o próximo passo.",
-  "Sua marca merece brilhar no digital com a mesma paixão do mundo real. 🌟",
-  "Conecte-se com seus clientes de um jeito novo, sem perder a essência do seu negócio.",
-  "O futuro do seu negócio está na palma da mão do seu cliente. Vamos digitalizar essa experiência?",
-  "Transforme cliques em laços, e sua loja em uma experiência inesquecível. ✨",
-  "O digital não precisa ser frio. Traga o calor do seu negócio para o mundo online!"
-];
-
-function addToCart(el) {
-  const id = el.dataset.id;
-  const icon = el.dataset.icon;
-  const name = el.dataset.name;
-  if (mktCart.find(i => i.id === id)) {
-    removeFromCart(id);
-    return;
-  }
-  mktCart.push({ id, icon, name });
-  el.classList.add('in-cart');
-  // fly animation
-  const iconEl = el.querySelector('.mkt-product-icon');
-  const rect = iconEl.getBoundingClientRect();
-  const cartBtn = document.querySelector('.mkt-cart-btn');
-  const cartRect = cartBtn.getBoundingClientRect();
-  const fly = document.createElement('div');
-  fly.className = 'mkt-fly';
-  fly.textContent = icon;
-  const fx = cartRect.left + cartRect.width/2 - rect.left - rect.width/2;
-  const fy = cartRect.top + cartRect.height/2 - rect.top - rect.height/2;
-  fly.style.cssText = `left:${rect.left + rect.width/2}px;top:${rect.top + rect.height/2}px;--fx:${fx}px;--fy:${fy}px;transform:translate(-50%,-50%)`;
-  document.body.appendChild(fly);
-  setTimeout(() => fly.remove(), 800);
-  updateCartUI();
-}
-
-function removeFromCart(id) {
-  mktCart = mktCart.filter(i => i.id !== id);
-  document.querySelectorAll('.mkt-product').forEach(el => {
-    if (el.dataset.id === id) el.classList.remove('in-cart');
-  });
-  updateCartUI();
-}
-
-function updateCartUI() {
-  const count = mktCart.length;
-  const countEl = document.getElementById('mkt-cart-count');
-  countEl.textContent = count;
-  countEl.classList.toggle('show', count > 0);
-  // Bounce cart button
-  const cartBtn = document.querySelector('.mkt-cart-btn');
-  cartBtn.style.transform = 'scale(1.3)';
-  setTimeout(() => cartBtn.style.transform = '', 300);
-  // Update drawer
-  renderDrawer();
-  document.getElementById('mkt-checkout-btn').disabled = count === 0;
-}
-
-function renderDrawer() {
-  const body = document.getElementById('mkt-drawer-body');
-  if (mktCart.length === 0) {
-    body.innerHTML = '<div class="mkt-cart-empty"><div>🛒</div><p>Adicione características do seu negócio às prateleiras acima!</p></div>';
-    return;
-  }
-  body.innerHTML = mktCart.map(item => `
-    <div class="mkt-cart-item">
-      <div class="mkt-cart-item-icon">${item.icon}</div>
-      <div class="mkt-cart-item-name">${item.name}</div>
-      <button class="mkt-cart-item-remove" onclick="removeFromCart('${item.id}')">✕</button>
-    </div>
-  `).join('');
-}
-
-function openDrawer() {
-  document.getElementById('mkt-drawer').classList.add('open');
-  document.getElementById('mkt-drawer-overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeDrawer() {
-  document.getElementById('mkt-drawer').classList.remove('open');
-  document.getElementById('mkt-drawer-overlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function checkout() {
-  if (mktCart.length === 0) return;
-  closeDrawer();
-  // Pick random inspiring message
-  const msg = mktMessages[Math.floor(Math.random() * mktMessages.length)];
-  document.getElementById('mkt-result-msg').textContent = `"${msg}"`;
-  // Show items
-  document.getElementById('mkt-result-items').innerHTML = mktCart.map(i =>
-    `<div class="mkt-result-tag">${i.icon} ${i.name}</div>`
-  ).join('');
-  // Launch confetti
-  launchConfetti();
-  // Show modal
-  const overlay = document.getElementById('mkt-result-overlay');
-  overlay.classList.add('open');
-}
-
-function closeResult() {
-  document.getElementById('mkt-result-overlay').classList.remove('open');
-  // Clear confetti
-  document.getElementById('mkt-confetti').innerHTML = '';
-}
-
-function launchConfetti() {
-  const colors = ['#00FF88','#00e676','#ffffff','#a8ffcc','#39ff9a','#ffeb3b'];
-  const container = document.getElementById('mkt-confetti');
-  container.innerHTML = '';
-  for (let i = 0; i < 80; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'conf-piece';
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    piece.style.cssText = `
-      left:${Math.random()*100}vw;
-      background:${color};
-      --cd:${1.5 + Math.random() * 2}s;
-      --cdl:${Math.random() * 0.8}s;
-      width:${6 + Math.random()*6}px;
-      height:${6 + Math.random()*6}px;
-      border-radius:${Math.random() > .5 ? '50%' : '2px'};
-    `;
-    container.appendChild(piece);
-  }
-  setTimeout(() => container.innerHTML = '', 4000);
-}
-
-// Show/hide cart float is handled inside showPage above
-
-</script>
 <!-- ========== MINI CHAT MOSSIONX ========== -->
 <style>
 /* Chat bubble toggle */
