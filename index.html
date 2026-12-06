@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MOSSIONX","url":"https://mossionx.com/","telephone":"+55-11-97708-1678","email":"contato@mossionx.com.br","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"description":"Estúdio de conteúdo e posicionamento para marcas de alto padrão."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
 :root{
   --neon:#00FF88;
@@ -26,7 +26,8 @@
   --dark2:#181818;
   --white:#F0F0F0;
   --grey:#666;
-  --font-d:'Syne',sans-serif;
+  --font-d:'Manrope',sans-serif;
+  --font-logo:'Syne',sans-serif;
   --font-b:'DM Sans',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -735,6 +736,19 @@ h1,h2,h3{font:inherit;margin:0}
 .ps-deliv{font-size:13px;color:var(--white);line-height:1.5;margin-top:6px}
 .ci-val a{color:inherit;text-decoration:none}.ci-val a:hover{color:var(--neon)}
 @media(prefers-reduced-motion:reduce){.hero-h1,.hero-trust{opacity:1;animation:none}}
+/* ===== TIPOGRAFIA REFINADA ===== */
+.logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
+.hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+.s-title,.pkg-title,.pkg-cta-title{text-wrap:balance}
+.s-title,.pkg-title,.comp-title,.pkg-cta-title,.plano-name,.ps-title,.b-name,.ci-title,.modal-name,.svc-detail-name{letter-spacing:-.025em!important}
+.s-title,.pkg-title{font-weight:700!important;line-height:1.08!important}
+body{font-optical-sizing:auto}
+.hero-sub{font-weight:400;color:rgba(240,240,240,.72);font-size:clamp(15px,1.6vw,18px);line-height:1.7;max-width:620px;margin-left:auto;margin-right:auto;padding:0 5%}
+.pkg-sub,.pkg-cta-sub,.s-sub{font-weight:400;color:rgba(240,240,240,.68)}
+.modal-desc,.svc-detail-desc{font-weight:400;color:rgba(240,240,240,.72)}
+.plano-desc,.ps-desc,.b-desc,.ci-p{color:rgba(240,240,240,.64)!important;font-weight:400}
+.nav-links button,.nav-links a{letter-spacing:.14em;font-weight:500}
+.nav-cta,.btn-p,.btn-o,.btn-wa{letter-spacing:.04em!important;font-weight:700!important}
 #p-home .hero-globe-wrap{width:min(420px,46vh,80vw);height:min(420px,46vh,80vw)}
 #p-home{padding-bottom:60px}
 #p-home:not(.active){display:none}
