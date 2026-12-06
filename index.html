@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://mossionx.com/">
 <meta property="og:image" content="https://mossionx.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MOSSIONX","url":"https://mossionx.com/","telephone":"+55-11-97708-1678","email":"contato@mossionx.com.br","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"description":"Estúdio de conteúdo e posicionamento para marcas de alto padrão."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MOSSIONX","url":"https://mossionx.com/","telephone":"+55-11-97708-1678","email":"contato@mossionx.com.br","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"description":"Estúdio de conteúdo e posicionamento para marcas de alto padrão.","sameAs":["https://www.instagram.com/mossionx/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
@@ -880,6 +880,21 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 .hx-for span{display:inline-block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--neon);margin-right:16px}
 @media(max-width:480px){.mxn{font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){.mxw{transform:none;opacity:1}.mxn-l{transition:none}body:not(.hero-in-view) .mxn .mx-line{animation:none;stroke-dashoffset:0}}
+
+/* ===== PORTFÓLIO (Instagram) ===== */
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.pf-card{display:flex;flex-direction:column;gap:18px;min-width:0}
+.pf-meta small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--neon);margin-bottom:8px}
+.pf-meta h3{font-family:var(--font-d);font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.pf-meta p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.6}
+.pf-embed{border-radius:10px;overflow:hidden;background:var(--dark2);border:1px solid var(--line);transition:border-color .4s,transform .5s cubic-bezier(.22,1,.36,1)}
+.pf-card:hover .pf-embed{border-color:rgba(0,255,136,.35);transform:translateY(-4px)}
+.pf-embed .instagram-media{margin:0!important;min-width:0!important;max-width:100%!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--dark2)!important}
+.pf-embed blockquote.instagram-media{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.pf-embed blockquote.instagram-media a{color:var(--white);font-size:14px;text-decoration:none;border-bottom:1px solid var(--neon);padding-bottom:4px}
+.pf-embed iframe{display:block;width:100%!important;min-width:0!important}
+@media(max-width:1000px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pf-grid{grid-template-columns:1fr}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -964,15 +979,36 @@ body{font-optical-sizing:auto}
   </section>
 
   <!-- ===== VITRINE ===== -->
-  <section class="hx hx-work" hidden><!-- Vitrine: remover "hidden" quando houver projetos reais -->
+  <section class="hx hx-work" id="portfolio">
     <div class="hx-head">
-      <div><p class="hx-kicker rev">Trabalhos</p><h2 class="hx-title rev">Projetos recentes</h2></div>
-      <a class="hx-link rev" href="https://www.instagram.com/" target="_blank" rel="noopener">Ver no Instagram <span aria-hidden="true">→</span></a>
+      <div><p class="hx-kicker rev">Portfólio</p><h2 class="hx-title rev">Projetos recentes</h2></div>
+      <a class="hx-link rev" href="https://www.instagram.com/mossionx/" target="_blank" rel="noopener">Ver tudo no Instagram <span aria-hidden="true">→</span></a>
     </div>
-    <div class="hx-grid">
-      <article class="hx-card hx-card-lg rev"><div class="hx-media"><span>Foto ou vídeo do projeto</span></div><div class="hx-meta"><small>Segmento</small><h3>Nome do cliente</h3></div></article>
-      <article class="hx-card rev"><div class="hx-media"><span>Foto ou vídeo do projeto</span></div><div class="hx-meta"><small>Segmento</small><h3>Nome do cliente</h3></div></article>
-      <article class="hx-card rev"><div class="hx-media"><span>Foto ou vídeo do projeto</span></div><div class="hx-meta"><small>Segmento</small><h3>Nome do cliente</h3></div></article>
+    <div class="pf-grid">
+      <article class="pf-card rev">
+        <div class="pf-meta"><small>Varejo</small><h3>Shopping Internacional</h3><p>Bastidores e conteúdo com influenciadores</p></div>
+        <div class="pf-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dc9KQn1uNBY/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/Dc9KQn1uNBY/" target="_blank" rel="noopener">Assistir no Instagram</a></blockquote></div>
+      </article>
+      <article class="pf-card rev">
+        <div class="pf-meta"><small>Bar & gastronomia</small><h3>Adega 88</h3><p>Campanha “Flashback”</p></div>
+        <div class="pf-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfgJgMdRNFd/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DfgJgMdRNFd/" target="_blank" rel="noopener">Assistir no Instagram</a></blockquote></div>
+      </article>
+      <article class="pf-card rev">
+        <div class="pf-meta"><small>Estética</small><h3>Danielly Araujo</h3><p>Retrato de marca e experiência de atendimento</p></div>
+        <div class="pf-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYOPrKBMAkK/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DYOPrKBMAkK/" target="_blank" rel="noopener">Assistir no Instagram</a></blockquote></div>
+      </article>
+      <article class="pf-card rev">
+        <div class="pf-meta"><small>Corporativo</small><h3>Atwork</h3><p>Conteúdo institucional</p></div>
+        <div class="pf-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DcvgUPghAz1/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DcvgUPghAz1/" target="_blank" rel="noopener">Assistir no Instagram</a></blockquote></div>
+      </article>
+      <article class="pf-card rev">
+        <div class="pf-meta"><small>Casamento</small><h3>Rafael & Ana Júlia</h3><p>Filme do grande dia</p></div>
+        <div class="pf-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dc36Hq2x-9z/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/Dc36Hq2x-9z/" target="_blank" rel="noopener">Assistir no Instagram</a></blockquote></div>
+      </article>
+      <article class="pf-card rev">
+        <div class="pf-meta"><small>Artista</small><h3>Thiago Mally</h3><p>Making of na Rede Mais Família</p></div>
+        <div class="pf-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DXZeH26xDuK/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DXZeH26xDuK/" target="_blank" rel="noopener">Assistir no Instagram</a></blockquote></div>
+      </article>
     </div>
   </section>
 
@@ -1502,7 +1538,7 @@ body{font-optical-sizing:auto}
       <li><button onclick="showPage('contato')">Contato</button></li>
     </ul>
     <div class="ft-soc">
-      <a href="https://www.instagram.com/" title="Instagram" target="_blank" rel="noopener" aria-label="Instagram"><!-- TROCAR pelo @ da MOSSIONX -->
+      <a href="https://www.instagram.com/mossionx/" title="Instagram @mossionx" target="_blank" rel="noopener" aria-label="Instagram @mossionx">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       </a>
       <a href="https://wa.me/5511977081678" title="WhatsApp" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -1729,6 +1765,9 @@ const sync=()=>b.classList.toggle('hero-in-view',onHome()&&heroVisible);
 new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;sync()},{rootMargin:'-90px 0px 0px 0px',threshold:0}).observe(w);
 let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=innerHeight*.55;w.style.setProperty('--hp',Math.min(1,Math.max(0,scrollY/h)).toFixed(3));tick=false})},{passive:true});
 const orig=window.showPage;window.showPage=function(id){orig(id);w.style.setProperty('--hp',0);requestAnimationFrame(sync)};sync()})();
+(function(){const sec=document.getElementById('portfolio');if(!sec)return;let loaded=false;
+const load=()=>{if(loaded)return;loaded=true;const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';sc.onload=()=>{try{window.instgrm&&instgrm.Embeds.process()}catch(e){}};document.body.appendChild(sc)};
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'600px 0px'});o.observe(sec)}else load()})();
 function sendWA(){
   const n=document.getElementById('f-nome').value;
   const e=document.getElementById('f-emp').value;
