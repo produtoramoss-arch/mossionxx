@@ -947,6 +947,26 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 .pf-m-arrow:hover{border-color:var(--neon);color:var(--neon)}
 .pf-m-arrow[hidden]{display:none}
 @media(max-width:760px){.pf-m-arrow{position:absolute;bottom:24px;z-index:3;background:rgba(0,0,0,.5)}.pf-m-prev{left:20px}.pf-m-next{right:20px}.pf-stage{height:auto;width:100vw;max-width:100vw;max-height:100svh;border-radius:0}.pf-slide{flex-basis:72vw}}
+
+/* ===== FORMULÁRIO DE CONTATO REFINADO ===== */
+.form-card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:40px 38px 32px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.form-card::before{content:'';position:absolute;left:38px;right:38px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:.7}
+.fc-head{margin-bottom:28px}
+.fc-head h3{font-family:var(--font-d);font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.fc-head p{color:var(--muted);font-size:14px;margin-top:8px}
+.form-card .fg{margin-bottom:20px}
+.form-card .fg-row{gap:16px}
+.form-card .fg label{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:none;color:rgba(240,240,240,.82);margin-bottom:9px}
+.form-card .fg input,.form-card .fg select{height:52px;padding:0 16px;font-size:15px!important;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:var(--white);transition:border-color .25s,background .25s,box-shadow .25s}
+.form-card .fg input::placeholder{color:rgba(240,240,240,.42)}
+.form-card .fg input:hover,.form-card .fg select:hover{border-color:rgba(255,255,255,.22)}
+.form-card .fg input:focus,.form-card .fg select:focus{border-color:var(--neon);background:rgba(0,255,136,.04);box-shadow:0 0 0 4px rgba(0,255,136,.12);outline:none}
+.form-card .fg select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300FF88' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+.form-card .btn-wa{height:56px;border-radius:999px;font-size:14px;letter-spacing:.04em;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 14px 40px -12px rgba(0,255,136,.55)}
+.form-card .btn-wa:hover{background:#fff;transform:translateY(-2px)}
+.fc-note{display:flex;align-items:flex-start;gap:8px;margin-top:16px;font-size:12.5px;line-height:1.55;color:rgba(240,240,240,.55)}
+.fc-note svg{flex:none;margin-top:2px;color:var(--neon)}
+@media(max-width:600px){.form-card{padding:30px 20px 24px;border-radius:14px}.form-card::before{left:20px;right:20px}.form-card .fg-row{grid-template-columns:1fr;gap:0}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -1527,7 +1547,8 @@ body{font-optical-sizing:auto}
         <div><div class="ci-lbl">Localização</div><div class="ci-val">São Paulo, SP — Brasil</div></div>
       </div>
     </div>
-    <div>
+    <div class="form-card">
+      <div class="fc-head"><h3>Solicite sua conversa estratégica</h3><p>Leva menos de 1 minuto. Respondemos em até um dia útil.</p></div>
       <div class="fg-row">
         <div class="fg"><label for="f-nome">Nome completo</label><input type="text" placeholder="Seu nome" id="f-nome" autocomplete="name"></div>
         <div class="fg"><label for="f-emp">Marca / empresa</label><input type="text" placeholder="Nome da marca" id="f-emp" autocomplete="organization"></div>
@@ -1560,6 +1581,7 @@ body{font-optical-sizing:auto}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Solicitar conversa estratégica
       </button>
+      <p class="fc-note"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Seus dados são usados apenas para este contato. Ao enviar, abrimos o WhatsApp com tudo preenchido.</p>
     </div>
   </div>
 </div>
