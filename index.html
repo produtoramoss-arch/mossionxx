@@ -832,6 +832,32 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .mx-intro-word{font-family:var(--font-logo);font-weight:800;font-size:15px;letter-spacing:.5em;padding-left:.5em;color:var(--white);opacity:0;transform:translateY(8px);animation:fadeUp .8s 1.15s cubic-bezier(.22,1,.36,1) forwards}
 .mx-intro-word span{color:var(--neon)}
 @media(prefers-reduced-motion:reduce){.mx-line{stroke-dashoffset:0;animation:none}.mx-glow{opacity:.45;animation:none}.mx-shine{display:none}#mx-intro{display:none}}
+
+/* ===== PALAVRA MOSSIONX ANIMADA (logo = M) ===== */
+#p-home .hero-globe-wrap{display:none}
+.mxw{--fs:clamp(40px,8.6vw,104px);font-size:var(--fs);display:flex;align-items:center;gap:.07em;margin:.9em 0 .55em;position:relative;z-index:2;line-height:1}
+.mxw-m{position:relative;display:block;width:1.92em;height:.71em;flex:none}
+.mxw-svg{position:absolute;left:50%;top:50%;width:.71em;height:auto;transform-origin:50% 50%;
+  transform:translate(-50%,-50%) translateX(var(--sx,0px)) rotate(0deg) scale(1.15)}
+.mxw.go .mxw-svg{animation:mxwToM 1s cubic-bezier(.77,0,.18,1) 1.75s both}
+@keyframes mxwToM{from{transform:translate(-50%,-50%) translateX(var(--sx,0px)) rotate(0deg) scale(1.15)}to{transform:translate(-50%,-50%) translateX(0) rotate(-90deg) scale(1)}}
+.mxw .mx-line,.mxw .mx-glow,.mxw .mx-shine{animation-play-state:paused}
+.mxw.go .mx-line,.mxw.go .mx-glow,.mxw.go .mx-shine{animation-play-state:running}
+.mxw .mx-line,.mxw .mx-glow{stroke-width:46}
+.mxw .mx-line{animation-duration:1.5s;animation-delay:.2s}
+.mxw .mx-glow{filter:blur(10px);animation-delay:1.6s,2.8s}
+.mxw .mx-shine{animation-delay:4s}
+.mxw-rest{display:flex;font-family:var(--font-logo);font-weight:800;letter-spacing:.015em;color:var(--white)}
+.mxw-l{display:inline-block;opacity:0;transform:translateY(.28em);filter:blur(10px)}
+.mxw.go .mxw-l{animation:mxwLetter .7s cubic-bezier(.22,1,.36,1) calc(2.5s + var(--i) * .075s) forwards}
+.mxw-x{color:var(--neon);text-shadow:0 0 .35em rgba(0,255,136,.45)}
+@keyframes mxwLetter{to{opacity:1;transform:none;filter:blur(0)}}
+#p-home .hero-h1{animation-delay:3.2s}
+#p-home .hero-sub{animation-delay:3.45s}
+#p-home .hero-btns{animation-delay:3.65s}
+#p-home .hero-trust{animation-delay:3.9s}
+#p-home .hero-stage{padding-top:120px}
+@media(prefers-reduced-motion:reduce){.mxw-svg{transform:translate(-50%,-50%) rotate(-90deg)!important;animation:none!important}.mxw-l{opacity:1;transform:none;filter:none;animation:none!important}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -853,7 +879,6 @@ body{font-optical-sizing:auto}
 </style>
 </head>
 <body>
-<div id="mx-intro" aria-hidden="true"><svg class="mx-mark mx-intro-mark" viewBox="417 95 315 847" aria-hidden="true" focusable="false"><path class="mx-glow" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-shine" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg><div class="mx-intro-word">MOSSION<span>X</span></div></div>
 
 <div id="cur"></div>
 <div id="cur-r"></div>
@@ -886,51 +911,9 @@ body{font-optical-sizing:auto}
   <div class="hero-stage">
   <div id="particles-wrap" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
 
-  <div class="hero-globe-wrap" aria-label="Animação: conquistando o planeta digital" role="img">
-    <div class="globe-lines"></div>
-    <div class="globe-glow"></div>
-    <div class="orb"></div>
-    <div class="orb2"></div>
-    <div class="globe-core">
-      <!-- BASE GLOBE — keeps spinning always -->
-      <svg viewBox="0 0 340 340" class="globe-svg" style="position:absolute;inset:0;width:100%;height:100%">
-        <defs>
-          <radialGradient id="gg" cx="38%" cy="35%">
-            <stop offset="0%" stop-color="#00FF88" stop-opacity=".25"/>
-            <stop offset="40%" stop-color="#00FF88" stop-opacity=".06"/>
-            <stop offset="100%" stop-color="#00FF88" stop-opacity="0"/>
-          </radialGradient>
-          <clipPath id="gc"><circle cx="170" cy="170" r="150"/></clipPath>
-          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs>
-        <circle cx="170" cy="170" r="150" fill="url(#gg)" stroke="rgba(0,255,136,.22)" stroke-width="1"/>
-        <g clip-path="url(#gc)" fill="none" stroke="rgba(0,255,136,.1)" stroke-width=".8">
-          <ellipse cx="170" cy="170" rx="150" ry="40"/>
-          <ellipse cx="170" cy="170" rx="150" ry="80"/>
-          <ellipse cx="170" cy="170" rx="150" ry="120"/>
-          <ellipse cx="170" cy="170" rx="150" ry="145"/>
-          <ellipse cx="170" cy="170" rx="40" ry="150"/>
-          <ellipse cx="170" cy="170" rx="80" ry="150"/>
-          <ellipse cx="170" cy="170" rx="120" ry="150"/>
-        </g>
-        <g clip-path="url(#gc)">
-          <circle cx="130" cy="130" r="3" fill="#00FF88" opacity=".8"/>
-          <circle cx="130" cy="130" r="8" fill="none" stroke="#00FF88" stroke-width=".5" opacity=".4"/>
-          <circle cx="200" cy="155" r="2.5" fill="#00FF88" opacity=".6"/>
-          <circle cx="175" cy="200" r="2" fill="#00FF88" opacity=".5"/>
-          <circle cx="145" cy="185" r="2" fill="#00FF88" opacity=".4"/>
-          <line x1="130" y1="130" x2="200" y2="155" stroke="rgba(0,255,136,.25)" stroke-width=".8"/>
-          <line x1="200" y1="155" x2="175" y2="200" stroke="rgba(0,255,136,.2)" stroke-width=".8"/>
-          <line x1="175" y1="200" x2="145" y2="185" stroke="rgba(0,255,136,.15)" stroke-width=".8"/>
-        </g>
-      </svg>
-
-      <svg class="mx-mark mx-hero" viewBox="417 95 315 847" aria-hidden="true" focusable="false"><path class="mx-glow" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-shine" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg>
-
-    </div>
+  <div class="mxw" id="mxw" role="img" aria-label="MOSSIONX">
+    <span class="mxw-m" aria-hidden="true"><svg class="mx-mark mxw-svg" viewBox="417 95 315 847" focusable="false"><path class="mx-glow" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-shine" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg></span><span class="mxw-rest" aria-hidden="true"><span class="mxw-l" style="--i:0">O</span><span class="mxw-l" style="--i:1">S</span><span class="mxw-l" style="--i:2">S</span><span class="mxw-l" style="--i:3">I</span><span class="mxw-l" style="--i:4">O</span><span class="mxw-l" style="--i:5">N</span><span class="mxw-l mxw-x" style="--i:6">X</span></span>
   </div>
-
-  <div class="hero-brand">MOSSION<span>X</span></div>
   <h1 class="hero-h1">Sua marca merece ser percebida pelo <span>valor</span> que tem.</h1>
   <p class="hero-sub">Transformamos atenção em vendas. Conteúdo, imagem e estratégia para marcas de alto padrão que querem ser referência — não apenas presença.</p>
   <div class="hero-btns">
@@ -1721,8 +1704,10 @@ function toggleMob(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementById('ft-year');if(y)y.textContent=new Date().getFullYear()});
-(function(){const el=document.getElementById('mx-intro');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('mxIntro')==='1';sessionStorage.setItem('mxIntro','1')}catch(e){}
-if(seen){el.remove();return}const hide=()=>{el.classList.add('out');setTimeout(()=>el.remove(),800)};setTimeout(hide,2400);el.addEventListener('click',hide)})();
+(function(){const w=document.getElementById('mxw');if(!w)return;
+const start=()=>{const m=w.querySelector('.mxw-m').getBoundingClientRect(),r=w.getBoundingClientRect();
+w.style.setProperty('--sx',((r.left+r.width/2)-(m.left+m.width/2))+'px');requestAnimationFrame(()=>w.classList.add('go'))};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);setTimeout(()=>{if(!w.classList.contains('go'))start()},1500)})();
 function sendWA(){
   const n=document.getElementById('f-nome').value;
   const e=document.getElementById('f-emp').value;
