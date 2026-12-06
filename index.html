@@ -7,6 +7,7 @@
 <meta name="description" content="Estúdio de conteúdo, social media, tráfego pago e branding para marcas de alto padrão. Transformamos atenção em vendas. Conversa estratégica de 30 min, sem compromisso.">
 <link rel="canonical" href="https://mossionx.com/">
 <meta name="theme-color" content="#080808">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='417%2095%20315%20847'%3E%3Crect x='417' y='95' width='315' height='847' fill='%23080808'/%3E%3Cpath d='M621%20503L455%20337V158L645%20340C703%20395%20706%20478%20658%20530L497%20692L499%20878L655%20720C708%20668%20706%20594%20666%20550' fill='none' stroke='%2300FF88' stroke-width='40'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MOSSIONX">
 <meta property="og:title" content="MOSSIONX — Transformamos atenção em vendas">
@@ -736,6 +737,101 @@ h1,h2,h3{font:inherit;margin:0}
 .ps-deliv{font-size:13px;color:var(--white);line-height:1.5;margin-top:6px}
 .ci-val a{color:inherit;text-decoration:none}.ci-val a:hover{color:var(--neon)}
 @media(prefers-reduced-motion:reduce){.hero-h1,.hero-trust{opacity:1;animation:none}}
+
+/* ===== UX/UI 2026 — nível estúdio ===== */
+:root{--neon-soft:rgba(0,255,136,.12);--line:rgba(240,240,240,.08);--muted:rgba(240,240,240,.62)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#p-home{display:block;padding-top:0;min-height:auto}
+#p-home:not(.active){display:none}
+.hero-stage{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:110px 0 70px}
+.chat-notif{display:none!important}
+.chat-avatar{transform:scale(.86);transform-origin:bottom left}
+.hero-h1 span,.ps-num,.step-n{text-shadow:none!important}
+.s-label{color:var(--muted)!important}
+.s-label::before{background:var(--neon)!important}
+.tk-item{color:rgba(240,240,240,.38)!important}
+.tk-item .dot{color:var(--neon)!important;font-size:9px;margin-right:14px}
+.nav-cta{border-radius:999px!important;padding:11px 24px!important}
+.btn-p,.btn-o{border-radius:999px!important;padding:16px 30px!important;transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s,color .3s,box-shadow .3s!important}
+.btn-p:hover,.btn-o:hover{transform:translateY(-2px)}
+.plano,.svc-card,.balloon{transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .4s!important}
+.plano:hover,.svc-card:hover,.balloon:hover{transform:translateY(-4px)}
+.hx{max-width:1200px;margin:0 auto;padding:140px 5%}
+.hx-kicker{font-family:var(--font-b);font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.hx-kicker::before{content:'';width:24px;height:1px;background:var(--neon)}
+.hx-title{font-family:var(--font-d);font-weight:700;font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.hx-statement{font-family:var(--font-d);font-weight:600;font-size:clamp(28px,3.6vw,50px);line-height:1.18;letter-spacing:-.025em;max-width:1050px;text-wrap:balance}
+.hx-statement em{font-style:normal;color:var(--neon)}
+.hx-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px;margin-top:96px;border-top:1px solid var(--line);padding-top:40px}
+.hx-n{font-family:var(--font-b);font-size:12px;color:var(--neon);letter-spacing:.14em}
+.hx-pillar h3{font-family:var(--font-d);font-size:22px;font-weight:700;letter-spacing:-.02em;margin:14px 0 10px}
+.hx-pillar p{color:var(--muted);font-size:15px;line-height:1.7}
+.hx-seg{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0}
+.hx-seg-track{display:flex;width:max-content;animation:hxTick 45s linear infinite}
+.hx-seg:hover .hx-seg-track{animation-play-state:paused}
+.hx-seg-track span{font-family:var(--font-d);font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;color:rgba(240,240,240,.82);white-space:nowrap;padding:0 34px;display:inline-flex;align-items:center;gap:68px}
+.hx-seg-track span::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--neon)}
+@keyframes hxTick{to{transform:translateX(-50%)}}
+.hx-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+.hx-link{color:var(--white);text-decoration:none;font-size:14px;font-weight:500;border-bottom:1px solid rgba(240,240,240,.3);padding-bottom:6px;transition:border-color .3s,color .3s}
+.hx-link:hover{color:var(--neon);border-color:var(--neon)}
+.hx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.hx-card-lg{grid-column:1/-1}
+.hx-media{aspect-ratio:4/3;background:radial-gradient(circle at 70% 120%,rgba(0,255,136,.09),transparent 60%),var(--dark2);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.hx-card-lg .hx-media{aspect-ratio:21/9}
+.hx-media span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,240,240,.28)}
+.hx-card{overflow:hidden}
+.hx-card:hover .hx-media{transform:scale(1.02)}
+.hx-meta{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px}
+.hx-meta small{order:2;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hx-meta h3{font-family:var(--font-d);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.hx-list{margin-top:56px;border-top:1px solid var(--line)}
+.hx-row{width:100%;display:grid;grid-template-columns:60px minmax(0,1.2fr) minmax(0,1fr) 40px;align-items:center;gap:24px;padding:34px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--white);text-align:left;cursor:pointer;font:inherit;transition:padding .45s cubic-bezier(.22,1,.36,1),background .4s}
+.hx-row:hover{padding-left:18px;background:linear-gradient(90deg,var(--neon-soft),transparent 70%)}
+.hx-row-t{font-family:var(--font-d);font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.025em}
+.hx-row-d{color:var(--muted);font-size:15px}
+.hx-arrow{font-size:22px;color:var(--neon);transition:transform .4s}
+.hx-row:hover .hx-arrow{transform:translateX(6px)}
+.hx-cta{text-align:center;padding:160px 5%;max-width:none;background:radial-gradient(ellipse at 50% 100%,rgba(0,255,136,.1),transparent 60%);border-top:1px solid var(--line)}
+.hx-cta-t{font-family:var(--font-d);font-weight:700;font-size:clamp(36px,5.4vw,76px);letter-spacing:-.035em;line-height:1.02;max-width:900px;margin:0 auto;text-wrap:balance}
+.hx-cta-p{color:var(--muted);font-size:17px;max-width:560px;margin:26px auto 40px;line-height:1.7}
+.hx-cta-b{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+@media(max-width:760px){.hx{padding:96px 6%}.hx-grid{grid-template-columns:1fr}.hx-row{grid-template-columns:40px minmax(0,1fr) 28px;padding:26px 0}.hx-row-d{display:none}.hx-card-lg .hx-media{aspect-ratio:4/3}.hx-pillars{margin-top:64px}}
+@media(prefers-reduced-motion:reduce){.hx-seg-track{animation:none}}
+
+/* ===== LOGO ANIMADA ===== */
+.mx-mark{display:block;overflow:visible}
+.mx-mark path{fill:none;stroke-linejoin:miter;stroke-miterlimit:10}
+.mx-line{stroke:var(--neon);stroke-width:36;stroke-dasharray:1;stroke-dashoffset:1;animation:mxDraw 1.9s cubic-bezier(.65,0,.35,1) forwards}
+.mx-glow{stroke:var(--neon);stroke-width:36;opacity:0;filter:blur(14px);animation:mxGlowIn 1.2s 1.6s ease-out forwards,mxBreath 5s 2.8s ease-in-out infinite}
+.mx-shine{stroke:#E9FFF4;stroke-width:14;stroke-linecap:round;stroke-dasharray:.06 .94;stroke-dashoffset:1;opacity:0;animation:mxShine 4.8s 2.4s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes mxDraw{to{stroke-dashoffset:0}}
+@keyframes mxGlowIn{to{opacity:.55}}
+@keyframes mxBreath{0%,100%{opacity:.55}50%{opacity:.25}}
+@keyframes mxShine{0%{stroke-dashoffset:1;opacity:0}6%{opacity:.9}38%{opacity:.9}44%{stroke-dashoffset:-.06;opacity:0}100%{stroke-dashoffset:-.06;opacity:0}}
+/* centro do globo */
+.globe-svg g[clip-path] + g{opacity:.35}
+.mx-hero{position:absolute;left:50%;top:50%;height:58%;width:auto;transform:translate(-50%,-50%);z-index:2}
+.mx-hero .mx-line{animation-delay:.5s}
+.mx-hero .mx-glow{animation-delay:2s,3.2s}
+/* menu */
+.logo{display:inline-flex!important;align-items:center;gap:12px}
+.mx-nav{height:26px;width:auto}
+.logo .logo-word{color:var(--white)}.logo .logo-word span{color:var(--neon)}
+.mx-nav .mx-line{animation-duration:1.3s;animation-delay:.2s}
+.mx-nav .mx-glow{filter:blur(6px);animation-delay:1.3s,2.6s}
+.mx-nav .mx-shine{display:none}
+.logo:hover .mx-nav .mx-line{animation:mxDraw 1.1s cubic-bezier(.65,0,.35,1) both;stroke-dashoffset:1}
+/* abertura */
+#mx-intro{position:fixed;inset:0;z-index:10000;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .7s ease,visibility .7s}
+#mx-intro.out{opacity:0;visibility:hidden}
+#mx-intro .mx-intro-mark{height:min(150px,22vh);width:auto}
+#mx-intro .mx-line{animation-duration:1.4s}
+#mx-intro .mx-glow{animation-delay:1.1s,2.2s}
+#mx-intro .mx-shine{display:none}
+.mx-intro-word{font-family:var(--font-logo);font-weight:800;font-size:15px;letter-spacing:.5em;padding-left:.5em;color:var(--white);opacity:0;transform:translateY(8px);animation:fadeUp .8s 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.mx-intro-word span{color:var(--neon)}
+@media(prefers-reduced-motion:reduce){.mx-line{stroke-dashoffset:0;animation:none}.mx-glow{opacity:.45;animation:none}.mx-shine{display:none}#mx-intro{display:none}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -757,13 +853,14 @@ body{font-optical-sizing:auto}
 </style>
 </head>
 <body>
+<div id="mx-intro" aria-hidden="true"><svg class="mx-mark mx-intro-mark" viewBox="417 95 315 847" aria-hidden="true" focusable="false"><path class="mx-glow" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-shine" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg><div class="mx-intro-word">MOSSION<span>X</span></div></div>
 
 <div id="cur"></div>
 <div id="cur-r"></div>
 <div id="prog"></div>
 
 <nav id="nav">
-  <button class="logo" onclick="showPage('home')">MOSSION<span>X</span></button>
+  <button class="logo" onclick="showPage('home')" aria-label="MOSSIONX — início"><svg class="mx-mark mx-nav" viewBox="417 95 315 847" aria-hidden="true" focusable="false"><path class="mx-glow" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-shine" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg><span class="logo-word">MOSSION<span>X</span></span></button>
   <ul class="nav-links">
     <li><button onclick="showPage('home')">Home</button></li>
     <li><button onclick="showPage('pacotes')">Pacotes</button></li>
@@ -786,6 +883,7 @@ body{font-optical-sizing:auto}
 
 <!-- ============ HOME ============ -->
 <div id="p-home" class="page active">
+  <div class="hero-stage">
   <div id="particles-wrap" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
 
   <div class="hero-globe-wrap" aria-label="Animação: conquistando o planeta digital" role="img">
@@ -827,62 +925,8 @@ body{font-optical-sizing:auto}
         </g>
       </svg>
 
-      <!-- CONQUEST OVERLAY — not spinning -->
-      <svg viewBox="0 0 340 340" class="globe-conquest" style="position:absolute;inset:0;width:100%;height:100%">
-        <defs>
-          <clipPath id="gc2"><circle cx="170" cy="170" r="148"/></clipPath>
-          <filter id="neonGlow">
-            <feGaussianBlur stdDeviation="2.5" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
+      <svg class="mx-mark mx-hero" viewBox="417 95 315 847" aria-hidden="true" focusable="false"><path class="mx-glow" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-shine" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg>
 
-        <!-- Burst glow at planet top -->
-        <circle class="conquest-glow" cx="170" cy="30" r="10" fill="#00FF88" filter="url(#neonGlow)"/>
-
-        <!-- Hologram: descends from y=-20 to land at planet top (y=20) -->
-        <!-- figure origin: feet at y=20 (planet surface), head at y=20-36=-16 -->
-        <g class="holo-figure" filter="url(#neonGlow)" transform="translate(170,20)">
-          <!-- Legs (feet touch planet surface at y=0 in local) -->
-          <line x1="-6" y1="-8" x2="-10" y2="4" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="6" y1="-8" x2="10" y2="4" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Body -->
-          <line x1="0" y1="-8" x2="0" y2="-22" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Arms - right arm raised holding pole -->
-          <line x1="0" y1="-18" x2="-9" y2="-12" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="0" y1="-18" x2="10" y2="-28" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Head -->
-          <circle r="6" cy="-29" fill="none" stroke="#00FF88" stroke-width="1.5"/>
-          <!-- Flag pole — planted at feet level going UP -->
-          <line x1="11" y1="-2" x2="11" y2="-46" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Flag fabric — unfolds from pole top -->
-          <rect class="holo-flag" x="11" y="-46" width="24" height="13" fill="#00FF88" opacity=".9" rx="1"/>
-          <!-- X on flag -->
-          <g class="holo-flag">
-            <line x1="14" y1="-43" x2="32" y2="-36" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="32" y1="-43" x2="14" y2="-36" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
-          </g>
-          <!-- Ground impact circle at feet -->
-          <ellipse class="holo-flag" cx="0" cy="2" rx="14" ry="4" fill="none" stroke="#00FF88" stroke-width=".8" opacity=".5"/>
-        </g>
-
-        <!-- Big X mark drawn over the globe center -->
-        <g clip-path="url(#gc2)">
-          <line class="conquest-x1" x1="100" y1="100" x2="240" y2="240" stroke="#00FF88" stroke-width="3.5" stroke-linecap="round" filter="url(#neonGlow)"/>
-          <line class="conquest-x2" x1="240" y1="100" x2="100" y2="240" stroke="#00FF88" stroke-width="3.5" stroke-linecap="round" filter="url(#neonGlow)"/>
-        </g>
-
-        <!-- Particle burst from planet top -->
-        <circle class="burst-dot" cx="170" cy="30" r="4" fill="#00FF88" style="--bx:translate(0,-45px)"/>
-        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(32px,-32px);animation-delay:.04s"/>
-        <circle class="burst-dot" cx="170" cy="30" r="4" fill="#00FF88" style="--bx:translate(45px,0px);animation-delay:.08s"/>
-        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(32px,32px);animation-delay:.06s"/>
-        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(0,45px);animation-delay:.03s"/>
-        <circle class="burst-dot" cx="170" cy="30" r="4" fill="#00FF88" style="--bx:translate(-32px,32px);animation-delay:.07s"/>
-        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(-45px,0px);animation-delay:.05s"/>
-        <circle class="burst-dot" cx="170" cy="30" r="3" fill="#00FF88" style="--bx:translate(-32px,-32px);animation-delay:.02s"/>
-      </svg>
-      </svg>
     </div>
   </div>
 
@@ -899,6 +943,59 @@ body{font-optical-sizing:auto}
     <span class="scroll-txt">role para baixo</span>
     <div class="scroll-dot"></div>
   </div>
+
+  </div><!-- /hero-stage -->
+
+  <!-- ===== SEGMENTOS ===== -->
+  <section class="hx-seg" aria-label="Segmentos atendidos">
+    <div class="hx-seg-track">
+      <span>Saúde e estética premium</span><span>Imobiliário de alto padrão</span><span>Arquitetura e interiores</span><span>Gastronomia autoral</span><span>Moda e lifestyle</span>
+      <span aria-hidden="true">Saúde e estética premium</span><span aria-hidden="true">Imobiliário de alto padrão</span><span aria-hidden="true">Arquitetura e interiores</span><span aria-hidden="true">Gastronomia autoral</span><span aria-hidden="true">Moda e lifestyle</span>
+    </div>
+  </section>
+
+  <!-- ===== MANIFESTO ===== -->
+  <section class="hx hx-manifesto">
+    <p class="hx-kicker rev">Manifesto</p>
+    <h2 class="hx-statement rev">Marcas de alto padrão não precisam de mais barulho. Precisam de <em>presença</em>, imagem impecável e uma estratégia que transforme atenção em clientes certos.</h2>
+    <div class="hx-pillars">
+      <div class="hx-pillar rev"><span class="hx-n">01</span><h3>Curadoria</h3><p>Atendemos poucas marcas por vez, com direção criativa próxima.</p></div>
+      <div class="hx-pillar rev"><span class="hx-n">02</span><h3>Imagem</h3><p>Fotografia, vídeo e direção de arte com padrão editorial.</p></div>
+      <div class="hx-pillar rev"><span class="hx-n">03</span><h3>Performance</h3><p>Conteúdo e anúncios medidos pelo que realmente importa: clientes.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== VITRINE ===== -->
+  <section class="hx hx-work" hidden><!-- Vitrine: remover "hidden" quando houver projetos reais -->
+    <div class="hx-head">
+      <div><p class="hx-kicker rev">Trabalhos</p><h2 class="hx-title rev">Projetos recentes</h2></div>
+      <a class="hx-link rev" href="https://www.instagram.com/" target="_blank" rel="noopener">Ver no Instagram <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hx-grid">
+      <article class="hx-card hx-card-lg rev"><div class="hx-media"><span>Foto ou vídeo do projeto</span></div><div class="hx-meta"><small>Segmento</small><h3>Nome do cliente</h3></div></article>
+      <article class="hx-card rev"><div class="hx-media"><span>Foto ou vídeo do projeto</span></div><div class="hx-meta"><small>Segmento</small><h3>Nome do cliente</h3></div></article>
+      <article class="hx-card rev"><div class="hx-media"><span>Foto ou vídeo do projeto</span></div><div class="hx-meta"><small>Segmento</small><h3>Nome do cliente</h3></div></article>
+    </div>
+  </section>
+
+  <!-- ===== SOLUÇÕES ===== -->
+  <section class="hx hx-sol">
+    <p class="hx-kicker rev">O que fazemos</p>
+    <h2 class="hx-title rev">Da estratégia à última entrega.</h2>
+    <div class="hx-list">
+      <button class="hx-row rev" onclick="showPage('servicos')"><span class="hx-n">01</span><span class="hx-row-t">Social media & conteúdo</span><span class="hx-row-d">Linha editorial, direção de arte e comunidade</span><span class="hx-arrow" aria-hidden="true">→</span></button>
+      <button class="hx-row rev" onclick="showPage('servicos')"><span class="hx-n">02</span><span class="hx-row-t">Produção audiovisual</span><span class="hx-row-d">Reels, vídeos institucionais e captação</span><span class="hx-arrow" aria-hidden="true">→</span></button>
+      <button class="hx-row rev" onclick="showPage('servicos')"><span class="hx-n">03</span><span class="hx-row-t">Tráfego pago</span><span class="hx-row-d">Meta Ads e Google Ads para o cliente certo</span><span class="hx-arrow" aria-hidden="true">→</span></button>
+      <button class="hx-row rev" onclick="showPage('servicos')"><span class="hx-n">04</span><span class="hx-row-t">Branding & posicionamento</span><span class="hx-row-d">Identidade visual, tom de voz e território</span><span class="hx-arrow" aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="hx hx-cta">
+    <h2 class="hx-cta-t rev">Sua marca no nível que ela merece.</h2>
+    <p class="hx-cta-p rev">Conversa estratégica de 30 minutos, sem compromisso. Sem taxa de setup e sem fidelidade de 12 meses.</p>
+    <div class="hx-cta-b rev"><button class="btn-p" onclick="showPage('contato')">Agendar conversa</button><button class="btn-o" onclick="showPage('pacotes')">Ver soluções</button></div>
+  </section>
 </div>
 
 <!-- ============ PACOTES ============ -->
@@ -1382,22 +1479,18 @@ body{font-optical-sizing:auto}
 <!-- TICKER -->
 <div class="ticker" id="ticker-bar" style="display:none">
   <div class="tk-track">
-    <span class="tk-item"><span class="dot">—</span>Plano Presença</span>
-    <span class="tk-item"><span class="dot">—</span>Plano Performance</span>
-    <span class="tk-item"><span class="dot">—</span>Plano MOSSIONX</span>
-    <span class="tk-item"><span class="dot">—</span>Social Media</span>
-    <span class="tk-item"><span class="dot">—</span>Tráfego Pago</span>
-    <span class="tk-item"><span class="dot">—</span>Branding</span>
-    <span class="tk-item"><span class="dot">—</span>Meta Ads</span>
-    <span class="tk-item"><span class="dot">—</span>Google Ads</span>
-    <span class="tk-item"><span class="dot">—</span>Plano Presença</span>
-    <span class="tk-item"><span class="dot">—</span>Plano Performance</span>
-    <span class="tk-item"><span class="dot">—</span>Plano MOSSIONX</span>
-    <span class="tk-item"><span class="dot">—</span>Social Media</span>
-    <span class="tk-item"><span class="dot">—</span>Tráfego Pago</span>
-    <span class="tk-item"><span class="dot">—</span>Branding</span>
-    <span class="tk-item"><span class="dot">—</span>Meta Ads</span>
-    <span class="tk-item"><span class="dot">—</span>Google Ads</span>
+    <span class="tk-item"><span class="dot">✕</span>Social media</span>
+    <span class="tk-item"><span class="dot">✕</span>Produção audiovisual</span>
+    <span class="tk-item"><span class="dot">✕</span>Tráfego pago</span>
+    <span class="tk-item"><span class="dot">✕</span>Branding</span>
+    <span class="tk-item"><span class="dot">✕</span>Posicionamento</span>
+    <span class="tk-item"><span class="dot">✕</span>Direção de arte</span>
+    <span class="tk-item"><span class="dot">✕</span>Social media</span>
+    <span class="tk-item"><span class="dot">✕</span>Produção audiovisual</span>
+    <span class="tk-item"><span class="dot">✕</span>Tráfego pago</span>
+    <span class="tk-item"><span class="dot">✕</span>Branding</span>
+    <span class="tk-item"><span class="dot">✕</span>Posicionamento</span>
+    <span class="tk-item"><span class="dot">✕</span>Direção de arte</span>
   </div>
 </div>
 
@@ -1628,6 +1721,8 @@ function toggleMob(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementById('ft-year');if(y)y.textContent=new Date().getFullYear()});
+(function(){const el=document.getElementById('mx-intro');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('mxIntro')==='1';sessionStorage.setItem('mxIntro','1')}catch(e){}
+if(seen){el.remove();return}const hide=()=>{el.classList.add('out');setTimeout(()=>el.remove(),800)};setTimeout(hide,2400);el.addEventListener('click',hide)})();
 function sendWA(){
   const n=document.getElementById('f-nome').value;
   const e=document.getElementById('f-emp').value;
@@ -1707,7 +1802,6 @@ function sendWA(){
 
 <!-- Chat toggle button -->
 <div class="chat-bubble" id="chat-bubble" onclick="toggleChat()">
-  <div class="chat-tooltip">Olá! Como posso ajudar? 👋</div>
   <div class="chat-avatar">
     <div class="chat-notif" id="chat-notif">1</div>
     <svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
