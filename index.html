@@ -7,6 +7,7 @@
 <meta name="description" content="Estúdio de conteúdo, social media, tráfego pago e branding para marcas de alto padrão. Transformamos atenção em vendas. Conversa estratégica de 30 min, sem compromisso.">
 <link rel="canonical" href="https://mossionx.com/">
 <meta name="theme-color" content="#080808">
+<script>try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='417%2095%20315%20847'%3E%3Crect x='417' y='95' width='315' height='847' fill='%23080808'/%3E%3Cpath d='M621%20503L455%20337V158L645%20340C703%20395%20706%20478%20658%20530L497%20692L499%20878L655%20720C708%20668%20706%20594%20666%20550' fill='none' stroke='%2300FF88' stroke-width='40'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MOSSIONX">
@@ -805,7 +806,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .mx-line{stroke:var(--neon);stroke-width:36;stroke-dasharray:1;stroke-dashoffset:1;animation:mxDraw 1.9s cubic-bezier(.65,0,.35,1) forwards}
 .mx-glow{stroke:var(--neon);stroke-width:36;opacity:0;filter:blur(14px);animation:mxGlowIn 1.2s 1.6s ease-out forwards,mxBreath 5s 2.8s ease-in-out infinite}
 .mx-shine{stroke:#E9FFF4;stroke-width:14;stroke-linecap:round;stroke-dasharray:.06 .94;stroke-dashoffset:1;opacity:0;animation:mxShine 4.8s 2.4s cubic-bezier(.45,0,.2,1) infinite}
-@keyframes mxDraw{to{stroke-dashoffset:0}}
+@keyframes mxDraw{0%{stroke-dashoffset:1;opacity:0}3%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes mxGlowIn{to{opacity:.55}}
 @keyframes mxBreath{0%,100%{opacity:.55}50%{opacity:.25}}
 @keyframes mxShine{0%{stroke-dashoffset:1;opacity:0}6%{opacity:.9}38%{opacity:.9}44%{stroke-dashoffset:-.06;opacity:0}100%{stroke-dashoffset:-.06;opacity:0}}
@@ -839,23 +840,23 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .mxw-m{position:relative;display:block;width:1.92em;height:.71em;flex:none}
 .mxw-svg{position:absolute;left:50%;top:50%;width:.71em;height:auto;transform-origin:50% 50%;
   transform:translate(-50%,-50%) translateX(var(--sx,0px)) rotate(0deg) scale(1.15)}
-.mxw.go .mxw-svg{animation:mxwToM 1s cubic-bezier(.77,0,.18,1) 1.75s both}
+.mxw.go .mxw-svg{animation:mxwToM .9s cubic-bezier(.77,0,.18,1) 1.35s both}
 @keyframes mxwToM{from{transform:translate(-50%,-50%) translateX(var(--sx,0px)) rotate(0deg) scale(1.15)}to{transform:translate(-50%,-50%) translateX(0) rotate(-90deg) scale(1)}}
 .mxw .mx-line,.mxw .mx-glow,.mxw .mx-shine{animation-play-state:paused}
 .mxw.go .mx-line,.mxw.go .mx-glow,.mxw.go .mx-shine{animation-play-state:running}
 .mxw .mx-line,.mxw .mx-glow{stroke-width:46}
-.mxw .mx-line{animation-duration:1.5s;animation-delay:.2s}
-.mxw .mx-glow{filter:blur(10px);animation-delay:1.6s,2.8s}
+.mxw .mx-line{animation-duration:1.2s;animation-delay:.1s}
+.mxw .mx-glow{filter:blur(10px);animation-delay:1.3s,2.6s}
 .mxw .mx-shine{animation-delay:4s}
 .mxw-rest{display:flex;font-family:var(--font-logo);font-weight:800;letter-spacing:.015em;color:var(--white)}
 .mxw-l{display:inline-block;opacity:0;transform:translateY(.28em);filter:blur(10px)}
-.mxw.go .mxw-l{animation:mxwLetter .7s cubic-bezier(.22,1,.36,1) calc(2.5s + var(--i) * .075s) forwards}
+.mxw.go .mxw-l{animation:mxwLetter .7s cubic-bezier(.22,1,.36,1) calc(1.95s + var(--i) * .06s) forwards}
 .mxw-x{color:var(--neon);text-shadow:0 0 .35em rgba(0,255,136,.45)}
 @keyframes mxwLetter{to{opacity:1;transform:none;filter:blur(0)}}
-#p-home .hero-h1{animation-delay:3.2s}
-#p-home .hero-sub{animation-delay:3.45s}
-#p-home .hero-btns{animation-delay:3.65s}
-#p-home .hero-trust{animation-delay:3.9s}
+#p-home .hero-h1{animation-delay:2.4s}
+#p-home .hero-sub{animation-delay:2.6s}
+#p-home .hero-btns{animation-delay:2.8s}
+#p-home .hero-trust{animation-delay:3s}
 #p-home .hero-stage{padding-top:120px}
 @media(prefers-reduced-motion:reduce){.mxw-svg{transform:translate(-50%,-50%) rotate(-90deg)!important;animation:none!important}.mxw-l{opacity:1;transform:none;filter:none;animation:none!important}}
 
@@ -869,12 +870,12 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 .mxn-l{display:inline-block;transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),filter .45s;transition-delay:calc(.25s + var(--i) * .04s)}
 /* topo da Home: a assinatura grande está visível, o menu esconde a dele */
 body.hero-in-view .mxn{pointer-events:none}
-body.hero-in-view .mxn .mx-line{stroke-dashoffset:1;transition:stroke-dashoffset .3s}
+body.hero-in-view .mxn .mx-line{stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .3s,opacity .3s}
 body.hero-in-view .mxn-l{opacity:0;transform:translateY(8px);filter:blur(4px);transition-delay:0s}
 body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.35,1) both}
 .mxn:hover .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.35,1) both!important}
 /* a assinatura grande recua conforme a rolagem */
-.mxw{will-change:transform,opacity;transform:translateY(calc(var(--hp,0) * -40px)) scale(calc(1 - var(--hp,0) * .14));opacity:calc(1 - var(--hp,0) * 1.15)}
+.mxw.go{will-change:transform,opacity;transform:translateY(calc(var(--hp,0) * -40px)) scale(calc(1 - var(--hp,0) * .14));opacity:calc(1 - var(--hp,0) * 1.15)}
 .hx-for{margin-top:56px;color:var(--muted);font-size:15px;line-height:1.8}
 .hx-for span{display:inline-block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--neon);margin-right:16px}
 @media(max-width:480px){.mxn{font-size:17px!important}}
@@ -899,7 +900,7 @@ body{font-optical-sizing:auto}
 #p-home .hero-btns{margin-top:28px}
 </style>
 </head>
-<body>
+<body class="hero-in-view">
 
 <div id="cur"></div>
 <div id="cur-r"></div>
@@ -1721,7 +1722,7 @@ document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementByI
 (function(){const w=document.getElementById('mxw');if(!w)return;
 const start=()=>{const m=w.querySelector('.mxw-m').getBoundingClientRect(),r=w.getBoundingClientRect();
 w.style.setProperty('--sx',((r.left+r.width/2)-(m.left+m.width/2))+'px');requestAnimationFrame(()=>w.classList.add('go'))};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);setTimeout(()=>{if(!w.classList.contains('go'))start()},1500)})();
+let started=false;const go=()=>{if(started)return;started=true;scrollTo(0,0);w.style.setProperty('--hp',0);start()};(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,2500)})();
 (function(){const w=document.getElementById('mxw'),b=document.body;if(!w)return;
 let heroVisible=true;const onHome=()=>document.getElementById('p-home').classList.contains('active');
 const sync=()=>b.classList.toggle('hero-in-view',onHome()&&heroVisible);
