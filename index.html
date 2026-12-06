@@ -858,6 +858,27 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;o
 #p-home .hero-trust{animation-delay:3.9s}
 #p-home .hero-stage{padding-top:120px}
 @media(prefers-reduced-motion:reduce){.mxw-svg{transform:translate(-50%,-50%) rotate(-90deg)!important;animation:none!important}.mxw-l{opacity:1;transform:none;filter:none;animation:none!important}}
+
+/* ===== LOGO DO MENU + ANIMAÇÃO NO SCROLL ===== */
+.mxn{font-size:21px!important;letter-spacing:0!important;gap:.07em!important;line-height:1}
+.mxn-m{position:relative;display:block;width:1.92em;height:.71em;flex:none}
+.mxn-svg{position:absolute;left:50%;top:50%;width:.71em;height:auto;transform:translate(-50%,-50%) rotate(-90deg)}
+.mxn .mx-line{stroke-width:50;stroke-dasharray:1;stroke-dashoffset:0;animation:none}
+.mxn-rest{display:flex;font-family:var(--font-logo);font-weight:800;letter-spacing:.015em;color:var(--white)}
+.mxn .mxn-l{color:var(--white)}.mxn .mxn-x{color:var(--neon)}
+.mxn-l{display:inline-block;transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),filter .45s;transition-delay:calc(.25s + var(--i) * .04s)}
+/* topo da Home: a assinatura grande está visível, o menu esconde a dele */
+body.hero-in-view .mxn{pointer-events:none}
+body.hero-in-view .mxn .mx-line{stroke-dashoffset:1;transition:stroke-dashoffset .3s}
+body.hero-in-view .mxn-l{opacity:0;transform:translateY(8px);filter:blur(4px);transition-delay:0s}
+body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.35,1) both}
+.mxn:hover .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.35,1) both!important}
+/* a assinatura grande recua conforme a rolagem */
+.mxw{will-change:transform,opacity;transform:translateY(calc(var(--hp,0) * -40px)) scale(calc(1 - var(--hp,0) * .14));opacity:calc(1 - var(--hp,0) * 1.15)}
+.hx-for{margin-top:56px;color:var(--muted);font-size:15px;line-height:1.8}
+.hx-for span{display:inline-block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--neon);margin-right:16px}
+@media(max-width:480px){.mxn{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.mxw{transform:none;opacity:1}.mxn-l{transition:none}body:not(.hero-in-view) .mxn .mx-line{animation:none;stroke-dashoffset:0}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -885,7 +906,7 @@ body{font-optical-sizing:auto}
 <div id="prog"></div>
 
 <nav id="nav">
-  <button class="logo" onclick="showPage('home')" aria-label="MOSSIONX — início"><svg class="mx-mark mx-nav" viewBox="417 95 315 847" aria-hidden="true" focusable="false"><path class="mx-glow" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/><path class="mx-shine" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg><span class="logo-word">MOSSION<span>X</span></span></button>
+  <button class="logo mxn" onclick="showPage('home')" aria-label="MOSSIONX — início"><span class="mxn-m" aria-hidden="true"><svg class="mx-mark mxn-svg" viewBox="417 95 315 847" focusable="false"><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg></span><span class="mxn-rest" aria-hidden="true"><span class="mxn-l" style="--i:0">O</span><span class="mxn-l" style="--i:1">S</span><span class="mxn-l" style="--i:2">S</span><span class="mxn-l" style="--i:3">I</span><span class="mxn-l" style="--i:4">O</span><span class="mxn-l" style="--i:5">N</span><span class="mxn-l mxn-x" style="--i:6">X</span></span></button>
   <ul class="nav-links">
     <li><button onclick="showPage('home')">Home</button></li>
     <li><button onclick="showPage('pacotes')">Pacotes</button></li>
@@ -929,14 +950,6 @@ body{font-optical-sizing:auto}
 
   </div><!-- /hero-stage -->
 
-  <!-- ===== SEGMENTOS ===== -->
-  <section class="hx-seg" aria-label="Segmentos atendidos">
-    <div class="hx-seg-track">
-      <span>Saúde e estética premium</span><span>Imobiliário de alto padrão</span><span>Arquitetura e interiores</span><span>Gastronomia autoral</span><span>Moda e lifestyle</span>
-      <span aria-hidden="true">Saúde e estética premium</span><span aria-hidden="true">Imobiliário de alto padrão</span><span aria-hidden="true">Arquitetura e interiores</span><span aria-hidden="true">Gastronomia autoral</span><span aria-hidden="true">Moda e lifestyle</span>
-    </div>
-  </section>
-
   <!-- ===== MANIFESTO ===== -->
   <section class="hx hx-manifesto">
     <p class="hx-kicker rev">Manifesto</p>
@@ -946,6 +959,7 @@ body{font-optical-sizing:auto}
       <div class="hx-pillar rev"><span class="hx-n">02</span><h3>Imagem</h3><p>Fotografia, vídeo e direção de arte com padrão editorial.</p></div>
       <div class="hx-pillar rev"><span class="hx-n">03</span><h3>Performance</h3><p>Conteúdo e anúncios medidos pelo que realmente importa: clientes.</p></div>
     </div>
+    <p class="hx-for rev"><span>Para quem</span>Saúde e estética premium · Imobiliário de alto padrão · Arquitetura e interiores · Gastronomia autoral · Moda e lifestyle</p>
   </section>
 
   <!-- ===== VITRINE ===== -->
@@ -1708,6 +1722,12 @@ document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementByI
 const start=()=>{const m=w.querySelector('.mxw-m').getBoundingClientRect(),r=w.getBoundingClientRect();
 w.style.setProperty('--sx',((r.left+r.width/2)-(m.left+m.width/2))+'px');requestAnimationFrame(()=>w.classList.add('go'))};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);setTimeout(()=>{if(!w.classList.contains('go'))start()},1500)})();
+(function(){const w=document.getElementById('mxw'),b=document.body;if(!w)return;
+let heroVisible=true;const onHome=()=>document.getElementById('p-home').classList.contains('active');
+const sync=()=>b.classList.toggle('hero-in-view',onHome()&&heroVisible);
+new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;sync()},{rootMargin:'-90px 0px 0px 0px',threshold:0}).observe(w);
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=innerHeight*.55;w.style.setProperty('--hp',Math.min(1,Math.max(0,scrollY/h)).toFixed(3));tick=false})},{passive:true});
+const orig=window.showPage;window.showPage=function(id){orig(id);w.style.setProperty('--hp',0);requestAnimationFrame(sync)};sync()})();
 function sendWA(){
   const n=document.getElementById('f-nome').value;
   const e=document.getElementById('f-emp').value;
