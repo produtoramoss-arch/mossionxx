@@ -1037,15 +1037,28 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 @media(min-width:900px){.cp tbody th,.cp .cp-corner,.cp tfoot th{position:static;background:transparent}}
 @media(max-width:899px){.cp{min-width:640px}.cp .cp-corner{width:170px;padding-left:18px!important}.cp tbody th{padding-left:18px;width:170px}.cp-group th{padding-left:18px!important}.cp-s{display:none}.cp-plan{font-size:17px}}
 
-/* ===== NEON VIBRANTE NA ABERTURA ===== */
+/* ===== NEON VIBRANTE SÓ NA ABERTURA ===== */
 .mxw .mx-line{stroke:#00FF88}
-.mxw-svg{filter:drop-shadow(0 0 2px #00FF88) drop-shadow(0 0 10px rgba(0,255,136,.85)) drop-shadow(0 0 28px rgba(0,255,136,.55))}
-.mxw .mx-glow{stroke-width:60!important;filter:blur(16px)!important;animation-name:mxGlowInV,mxBreathV!important}
-@keyframes mxGlowInV{to{opacity:1}}
-@keyframes mxBreathV{0%,100%{opacity:1}50%{opacity:.7}}
-.mxw .mx-shine{stroke:#F2FFF8;stroke-width:18}
-.mxw-x{color:#00FF88!important;text-shadow:0 0 6px rgba(0,255,136,.9),0 0 22px rgba(0,255,136,.7),0 0 48px rgba(0,255,136,.45)!important}
-@media(prefers-reduced-motion:reduce){.mxw .mx-glow{opacity:.9}}
+.mxw-m{filter:drop-shadow(0 0 0 rgba(0,255,136,0))}
+.mxw.go .mxw-m{animation:mxNeonPeak 3.4s .2s ease-out both}
+@keyframes mxNeonPeak{0%{filter:drop-shadow(0 0 0 rgba(0,255,136,0))}35%,70%{filter:drop-shadow(0 0 2px #00FF88) drop-shadow(0 0 10px rgba(0,255,136,.9)) drop-shadow(0 0 30px rgba(0,255,136,.6))}100%{filter:drop-shadow(0 0 0 rgba(0,255,136,0))}}
+.mxw .mx-glow{stroke-width:52!important;animation-name:mxGlowPeak,mxBreath!important;animation-duration:2.8s,5s!important;animation-delay:1.1s,3.9s!important;animation-iteration-count:1,infinite!important;animation-fill-mode:forwards,none!important;animation-timing-function:ease-out,ease-in-out!important}
+@keyframes mxGlowPeak{0%{opacity:0}30%,65%{opacity:1}100%{opacity:.55}}
+.mxw .mx-shine{stroke:#F2FFF8;stroke-width:16}
+.mxw.go .mxw-x{animation:mxwLetter .7s cubic-bezier(.22,1,.36,1) calc(1.95s + var(--i) * .06s) forwards,mxXPeak 2.6s 2s ease-out both}
+@keyframes mxXPeak{0%,55%{text-shadow:0 0 6px rgba(0,255,136,.95),0 0 22px rgba(0,255,136,.75),0 0 48px rgba(0,255,136,.5)}100%{text-shadow:0 0 .35em rgba(0,255,136,.45)}}
+.mxw-x{color:#00FF88!important}
+@media(prefers-reduced-motion:reduce){.mxw .mx-glow{opacity:.5}.mxw.go .mxw-m{animation:none}}
+/* ===== GRADE INFINITA NEON NO TOPO ===== */
+.hero-grid{position:absolute;left:-60%;right:-60%;bottom:-2%;height:56%;z-index:0;pointer-events:none;transform-origin:50% 0;transform:perspective(380px) rotateX(74deg);
+  background-image:linear-gradient(rgba(0,255,136,.5) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(0,255,136,.5) 1.5px,transparent 1.5px);background-size:80px 80px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);animation:gridRun 2.4s linear infinite}
+@keyframes gridRun{to{background-position:0 80px}}
+.hero-horizon{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 60% at 50% 100%,rgba(0,255,136,.32),rgba(0,255,136,.08) 45%,transparent 75%),linear-gradient(to bottom,transparent,rgba(0,40,22,.35))}
+.hero-horizon::before{content:'';position:absolute;left:8%;right:8%;top:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,136,.7),transparent);filter:blur(.5px);box-shadow:0 0 18px rgba(0,255,136,.6)}
+#p-home .hero-stage .hero-h1,#p-home .hero-stage .hero-sub,#p-home .hero-stage .hero-btns,#p-home .hero-stage .hero-trust{position:relative;z-index:2}
+@media(max-width:700px){.hero-grid{height:44%;background-size:56px 56px}@keyframes gridRun{to{background-position:0 56px}}}
+@media(prefers-reduced-motion:reduce){.hero-grid{animation:none}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -1099,6 +1112,7 @@ body{font-optical-sizing:auto}
 <!-- ============ HOME ============ -->
 <div id="p-home" class="page active">
   <div class="hero-stage">
+  <div class="hero-horizon" aria-hidden="true"></div><div class="hero-grid" aria-hidden="true"></div>
   <div id="particles-wrap" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
 
   <div class="mxw" id="mxw" role="img" aria-label="MOSSIONX">
