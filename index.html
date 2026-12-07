@@ -999,6 +999,43 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 @media(max-width:1100px){.plano.destaque{transform:none}.plano.destaque:hover{transform:translateY(-8px)!important}.plano-desc{min-height:0}}
 @media(max-width:600px){.plano-inner{padding:36px 24px 28px!important}.plano.destaque .plano-inner{padding-top:72px!important}.destaque-badge{left:24px}.plano-big{font-size:92px}}
 @media(prefers-reduced-motion:reduce){.plano.destaque{animation:none}}
+
+/* ===== COMPARATIVO DE PLANOS ===== */
+.comp-section{margin-top:110px!important}
+.comp-title{font-size:clamp(30px,3.6vw,46px)!important;letter-spacing:-.03em}
+.comp-sub{font-size:15px!important;color:var(--muted)!important;margin-bottom:48px!important}
+.cp-wrap{overflow-x:auto;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:linear-gradient(180deg,#131313,#0c0c0c);-webkit-overflow-scrolling:touch}
+.cp{min-width:760px;border-collapse:separate!important;border-spacing:0;font-size:14px!important}
+.cp th,.cp td{border:0}
+.cp thead th{padding:34px 18px 26px!important;vertical-align:bottom;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)!important;text-transform:none!important;letter-spacing:0!important}
+.cp .cp-corner{text-align:left!important;padding-left:32px!important;width:40%}
+.cp .cp-corner span{font-family:var(--font-b);font-size:13px;color:var(--muted);font-weight:400}
+.cp-plan{display:block;font-family:var(--font-d);font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--white)}
+.cp-tag{display:block;margin-top:4px;font-family:var(--font-b);font-size:12px;font-weight:400;color:var(--muted)}
+.cp-badge{display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:999px;background:var(--neon);color:var(--black);font-family:var(--font-b);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 20px rgba(0,255,136,.4)}
+.cp .cp-hl{background:rgba(0,255,136,.055)!important;box-shadow:inset 1px 0 0 rgba(0,255,136,.22),inset -1px 0 0 rgba(0,255,136,.22)}
+.cp thead .cp-top{box-shadow:inset 1px 0 0 rgba(0,255,136,.22),inset -1px 0 0 rgba(0,255,136,.22),inset 0 2px 0 var(--neon)}
+.cp thead .cp-top .cp-plan{background:linear-gradient(90deg,#fff,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp tbody th{text-align:left;padding:16px 18px 16px 32px;font-weight:400}
+.cp tbody td{padding:16px 18px!important;text-align:center;vertical-align:middle}
+.cp tbody tr:not(.cp-group){transition:background .25s}
+.cp tbody tr:not(.cp-group):hover{background:rgba(255,255,255,.025)}
+.cp tbody tr:not(.cp-group) > *{border-bottom:1px solid rgba(255,255,255,.05)}
+.cp-f{display:block;color:var(--white);font-size:15px}
+.cp-s{display:block;margin-top:2px;font-size:12.5px;color:rgba(240,240,240,.5)}
+.cp-group th{padding:30px 18px 10px 32px!important;text-align:left;font-family:var(--font-b);font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--neon);background:transparent}
+.cp-y{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(0,255,136,.14);color:var(--neon);border:1px solid rgba(0,255,136,.35)}
+.cp-hl .cp-y{background:var(--neon);color:var(--black);border-color:var(--neon);box-shadow:0 0 14px rgba(0,255,136,.35)}
+.cp-n{display:inline-block;width:12px;height:2px;border-radius:2px;background:rgba(240,240,240,.18);vertical-align:middle}
+.cp tfoot th,.cp tfoot td{padding:26px 18px 30px!important;text-align:center}
+.cp .cp-bottom{box-shadow:inset 1px 0 0 rgba(0,255,136,.22),inset -1px 0 0 rgba(0,255,136,.22),inset 0 -2px 0 var(--neon)}
+.cp-btn{height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--white);font-family:var(--font-d);font-size:13px;font-weight:700;cursor:pointer;transition:border-color .3s,color .3s,background .3s,transform .3s;white-space:nowrap}
+.cp-btn:hover{border-color:var(--neon);color:var(--neon);transform:translateY(-2px)}
+.cp-btn-main{background:var(--neon);border-color:var(--neon);color:var(--black);box-shadow:0 12px 30px -10px rgba(0,255,136,.6)}
+.cp-btn-main:hover{background:#fff;border-color:#fff;color:var(--black)}
+.cp tbody th,.cp .cp-corner,.cp tfoot th{position:sticky;left:0;z-index:1;background:#101010}
+@media(min-width:900px){.cp tbody th,.cp .cp-corner,.cp tfoot th{position:static;background:transparent}}
+@media(max-width:899px){.cp{min-width:640px}.cp .cp-corner{width:170px;padding-left:18px!important}.cp tbody th{padding-left:18px;width:170px}.cp-group th{padding-left:18px!important}.cp-s{display:none}.cp-plan{font-size:17px}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -1029,6 +1066,7 @@ body{font-optical-sizing:auto}
   <button class="logo mxn" onclick="showPage('home')" aria-label="MOSSIONX — início"><span class="mxn-m" aria-hidden="true"><svg class="mx-mark mxn-svg" viewBox="417 95 315 847" focusable="false"><path class="mx-line" d="M621 503L455 337V158L645 340C703 395 706 478 658 530L497 692L499 878L655 720C708 668 706 594 666 550" pathLength="1"/></svg></span><span class="mxn-rest" aria-hidden="true"><span class="mxn-l" style="--i:0">O</span><span class="mxn-l" style="--i:1">S</span><span class="mxn-l" style="--i:2">S</span><span class="mxn-l" style="--i:3">I</span><span class="mxn-l" style="--i:4">O</span><span class="mxn-l" style="--i:5">N</span><span class="mxn-l mxn-x" style="--i:6">X</span></span></button>
   <ul class="nav-links">
     <li><button onclick="showPage('home')">Home</button></li>
+    <li><button onclick="goPortfolio()" data-nav="portfolio">Portfólio</button></li>
     <li><button onclick="showPage('pacotes')">Pacotes</button></li>
     <li><button onclick="showPage('servicos')">Serviços</button></li>
     <li><button onclick="showPage('processo')">Processo</button></li>
@@ -1041,6 +1079,7 @@ body{font-optical-sizing:auto}
 <div id="mob">
   <button id="mob-x" onclick="toggleMob()">✕</button>
   <button onclick="showPage('home');toggleMob()">Home</button>
+  <button onclick="toggleMob();goPortfolio()">Portfólio</button>
   <button onclick="showPage('pacotes');toggleMob()">Pacotes</button>
   <button onclick="showPage('servicos');toggleMob()">Serviços</button>
   <button onclick="showPage('processo');toggleMob()">Processo</button>
@@ -1231,29 +1270,41 @@ body{font-optical-sizing:auto}
   <div class="comp-section rev">
     <h2 class="comp-title">Compare os planos</h2>
     <p class="comp-sub">Tudo o que está incluso em cada nível de investimento</p>
-    <div style="overflow-x:auto">
-    <table class="comp-table">
+    <div class="cp-wrap">
+    <table class="comp-table cp">
       <thead>
         <tr>
-          <th style="width:38%">Recurso</th>
-          <th>Presença</th>
-          <th>Performance</th>
-          <th class="th-d">MOSSIONX</th>
+          <th scope="col" class="cp-corner"><span>Escolha o nível ideal</span></th>
+          <th scope="col"><span class="cp-plan">Presença</span><span class="cp-tag">Para ser lembrada</span></th>
+          <th scope="col"><span class="cp-plan">Performance</span><span class="cp-tag">Para atrair clientes</span></th>
+          <th scope="col" class="cp-hl cp-top"><span class="cp-badge">★ Mais completo</span><span class="cp-plan">MOSSIONX</span><span class="cp-tag">Para dominar o mercado</span></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>Gestão de Social Media</td><td><span class="ck">✓</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Criação de Conteúdo (artes e copy)</td><td><span class="ck">✓</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Campanhas Meta Ads</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Campanhas Google Ads</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Criativos de anúncio (vídeo + estático)</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Produção audiovisual (Reels e vídeos)</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Branding e identidade visual</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Consultoria estratégica mensal</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Relatório de desempenho</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Suporte prioritário WhatsApp</td><td><span class="xs">—</span></td><td><span class="xs">—</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
-        <tr><td>Dashboard de KPIs integrado</td><td><span class="xs">—</span></td><td><span class="ck">✓</span></td><td class="td-d"><span class="ck">✓</span></td></tr>
+        <tr class="cp-group"><th colspan="3" scope="colgroup">Conteúdo & redes sociais</th><td class="cp-hl"></td></tr>
+        <tr><th scope="row"><span class="cp-f">Gestão de social media</span><span class="cp-s">Linha editorial, publicação e comunidade</span></th><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td><span class="cp-n" aria-label="Não incluso"></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr><th scope="row"><span class="cp-f">Criação de conteúdo</span><span class="cp-s">Artes, copy e legendas</span></th><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td><span class="cp-n" aria-label="Não incluso"></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr><th scope="row"><span class="cp-f">Produção audiovisual</span><span class="cp-s">Reels e vídeos institucionais</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-n" aria-label="Não incluso"></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr class="cp-group"><th colspan="3" scope="colgroup">Tráfego & aquisição</th><td class="cp-hl"></td></tr>
+        <tr><th scope="row"><span class="cp-f">Campanhas Meta Ads</span><span class="cp-s">Instagram e Facebook</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr><th scope="row"><span class="cp-f">Campanhas Google Ads</span><span class="cp-s">Pesquisa, Display e YouTube</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr><th scope="row"><span class="cp-f">Criativos de anúncio</span><span class="cp-s">Vídeo, carrossel e estático</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr class="cp-group"><th colspan="3" scope="colgroup">Marca & estratégia</th><td class="cp-hl"></td></tr>
+        <tr><th scope="row"><span class="cp-f">Branding e identidade visual</span><span class="cp-s">Posicionamento, logo e tom de voz</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-n" aria-label="Não incluso"></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr><th scope="row"><span class="cp-f">Consultoria estratégica mensal</span><span class="cp-s">Com especialista dedicado</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-n" aria-label="Não incluso"></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr class="cp-group"><th colspan="3" scope="colgroup">Acompanhamento</th><td class="cp-hl"></td></tr>
+        <tr><th scope="row"><span class="cp-f">Relatório de desempenho</span><span class="cp-s">Mensal, com resultados e próximos passos</span></th><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr><th scope="row"><span class="cp-f">Dashboard de KPIs integrado</span><span class="cp-s">Métricas em tempo real</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
+        <tr><th scope="row"><span class="cp-f">Suporte prioritário no WhatsApp</span><span class="cp-s">Resposta em até 2h</span></th><td><span class="cp-n" aria-label="Não incluso"></span></td><td><span class="cp-n" aria-label="Não incluso"></span></td><td class="cp-hl"><span class="cp-y" aria-label="Incluso"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-7"/></svg></span></td></tr>
       </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row"></th>
+          <td><button class="cp-btn" onclick="handlePlanoClick(this,'presenca')">Escolher</button></td>
+          <td><button class="cp-btn" onclick="handlePlanoClick(this,'performance')">Escolher</button></td>
+          <td class="cp-hl cp-bottom"><button class="cp-btn cp-btn-main" onclick="handlePlanoClick(this,'mossionx')">Quero o MOSSIONX</button></td>
+        </tr>
+      </tfoot>
     </table>
     </div>
   </div>
@@ -1591,6 +1642,7 @@ body{font-optical-sizing:auto}
   <div class="ft">
     <div class="ft-copy">© <span id="ft-year">2026</span> MOSSIONX. Todos os direitos reservados.</div>
     <ul class="ft-links">
+      <li><button onclick="goPortfolio()">Portfólio</button></li>
       <li><button onclick="showPage('pacotes')">Pacotes</button></li>
       <li><button onclick="showPage('servicos')">Serviços</button></li>
       <li><button onclick="showPage('processo')">Processo</button></li>
@@ -1850,6 +1902,10 @@ document.getElementById('pf-progress').addEventListener('click',e=>{const r=e.cu
 document.getElementById('pf-close').addEventListener('click',close);mp.addEventListener('click',()=>load(cur-1));mn.addEventListener('click',()=>load(cur+1));
 m.addEventListener('click',e=>{if(e.target===m)close()})})();
 document.querySelectorAll('.plano').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+function goPortfolio(){showPage('home');setTimeout(()=>{const el=document.getElementById('portfolio');if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-84,behavior:'smooth'});history.replaceState(null,'','#portfolio')},80)}
+(function(){const btn=document.querySelector('.nav-links [data-nav="portfolio"]'),sec=document.getElementById('portfolio');if(!btn||!sec)return;
+new IntersectionObserver(es=>{const on=es[0].isIntersecting&&document.getElementById('p-home').classList.contains('active');btn.classList.toggle('nav-active',on);const h=document.querySelector('.nav-links button[onclick="showPage(\'home\')"]');if(h&&document.getElementById('p-home').classList.contains('active'))h.classList.toggle('nav-active',!on)},{rootMargin:'-40% 0px -40% 0px'}).observe(sec);
+if(location.hash==='#portfolio')setTimeout(goPortfolio,2600)})();
 function sendWA(){
   const n=document.getElementById('f-nome').value;
   const e=document.getElementById('f-emp').value;
