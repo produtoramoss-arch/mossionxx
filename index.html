@@ -1068,6 +1068,32 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 @keyframes gridIn{to{opacity:1}}
 .hero-horizon{background:radial-gradient(ellipse 55% 60% at 50% 100%,rgba(0,255,136,.16),rgba(0,255,136,.04) 45%,transparent 75%)!important}
 @media(prefers-reduced-motion:reduce){.hero-grid,.hero-horizon{opacity:1;animation:none!important}}
+
+/* ===== PROCESSO: MÉTODO EM 5 ETAPAS ===== */
+.pr-track{max-width:1240px;margin:70px auto 0;padding:0 5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}
+.pr-track::before{content:'';position:absolute;left:calc(5% + 10%);right:calc(5% + 10%);top:34px;height:1px;background:linear-gradient(90deg,rgba(0,255,136,.1),var(--neon),rgba(0,255,136,.1))}
+.pr-step{position:relative;padding:0 0 4px;transition-delay:var(--d)!important}
+.pr-node{width:68px;height:68px;border-radius:50%;margin:0 auto 26px;display:flex;align-items:center;justify-content:center;background:#0c0c0c;border:1px solid rgba(0,255,136,.35);position:relative;z-index:1;transition:box-shadow .4s,border-color .4s,background .4s}
+.pr-node span{font-family:var(--font-d);font-size:20px;font-weight:800;color:var(--neon);letter-spacing:-.02em}
+.pr-step:hover .pr-node{background:var(--neon);border-color:var(--neon);box-shadow:0 0 30px rgba(0,255,136,.45)}
+.pr-step:hover .pr-node span{color:var(--black)}
+.pr-title{font-family:var(--font-d);font-size:20px;font-weight:700;letter-spacing:-.02em;text-align:center;margin-bottom:10px}
+.pr-desc{font-size:14.5px;line-height:1.65;color:rgba(240,240,240,.66);text-align:center;min-height:6.6em}
+.pr-meta{margin:20px 0 0;padding:18px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:12px;transition:border-color .4s}
+.pr-step:hover .pr-meta{border-color:rgba(0,255,136,.3)}
+.pr-meta dt{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--neon);margin-bottom:3px}
+.pr-meta dd{margin:0;font-size:13.5px;line-height:1.45;color:var(--white)}
+.pr-meta div:last-child dt{color:var(--muted)}
+.pr-meta div:last-child dd{color:rgba(240,240,240,.75)}
+.pr-rhythm{max-width:1100px;margin:70px auto 0;padding:0 5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:none}
+.pr-rhythm div{padding:26px 24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px}
+.pr-rhythm strong{font-family:var(--font-d);font-size:17px;letter-spacing:-.01em}
+.pr-rhythm span{font-size:14px;color:var(--muted);line-height:1.6}
+.pr-cta{text-align:center;margin:70px auto 40px;padding:0 5%}
+.pr-cta p{font-family:var(--font-d);font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;margin-bottom:24px}
+@media(max-width:1000px){.pr-track{grid-template-columns:1fr;gap:0;max-width:640px}.pr-track::before{left:calc(5% + 34px);right:auto;top:34px;bottom:34px;width:1px;height:auto;background:linear-gradient(180deg,var(--neon),rgba(0,255,136,.1))}
+.pr-step{display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:22px;padding-bottom:34px}.pr-node{margin:0;grid-row:span 3}.pr-title,.pr-desc{text-align:left}.pr-desc{min-height:0}.pr-meta{grid-column:2}
+.pr-rhythm{grid-template-columns:1fr}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -1524,69 +1550,64 @@ body{font-optical-sizing:auto}
 <div id="p-processo" class="page">
   <div class="svc-header">
     <div class="s-label">Como trabalhamos</div>
-    <h2 class="s-title">Seu crescimento<br>em 5 etapas.</h2>
+    <h2 class="s-title">Da primeira conversa<br>ao conteúdo no ar.</h2>
+    <div class="s-sub">Um método em 5 etapas. Você aprova as decisões importantes; nós cuidamos de todo o resto.</div>
   </div>
-  <div class="proc-steps">
-    <div class="proc-step">
-      <div class="ps-num">01</div>
-      <div class="ps-content">
-        <div class="ps-title">Diagnóstico</div>
-        <div class="ps-desc">Análise completa do seu negócio, concorrentes e oportunidades de crescimento. Identificamos exatamente onde estão os gargalos e oportunidades.</div>
-      </div>
-      <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
-        <div class="ps-deliv">Relatório de diagnóstico</div>
-      </div>
-    </div>
-    <div class="proc-step">
-      <div class="ps-num">02</div>
-      <div class="ps-content">
-        <div class="ps-title">Planejamento</div>
-        <div class="ps-desc">Estratégia personalizada com metas claras, canais definidos e cronograma detalhado. Cada ação com propósito e objetivo mensurável.</div>
-      </div>
-      <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
-        <div class="ps-deliv">Plano estratégico e cronograma</div>
-      </div>
-    </div>
-    <div class="proc-step">
-      <div class="ps-num">03</div>
-      <div class="ps-content">
-        <div class="ps-title">Execução</div>
-        <div class="ps-desc">Implementação precisa e rápida de cada ação planejada com equipe especializada. Do criativo à configuração técnica, tudo com excelência.</div>
-      </div>
-      <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
-        <div class="ps-deliv">Conteúdo e campanhas no ar</div>
-      </div>
-    </div>
-    <div class="proc-step">
-      <div class="ps-num">04</div>
-      <div class="ps-content">
-        <div class="ps-title">Otimização</div>
-        <div class="ps-desc">Análise contínua dos resultados e ajustes inteligentes para maximizar o ROI. Testamos, aprendemos e melhoramos constantemente.</div>
-      </div>
-      <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
-        <div class="ps-deliv">Relatórios e ajustes contínuos</div>
-      </div>
-    </div>
-    <div class="proc-step">
-      <div class="ps-num">05</div>
-      <div class="ps-content">
-        <div class="ps-title">Escala</div>
-        <div class="ps-desc">Com a base sólida construída, escalamos o que está funcionando. Mais investimento nas campanhas vencedoras, mais conteúdo que engaja.</div>
-      </div>
-      <div class="ps-visual">
-        <div style="font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase">Entrega</div>
-        <div class="ps-bar-wrap"><div class="ps-bar" style="width:100%"></div></div>
-        <div class="ps-deliv">Crescimento sustentável</div>
-      </div>
-    </div>
+  <div class="pr-track">
+    <article class="pr-step rev" style="--d:0.00s">
+      <div class="pr-node" aria-hidden="true"><span>01</span></div>
+      <h3 class="pr-title">Imersão</h3>
+      <p class="pr-desc">Entendemos sua marca, seu cliente ideal e seus concorrentes antes de criar qualquer coisa.</p>
+      <dl class="pr-meta">
+        <div><dt>Entrega</dt><dd>Diagnóstico de marca e presença digital</dd></div>
+        <div><dt>Sua parte</dt><dd>Conversa estratégica de 30 min</dd></div>
+      </dl>
+    </article>
+    <article class="pr-step rev" style="--d:0.08s">
+      <div class="pr-node" aria-hidden="true"><span>02</span></div>
+      <h3 class="pr-title">Posicionamento</h3>
+      <p class="pr-desc">Definimos território, tom de voz, pilares de conteúdo e as metas que vamos perseguir.</p>
+      <dl class="pr-meta">
+        <div><dt>Entrega</dt><dd>Plano estratégico e linha editorial</dd></div>
+        <div><dt>Sua parte</dt><dd>Aprovar o plano</dd></div>
+      </dl>
+    </article>
+    <article class="pr-step rev" style="--d:0.16s">
+      <div class="pr-node" aria-hidden="true"><span>03</span></div>
+      <h3 class="pr-title">Direção criativa</h3>
+      <p class="pr-desc">Roteiros, referências visuais e calendário. Cada peça nasce com objetivo claro.</p>
+      <dl class="pr-meta">
+        <div><dt>Entrega</dt><dd>Calendário e roteiros aprovados</dd></div>
+        <div><dt>Sua parte</dt><dd>Validar roteiros e referências</dd></div>
+      </dl>
+    </article>
+    <article class="pr-step rev" style="--d:0.24s">
+      <div class="pr-node" aria-hidden="true"><span>04</span></div>
+      <h3 class="pr-title">Produção</h3>
+      <p class="pr-desc">Captação, edição com padrão editorial, publicação e campanhas no ar.</p>
+      <dl class="pr-meta">
+        <div><dt>Entrega</dt><dd>Conteúdo e anúncios publicados</dd></div>
+        <div><dt>Sua parte</dt><dd>Estar presente no dia da gravação</dd></div>
+      </dl>
+    </article>
+    <article class="pr-step rev" style="--d:0.32s">
+      <div class="pr-node" aria-hidden="true"><span>05</span></div>
+      <h3 class="pr-title">Performance</h3>
+      <p class="pr-desc">Medimos o que gera clientes, ajustamos e escalamos o que funciona.</p>
+      <dl class="pr-meta">
+        <div><dt>Entrega</dt><dd>Relatório e plano do próximo ciclo</dd></div>
+        <div><dt>Sua parte</dt><dd>Reunião de acompanhamento</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="pr-rhythm rev">
+    <div><strong>Ritmo</strong><span>Reuniões quinzenais ou semanais, conforme o plano</span></div>
+    <div><strong>Transparência</strong><span>Relatório mensal com resultados e próximos passos</span></div>
+    <div><strong>Sem amarras</strong><span>Sem taxa de setup e sem fidelidade de 12 meses</span></div>
+  </div>
+  <div class="pr-cta rev">
+    <p>Tudo começa com uma conversa de 30 minutos.</p>
+    <button class="btn-p" onclick="showPage('contato')">Agendar conversa</button>
   </div>
 </div>
 
