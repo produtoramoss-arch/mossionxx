@@ -1055,10 +1055,19 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);animation:gridRun 2.4s linear infinite}
 @keyframes gridRun{to{background-position:0 80px}}
 .hero-horizon{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 60% at 50% 100%,rgba(0,255,136,.32),rgba(0,255,136,.08) 45%,transparent 75%),linear-gradient(to bottom,transparent,rgba(0,40,22,.35))}
-.hero-horizon::before{content:'';position:absolute;left:8%;right:8%;top:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,136,.7),transparent);filter:blur(.5px);box-shadow:0 0 18px rgba(0,255,136,.6)}
+.hero-horizon::before{content:'';position:absolute;left:8%;right:8%;top:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,136,.45),transparent);filter:blur(.5px);box-shadow:0 0 18px rgba(0,255,136,.6)}
 #p-home .hero-stage .hero-h1,#p-home .hero-stage .hero-sub,#p-home .hero-stage .hero-btns,#p-home .hero-stage .hero-trust{position:relative;z-index:2}
 @media(max-width:700px){.hero-grid{height:44%;background-size:56px 56px}@keyframes gridRun{to{background-position:0 56px}}}
 @media(prefers-reduced-motion:reduce){.hero-grid{animation:none}}
+
+/* ===== GRADE: entra depois da logo e fica sutil ===== */
+.hero-grid{opacity:0;background-image:linear-gradient(rgba(0,255,136,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.2) 1px,transparent 1px)!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.12) 65%,transparent 80%)!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.12) 65%,transparent 80%)!important;
+  animation:gridRun 2.4s linear infinite,gridIn 1.8s 2.5s ease-out forwards!important}
+.hero-horizon{opacity:0;animation:gridIn 1.8s 2.3s ease-out forwards}
+@keyframes gridIn{to{opacity:1}}
+.hero-horizon{background:radial-gradient(ellipse 55% 60% at 50% 100%,rgba(0,255,136,.16),rgba(0,255,136,.04) 45%,transparent 75%)!important}
+@media(prefers-reduced-motion:reduce){.hero-grid,.hero-horizon{opacity:1;animation:none!important}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
