@@ -1036,6 +1036,16 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 .cp tbody th,.cp .cp-corner,.cp tfoot th{position:sticky;left:0;z-index:1;background:#101010}
 @media(min-width:900px){.cp tbody th,.cp .cp-corner,.cp tfoot th{position:static;background:transparent}}
 @media(max-width:899px){.cp{min-width:640px}.cp .cp-corner{width:170px;padding-left:18px!important}.cp tbody th{padding-left:18px;width:170px}.cp-group th{padding-left:18px!important}.cp-s{display:none}.cp-plan{font-size:17px}}
+
+/* ===== NEON VIBRANTE NA ABERTURA ===== */
+.mxw .mx-line{stroke:#00FF88}
+.mxw-svg{filter:drop-shadow(0 0 2px #00FF88) drop-shadow(0 0 10px rgba(0,255,136,.85)) drop-shadow(0 0 28px rgba(0,255,136,.55))}
+.mxw .mx-glow{stroke-width:60!important;filter:blur(16px)!important;animation-name:mxGlowInV,mxBreathV!important}
+@keyframes mxGlowInV{to{opacity:1}}
+@keyframes mxBreathV{0%,100%{opacity:1}50%{opacity:.7}}
+.mxw .mx-shine{stroke:#F2FFF8;stroke-width:18}
+.mxw-x{color:#00FF88!important;text-shadow:0 0 6px rgba(0,255,136,.9),0 0 22px rgba(0,255,136,.7),0 0 48px rgba(0,255,136,.45)!important}
+@media(prefers-reduced-motion:reduce){.mxw .mx-glow{opacity:.9}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
