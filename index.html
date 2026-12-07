@@ -1094,6 +1094,51 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 @media(max-width:1000px){.pr-track{grid-template-columns:1fr;gap:0;max-width:640px}.pr-track::before{left:calc(5% + 34px);right:auto;top:34px;bottom:34px;width:1px;height:auto;background:linear-gradient(180deg,var(--neon),rgba(0,255,136,.1))}
 .pr-step{display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:22px;padding-bottom:34px}.pr-node{margin:0;grid-row:span 3}.pr-title,.pr-desc{text-align:left}.pr-desc{min-height:0}.pr-meta{grid-column:2}
 .pr-rhythm{grid-template-columns:1fr}}
+
+/* ===== COBERTURA EM TEMPO REAL ===== */
+.lv{max-width:1200px;margin:110px auto 0;padding:56px;border-radius:26px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 85% 30%,rgba(0,255,136,.14),transparent 55%),linear-gradient(180deg,#121212,#0b0b0b);border:1px solid rgba(255,255,255,.08)}
+.lv::before{content:'';position:absolute;left:56px;right:56px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent)}
+.lv-live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,59,92,.12);border:1px solid rgba(255,59,92,.4);color:#FF7A90;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.lv-live i{width:8px;height:8px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 0 rgba(255,59,92,.6);animation:lvPulse 1.6s infinite}
+@keyframes lvPulse{70%{box-shadow:0 0 0 8px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+.lv-kicker{margin:18px 0 8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--neon)}
+.lv-title{font-family:var(--font-d);font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.04}
+.lv-lead{margin-top:18px;font-size:16.5px;line-height:1.7;color:rgba(240,240,240,.75);max-width:560px}
+.lv-lead strong{color:var(--white);font-weight:600}
+.lv-list{list-style:none;margin:26px 0 0;display:grid;gap:12px}
+.lv-list li{display:block;position:relative;padding-left:30px;font-size:15px;color:rgba(240,240,240,.78);line-height:1.5}
+.lv-list li::before{content:'';position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:rgba(0,255,136,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2300FF88' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat;border:1px solid rgba(0,255,136,.4)}
+.lv-list b{color:var(--white);font-weight:600}
+.lv-ideal{margin-top:24px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lv-ideal span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,240,240,.85);margin-bottom:4px}
+.lv-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.lv-phone-wrap{position:relative;display:flex;justify-content:center;padding:20px 0}
+.lv-phone{width:min(270px,70vw);aspect-ratio:9/18.5;border-radius:38px;background:#000;border:8px solid #1b1b1b;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 90px -30px rgba(0,255,136,.35);position:relative;overflow:hidden;transform:rotate(-4deg);animation:lvFloat 6s ease-in-out infinite}
+@keyframes lvFloat{50%{transform:rotate(-4deg) translateY(-10px)}}
+.lv-screen{position:absolute;inset:0}
+.lv-scene{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(0,255,136,.55),transparent 40%),radial-gradient(circle at 75% 65%,rgba(255,59,92,.4),transparent 45%),radial-gradient(circle at 50% 100%,rgba(90,120,255,.45),transparent 55%),#0a0a0a;background-size:160% 160%;animation:lvScene 9s ease-in-out infinite alternate;filter:saturate(1.2)}
+@keyframes lvScene{to{background-position:100% 60%}}
+.lv-bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.lv-bars span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.lv-bars span::after{content:'';position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:lvBar 12s linear infinite}
+.lv-bars span:nth-child(2)::after{animation-delay:3s}.lv-bars span:nth-child(3)::after{animation-delay:6s}.lv-bars span:nth-child(4)::after{animation-delay:9s}
+@keyframes lvBar{0%{transform:scaleX(0)}25%,100%{transform:scaleX(1)}}
+.lv-top{position:absolute;top:24px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:3;font-size:12px;color:#fff}
+.lv-avatar{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--neon),#fff,var(--neon));border:2px solid #000}
+.lv-handle{font-weight:600}
+.lv-badge{margin-left:auto;padding:3px 7px;border-radius:4px;background:#FF3B5C;font-size:9.5px;font-weight:700;letter-spacing:.08em}
+.lv-sticker{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-3deg);padding:9px 14px;border-radius:10px;background:#fff;color:#000;font-family:var(--font-d);font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.lv-bottom{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:10px;align-items:center;z-index:3}
+.lv-reply{flex:1;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);font-size:11px;color:rgba(255,255,255,.85)}
+.lv-heart{font-size:20px;color:#fff}
+.lv-chip{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(14,14,14,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(0,255,136,.3);font-size:12.5px;color:rgba(240,240,240,.85);box-shadow:0 20px 40px -20px rgba(0,0,0,.8);animation:lvFloat2 5s ease-in-out infinite}
+.lv-chip b{color:var(--neon)}
+.lv-chip-1{left:0;top:22%}
+.lv-chip-2{right:0;bottom:20%;animation-delay:1.2s}
+@keyframes lvFloat2{50%{transform:translateY(-8px)}}
+@media(max-width:900px){.lv{grid-template-columns:1fr;padding:36px 22px;gap:40px;margin-left:5%;margin-right:5%}.lv::before{left:22px;right:22px}.lv-chip-1{left:2%}.lv-chip-2{right:2%}}
+@media(prefers-reduced-motion:reduce){.lv-phone,.lv-chip,.lv-scene,.lv-bars span::after,.lv-live i{animation:none}}
 /* ===== TIPOGRAFIA REFINADA ===== */
 .logo,.hero-brand,.ft-logo{font-family:var(--font-logo)!important}
 .hero-h1{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
@@ -1225,6 +1270,7 @@ body{font-optical-sizing:auto}
       <button class="hx-row rev" onclick="showPage('servicos')"><span class="hx-n">02</span><span class="hx-row-t">Produção audiovisual</span><span class="hx-row-d">Reels, vídeos institucionais e captação</span><span class="hx-arrow" aria-hidden="true">→</span></button>
       <button class="hx-row rev" onclick="showPage('servicos')"><span class="hx-n">03</span><span class="hx-row-t">Tráfego pago</span><span class="hx-row-d">Meta Ads e Google Ads para o cliente certo</span><span class="hx-arrow" aria-hidden="true">→</span></button>
       <button class="hx-row rev" onclick="showPage('servicos')"><span class="hx-n">04</span><span class="hx-row-t">Branding & posicionamento</span><span class="hx-row-d">Identidade visual, tom de voz e território</span><span class="hx-arrow" aria-hidden="true">→</span></button>
+      <button class="hx-row rev" onclick="showPage('servicos');setTimeout(()=>{const l=document.querySelector('.lv');if(l)l.scrollIntoView({behavior:'smooth',block:'center'})},120)"><span class="hx-n">05</span><span class="hx-row-t">Cobertura em tempo real</span><span class="hx-row-d">Storymaker no seu evento: stories e reels ao vivo</span><span class="hx-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
 
@@ -1504,6 +1550,37 @@ body{font-optical-sizing:auto}
     </div>
 
   </div><!-- /balloons -->
+
+  <!-- COBERTURA EM TEMPO REAL -->
+  <section class="lv rev" aria-labelledby="lv-title">
+    <div class="lv-copy">
+      <span class="lv-live"><i aria-hidden="true"></i>Ao vivo</span>
+      <p class="lv-kicker">Serviço 06 · Por evento</p>
+      <h2 class="lv-title" id="lv-title">Cobertura em tempo real</h2>
+      <p class="lv-lead">Storymaker / social media mobile no seu evento. Um profissional dedicado capta, edita e publica <strong>enquanto tudo acontece</strong>: sua marca nas redes no momento em que o público está olhando.</p>
+      <ul class="lv-list">
+        <li><b>Stories ao vivo</b> com a identidade visual da marca</li>
+        <li><b>Reels editado no mesmo dia</b>, ainda no calor do evento</li>
+        <li><b>Interação em tempo real</b>: enquetes, repostagens e direct</li>
+        <li><b>Material bruto entregue</b> para usar depois em anúncios e no site</li>
+      </ul>
+      <p class="lv-ideal"><span>Ideal para</span>Lançamentos · Inaugurações · Eventos corporativos · Casamentos · Shows e festas · Feiras</p>
+      <div class="lv-ctas">
+        <button class="btn-p" onclick="pickLive()">Quero cobertura no meu evento</button>
+        <button class="btn-o" onclick="openBalloon(6,this)">Ver detalhes</button>
+      </div>
+    </div>
+    <div class="lv-phone-wrap" aria-hidden="true">
+      <div class="lv-phone">
+        <div class="lv-bars"><span></span><span></span><span></span><span></span></div>
+        <div class="lv-top"><span class="lv-avatar"></span><span class="lv-handle">sua.marca</span><span class="lv-badge">AO VIVO</span></div>
+        <div class="lv-screen"><div class="lv-scene"></div><div class="lv-sticker">Lançamento oficial ✦ agora</div></div>
+        <div class="lv-bottom"><span class="lv-reply">Enviar mensagem</span><span class="lv-heart">♥</span></div>
+      </div>
+      <div class="lv-chip lv-chip-1"><b>Stories</b> publicados agora</div>
+      <div class="lv-chip lv-chip-2"><b>Reels</b> no mesmo dia</div>
+    </div>
+  </section>
 </div>
 
 <!-- BALLOON MODAL OVERLAY -->
@@ -1663,6 +1740,7 @@ body{font-optical-sizing:auto}
           <option>Criar conteúdo profissional</option>
           <option>Reposicionar minha marca</option>
           <option>Estratégia digital completa — Plano MOSSIONX</option>
+          <option>Cobertura em tempo real de evento (storymaker)</option>
         </select>
       </div>
       <button class="btn-wa" onclick="sendWA()">
@@ -1868,10 +1946,20 @@ const svcData={
       {t:'Acompanhamento de KPIs',d:'Dashboard de métricas chave para decisões mais rápidas e inteligentes.'}
     ],
     res:'Clareza de direção. Redução de desperdício em marketing. Crescimento estruturado e escalável.'
+  },
+  6:{num:'Serviço 06',name:'Cobertura em Tempo Real',desc:'Storymaker / social media mobile no seu evento: um profissional dedicado captando, editando e publicando stories e reels enquanto tudo acontece. Sua marca ao vivo nas redes, com padrão de estúdio, sem esperar dias pela entrega.',
+    blocks:[
+      {t:'Stories ao vivo',d:'Sequências publicadas durante o evento, com identidade visual da marca, legendas e marcações.'},
+      {t:'Reels no mesmo dia',d:'Vídeo curto editado no local para publicar enquanto o assunto ainda está quente.'},
+      {t:'Captação mobile profissional',d:'Smartphone de ponta, estabilizador, microfone e luz portátil: discreto e ágil.'},
+      {t:'Roteiro prévio',d:'Alinhamos antes os momentos-chave, convidados, produtos e mensagens que não podem faltar.'},
+      {t:'Interação em tempo real',d:'Enquetes, caixinhas, repostagens de convidados e respostas no direct durante a cobertura.'},
+      {t:'Material bruto entregue',d:'Todos os arquivos ficam com você para usar depois em anúncios, site e novos conteúdos.'}
+    ],
+    res:'Sua marca presente no momento em que tudo acontece. Mais alcance e engajamento durante o evento, convidados repostando e conteúdo pronto para usar por semanas.'
   }
 };
 
-// ---- BALLOON MODAL (abre inline, não muda de página) ----
 function openBalloon(id, el){
   // Animação no balão clicado
   if(el){
@@ -1960,6 +2048,7 @@ function goPortfolio(){showPage('home');setTimeout(()=>{const el=document.getEle
 (function(){const btn=document.querySelector('.nav-links [data-nav="portfolio"]'),sec=document.getElementById('portfolio');if(!btn||!sec)return;
 new IntersectionObserver(es=>{const on=es[0].isIntersecting&&document.getElementById('p-home').classList.contains('active');btn.classList.toggle('nav-active',on);const h=document.querySelector('.nav-links button[onclick="showPage(\'home\')"]');if(h&&document.getElementById('p-home').classList.contains('active'))h.classList.toggle('nav-active',!on)},{rootMargin:'-40% 0px -40% 0px'}).observe(sec);
 if(location.hash==='#portfolio')setTimeout(goPortfolio,2600)})();
+function pickLive(){showPage('contato');setTimeout(()=>{const s=document.getElementById('f-obj');if(s)s.value='Cobertura em tempo real de evento (storymaker)'},60)}
 function sendWA(){
   const n=document.getElementById('f-nome').value;
   const e=document.getElementById('f-emp').value;
