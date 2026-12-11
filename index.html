@@ -917,6 +917,10 @@ body:not(.hero-in-view) .mxn .mx-line{animation:mxDraw .9s cubic-bezier(.65,0,.3
 .pf-info em{font-style:normal;font-size:13px;color:rgba(240,240,240,.7);line-height:1.5}
 .pf-more{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;text-decoration:none;background:radial-gradient(circle at 30% 20%,rgba(0,255,136,.14),transparent 60%),var(--dark)}
 .pf-more::after{display:none}
+.pf-site .pf-video{object-position:top center}
+.pf-go svg{margin-left:0}
+.pf-site::after{background:linear-gradient(180deg,rgba(8,8,8,0) 30%,rgba(8,8,8,.7) 58%,rgba(8,8,8,.97) 80%)}
+.pf-site:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 .pf-more span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .pf-more strong{font-family:var(--font-d);font-size:26px;letter-spacing:-.02em}
 .pf-more em{font-style:normal;color:var(--neon);font-size:14px}
@@ -1240,6 +1244,16 @@ body{font-optical-sizing:auto}
         <span class="pf-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
         <span class="pf-info"><small>Estética</small><strong>Danielly Araujo</strong><em>Retrato de marca e experiência de atendimento</em></span>
       </button>
+      <a class="pf-slide pf-site" href="https://www.engenhariagabriellima.com.br" target="_blank" rel="noopener" aria-label="Ver site: Engenharia Gabriel Lima (abre em nova aba)">
+        <img class="pf-video" src="sites/engenharia-gabriel-lima.webp" alt="" width="390" height="693" loading="lazy" decoding="async">
+        <span class="pf-play pf-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        <span class="pf-info"><small>Site · Engenharia</small><strong>Engenharia Gabriel Lima</strong><em>Site para ART de reforma, com orçamento direto pelo WhatsApp</em></span>
+      </a>
+      <a class="pf-slide pf-site" href="https://boxserrinha.com.br" target="_blank" rel="noopener" aria-label="Ver site: Academia Box Serrinha (abre em nova aba)">
+        <img class="pf-video" src="sites/box-serrinha.webp" alt="" width="390" height="693" loading="lazy" decoding="async">
+        <span class="pf-play pf-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        <span class="pf-info"><small>Site + sistema · Academia</small><strong>Academia Box Serrinha</strong><em>Site, sistema de gestão e app do aluno com treinos e check-in</em></span>
+      </a>
       <a class="pf-slide pf-more" href="https://www.instagram.com/mossionx/" target="_blank" rel="noopener"><span>Mais projetos</span><strong>@mossionx</strong><em>Ver no Instagram →</em></a>
     </div>
   </section>
